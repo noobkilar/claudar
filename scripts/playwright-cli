@@ -1,0 +1,6 @@
+#!/bin/sh
+# Claudar's own Playwright CLI: its browsers and config, apart from any other on the machine.
+dir="${CLAUDAR_PLAYWRIGHT_DIR:-${XDG_DATA_HOME:-$HOME/.local/share}/claudar/playwright}"
+export PLAYWRIGHT_BROWSERS_PATH="$dir/browsers"
+export PLAYWRIGHT_MCP_CONFIG="$dir/cli.config.json"
+exec "$dir/npm/bin/playwright-cli" "$@"

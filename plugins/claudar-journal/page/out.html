@@ -1,0 +1,2642 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Journal de journée</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23ffcb00%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2245%22%20font-family%3D%22Arial%2CHelvetica%2Csans-serif%22%20font-size%3D%2238%22%20font-weight%3D%22700%22%20text-anchor%3D%22middle%22%20fill%3D%22%23332200%22%3EJ%3C/text%3E%3C/svg%3E">
+<script>var appearance = null;
+document.documentElement.dataset.theme = appearance && appearance.variant === "light" ? "light" : "dark";</script>
+<style>
+/* Claudar's design tokens, edited here. Three blocks, all required: the light palette on :root,
+   the dark one under prefers-color-scheme (unless the viewer chose light), and the same dark one
+   again under [data-theme="dark"] for the theme pill. A dark colour changes in both dark blocks.
+   color-scheme stays a real property, never a custom one: Canvas and CanvasText depend on it. */
+:root {
+  color-scheme: light;
+  --primary: #201f1f;
+  --primary-variant: #ffcb00;
+  --surface-tint: #4b4746;
+  --on-primary: #ffffff;
+  --on-primary-variant: #000000;
+  --primary-container: #ccc5c2;
+  --primary-variant-container: #ffcb00;
+  --on-primary-container: #141313;
+  --on-primary-variant-container: #000000;
+  --secondary: #6b6763;
+  --secondary-hover: #353431;
+  --on-secondary: #ffffff;
+  --secondary-container: #e7e6e4;
+  --on-secondary-container: #1c1b1b;
+  --tertiary: #ffcb00;
+  --on-tertiary: #332200;
+  --tertiary-container: #ffcb00;
+  --on-tertiary-container: #332200;
+  --error: #a5000d;
+  --on-error: #ffffff;
+  --error-container: #ea0018;
+  --error-90: #ffdad6;
+  --on-error-90: #a5000d;
+  --on-error-container: #ffffff;
+  --on-background: #191919;
+  --surface: #ffffff;
+  --on-surface: #191919;
+  --surface-variant: #edebe9;
+  --on-surface-variant: #484645;
+  --outline: #777572;
+  --outline-variant: #d7d2ce;
+  --shadow: #000000;
+  --scrim: #000000;
+  --inverse-surface: #323232;
+  --inverse-on-surface: #f7f5f3;
+  --inverse-primary: #b0a9a6;
+  --inverse-primary-variant: #b0a9a6;
+  --primary-fixed: #ccc5c2;
+  --primary-variant-fixed: #ccc5c2;
+  --on-primary-fixed: #141313;
+  --on-primary-variant-fixed: #141313;
+  --primary-fixed-dim: #b0a9a6;
+  --primary-variant-fixed-dim: #b0a9a6;
+  --on-primary-fixed-variant: #4b4746;
+  --on-primary-variant-fixed-variant: #4b4746;
+  --secondary-fixed: #e7e6e4;
+  --on-secondary-fixed: #1b1a19;
+  --secondary-fixed-dim: #d0cdca;
+  --on-secondary-fixed-variant: #6b6763;
+  --tertiary-fixed: #fff9e8;
+  --on-tertiary-fixed: #402a00;
+  --tertiary-fixed-dim: #fff2cc;
+  --on-tertiary-fixed-variant: #775000;
+  --highlight: #ffe47f;
+  --on-highlight: #7b5d19;
+  --surface-dim: #edebe9;
+  --surface-bright: #ffffff;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f7f5f3;
+  --surface-container: #f2f0ee;
+  --surface-container-high: #efeeec;
+  --surface-container-highest: #e3e1df;
+  --background: #ffffff;
+  --success: #34a853;
+  --success-container: #ccebb4;
+  --on-success: #ffffff;
+  --on-success-container: #3d3f3f;
+  --warning: #d4a106;
+  --compacting: #a77bf0;
+  --warning-container: #ffdfbf;
+  --on-warning-container: #663000;
+  --highlight-dim: #f6e7a6;
+  --on-highlight-dim: #201f1f;
+  --surface-low: #f7f5f3;
+  --surface-high: #efeeec;
+  --muted: #484645;
+  --info: #164193;
+  --font-display: 'Montserrat', system-ui, sans-serif;
+  --font-body: 'Roboto', system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  --r-sm: 6px;
+  --r-md: 8px;
+  --r-lg: 12px;
+  --r-full: 999px;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 13px;
+  --fs-lg: 14px;
+  --fs-xl: 16px;
+  --radius: var(--r-lg);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --primary: #b0a9a6;
+    --surface-tint: #c8c6c6;
+    --on-primary: #201f1f;
+    --primary-container: #353332;
+    --on-primary-container: #ccc5c2;
+    --secondary: #d0cdca;
+    --secondary-hover: #e7e6e4;
+    --on-secondary: #353431;
+    --secondary-container: #504e4a;
+    --on-secondary-container: #d6d3d3;
+    --on-tertiary: #402a00;
+    --tertiary-container: #fac700;
+    --on-tertiary-container: #402a00;
+    --error: #ffb4ab;
+    --on-error: #690005;
+    --error-container: #e90018;
+    --on-background: #e3e1df;
+    --surface: #141313;
+    --on-surface: #e3e1df;
+    --surface-variant: #484645;
+    --on-surface-variant: #d7d2ce;
+    --outline: #8f8c89;
+    --outline-variant: #3c3a39;
+    --inverse-surface: #f7f5f3;
+    --inverse-on-surface: #323232;
+    --inverse-primary: #4b4746;
+    --inverse-primary-variant: #4b4746;
+    --surface-dim: #141313;
+    --surface-bright: #3a3939;
+    --surface-container-lowest: #000000;
+    --surface-container-low: #191919;
+    --surface-container: #262625;
+    --surface-container-high: #323232;
+    --surface-container-highest: #3f3f3e;
+    --background: #191919;
+    --success: #70c82b;
+    --surface-low: #191919;
+    --surface-high: #323232;
+    --muted: #d7d2ce;
+    --info: #8ab4f8;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --primary: #b0a9a6;
+  --surface-tint: #c8c6c6;
+  --on-primary: #201f1f;
+  --primary-container: #353332;
+  --on-primary-container: #ccc5c2;
+  --secondary: #d0cdca;
+  --secondary-hover: #e7e6e4;
+  --on-secondary: #353431;
+  --secondary-container: #504e4a;
+  --on-secondary-container: #d6d3d3;
+  --on-tertiary: #402a00;
+  --tertiary-container: #fac700;
+  --on-tertiary-container: #402a00;
+  --error: #ffb4ab;
+  --on-error: #690005;
+  --error-container: #e90018;
+  --on-background: #e3e1df;
+  --surface: #141313;
+  --on-surface: #e3e1df;
+  --surface-variant: #484645;
+  --on-surface-variant: #d7d2ce;
+  --outline: #8f8c89;
+  --outline-variant: #3c3a39;
+  --inverse-surface: #f7f5f3;
+  --inverse-on-surface: #323232;
+  --inverse-primary: #4b4746;
+  --inverse-primary-variant: #4b4746;
+  --surface-dim: #141313;
+  --surface-bright: #3a3939;
+  --surface-container-lowest: #000000;
+  --surface-container-low: #191919;
+  --surface-container: #262625;
+  --surface-container-high: #323232;
+  --surface-container-highest: #3f3f3e;
+  --background: #191919;
+  --success: #70c82b;
+  --surface-low: #191919;
+  --surface-high: #323232;
+  --muted: #d7d2ce;
+  --info: #8ab4f8;
+}
+
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--background); color: var(--on-surface); font: 15px/1.5 Roboto, system-ui, sans-serif; }
+
+/* The header every board carries, taken from the banc d'essai (artifact N3T7uu5i8s), which is
+   the reference. Shared for the same reason the chrome is: two copies of a look are two looks
+   within the month.
+
+   It is TWO elements, and that is the whole point. `.topbar` is sticky and full width — it
+   carries the background and the border — while `.topbar-in` constrains the CONTENT to the
+   same column as the body. With one element the title and the theme pill sit against the
+   window edges while the content stays centred, and the two line up with nothing.
+
+   The column width comes from `--page-w`, so a board sets it once and the header follows.
+
+   `mountChrome({ themeHost })` takes `.topbar-in`, not `.topbar`. */
+.topbar {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  /* Translucent with a blur: the bar stays readable over what scrolls under it rather than
+     erasing it. `color-mix` keeps it on the page's own background in both themes. */
+  background: color-mix(in srgb, var(--background, Canvas) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--outline-variant, color-mix(in srgb, CanvasText 24%, Canvas));
+}
+.topbar-in {
+  max-width: var(--page-w, 1120px);
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.topbar .brand { font-family: var(--font-display, inherit); font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
+/* The subtitle: what the board shows, in one breath, dimmer than its name. */
+.topbar .brand span { color: var(--muted, color-mix(in srgb, CanvasText 62%, Canvas)); font-weight: 600; }
+.topbar-spacer { flex: 1 1 auto; min-width: 0; }
+/* A board whose bar stays dark in both themes declares the scheme on it, or the shared chrome
+   derives its own colours from the page and paints a white pill on a near-black bar:
+   .topbar { color-scheme: dark; } — the planificateur does exactly this. */
+
+
+:root { --page-w: 1680px; }
+main { max-width: var(--page-w); margin: 0 auto; padding: 16px; }
+.muted { color: color-mix(in srgb, CanvasText 60%, Canvas); }
+.daynav { display: flex; gap: 6px; align-items: center; }
+.daynav button, .daynav input, .holes button {
+  font: inherit; color: inherit; background: color-mix(in srgb, CanvasText 6%, Canvas);
+  border: 1px solid color-mix(in srgb, CanvasText 24%, Canvas); border-radius: 8px; padding: 4px 10px; }
+.daynav button:disabled { opacity: .4; }
+.summary { margin: 4px 0 16px; }
+.empty { padding: 32px 0; }
+
+/* The Ledger view: one block per session, its tools in a table, the timeline folded underneath. */
+.ledger { padding: 12px 16px; }
+.ledger + .ledger { border-top: 1px solid var(--outline); }
+.ledger h3 { margin: 0 0 2px; font-size: 15px; }
+.ledger .counts { margin: 4px 0 8px; font-size: 12px; }
+.ledger .scroll { overflow-x: auto; }
+.ledger table { border-collapse: collapse; width: 100%; font-size: 13px; }
+.ledger th, .ledger td { text-align: left; padding: 3px 8px 3px 0; vertical-align: top; }
+.ledger th { font-weight: 500; color: var(--muted); border-bottom: 1px solid var(--outline); }
+.ledger td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.ledger td.name { word-break: break-all; }
+.ledger .scope { margin-left: 6px; font-size: 11px; color: var(--muted); }
+.ledger details { margin-top: 8px; }
+.ledger ol { margin: 6px 0 0; padding-left: 0; list-style: none; font-size: 12px; font-family: ui-monospace, monospace; }
+.ledger ol li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Time runs down the page and the page scrolls; one column per session, its name pinned on top. */
+.timeline { position: relative; background: var(--surface-low, Canvas); border: 1px solid var(--outline); border-radius: 12px; }
+.grid { --axis-w: 56px; --col-min: 100px; display: grid; grid-template-columns: var(--axis-w) repeat(var(--cols), minmax(var(--col-min), 1fr)); }
+.colhead { position: sticky; top: calc(var(--topbar-h, 0px) + var(--toolbar-h, 0px)); z-index: 4; background: var(--surface-low, Canvas); border-bottom: 1px solid var(--outline);
+  padding: 8px 8px; font-size: 12px; line-height: 1.25; min-width: 0; border-left: 1px solid color-mix(in srgb, var(--outline) 45%, transparent); }
+.colhead.corner { left: 0; z-index: 5; border-left: 0; }
+.colhead div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.colhead .name { font-weight: 500; font-size: 13px; }
+.colhead.automated .name { font-weight: 400; color: var(--muted); }
+.axis { position: sticky; left: 0; z-index: 3; background: var(--surface-low, Canvas); border-right: 1px solid var(--outline); }
+.axis .tick { position: absolute; right: 8px; transform: translateY(-50%); font-size: 11px; }
+.axis .tick::after { content: ""; position: absolute; right: -8px; top: 50%; width: 5px; border-top: 1px solid var(--outline); }
+.track { position: relative; min-width: 0; border-left: 1px solid color-mix(in srgb, var(--outline) 45%, transparent);
+  background-image: linear-gradient(to bottom, color-mix(in srgb, var(--outline) 35%, transparent) 1px, transparent 1px); background-size: 100% var(--hour-px); }
+.track.automated { background-color: color-mix(in srgb, var(--on-surface) 3%, transparent); }
+.block { position: absolute; left: 4px; right: 4px; min-height: 4px; border-radius: 6px; padding: 3px 6px; overflow: hidden; z-index: 2;
+  font-size: 11px; line-height: 1.3; color: #111; cursor: pointer; border: 0; text-align: left; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+.block:hover, .block:focus-visible { filter: brightness(1.08); outline: 2px solid var(--on-surface); outline-offset: 1px; z-index: 3; }
+.block.event { background: color-mix(in srgb, var(--info, #7aa7ff) 30%, var(--surface-low, Canvas)); color: var(--on-surface); box-shadow: inset 0 0 0 1px var(--info, #7aa7ff); }
+.block.event .when { color: var(--muted); }
+/* A session with no ticket is normal work: a neutral block, not a warning. */
+.block.noticket { background: color-mix(in srgb, var(--on-surface) 24%, var(--surface-low, Canvas)) !important; color: var(--on-surface); }
+.block > div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.block.narrow { padding: 0; }
+.block.narrow > * { display: none; }
+.block .pill { display: inline-block; margin-top: 2px; padding: 0 6px; border-radius: 8px; background: rgba(0,0,0,.28); color: #fff; font-size: 10px; white-space: nowrap; }
+.block .pill.approx::after { content: " ≈"; }
+/* Bands across every column: outside work hours shaded, lunch, and the holes to qualify. */
+.band { position: absolute; left: var(--axis-w); right: 0; pointer-events: none; }
+.offhours { z-index: 0; background: color-mix(in srgb, var(--background, Canvas) 55%, transparent); }
+.lunch { z-index: 0; background: color-mix(in srgb, var(--tertiary) 7%, transparent); border-top: 1px solid color-mix(in srgb, var(--tertiary) 30%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--tertiary) 30%, transparent); }
+.band > span { position: sticky; left: calc(var(--axis-w) + 8px); display: inline-block; margin: 4px 8px; font-size: 11px; color: var(--muted); }
+.nowline { position: absolute; left: 0; right: 0; z-index: 4; border-top: 2px solid #e53935; pointer-events: none; }
+.nowline > span { position: sticky; left: 4px; display: inline-block; transform: translateY(-50%); padding: 0 5px; border-radius: 6px; background: #e53935; color: #fff; font-size: 11px; font-weight: 600; }
+.timeline.loading .grid { opacity: .35; transition: opacity .15s; }
+.loader { display: none; align-items: center; gap: 10px; padding: 10px 14px; color: var(--muted); font-size: 13px; }
+.timeline.loading .loader { display: flex; }
+.loader::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--outline); border-top-color: var(--tertiary); animation: spin .8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+button.is-busy::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 8px; vertical-align: -1px; border-radius: 50%; border: 2px solid var(--outline); border-top-color: var(--tertiary); animation: spin .8s linear infinite; }
+.settings .cals { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; width: 100%; }
+.settings .cals label { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--outline); cursor: pointer; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.settings .cals label:has(input:checked) { border-color: var(--tertiary); background: color-mix(in srgb, var(--tertiary) 16%, transparent); }
+.settings .cals input { accent-color: var(--tertiary); flex: none; }
+.settings .cals .name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.settings .find { font: inherit; color: inherit; background: var(--surface-low, Canvas); border: 1px solid var(--outline); border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .loader::before { animation: none; } }
+.gap { position: absolute; left: var(--axis-w); right: 0; z-index: 1; cursor: pointer; border: 0; padding: 4px 0 0; color: var(--muted); text-align: left;
+  background: repeating-linear-gradient(135deg, transparent, transparent 8px, color-mix(in srgb, var(--on-surface) 5%, transparent) 8px, color-mix(in srgb, var(--on-surface) 5%, transparent) 16px);
+  border-top: 1px dashed color-mix(in srgb, var(--on-surface) 25%, transparent); border-bottom: 1px dashed color-mix(in srgb, var(--on-surface) 25%, transparent); font: 11px/1.3 inherit; }
+.gap:hover, .gap:focus-visible { background-color: color-mix(in srgb, var(--tertiary) 10%, transparent); color: var(--on-surface); }
+.gap.answered { color: color-mix(in srgb, var(--on-surface) 70%, transparent); }
+.gap span { position: sticky; left: calc(var(--axis-w) + 8px); margin-left: 8px; background: var(--surface-low, Canvas); padding: 2px 8px; border-radius: 10px; border: 1px solid var(--outline); white-space: nowrap; }
+
+/* The filters stay under the page header, and the column names under the filters. */
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0; padding: 8px 0 12px; position: sticky; top: var(--topbar-h, 0px); z-index: 6; background: var(--background); }
+.toolbar .spacer { flex: 1; }
+.toolbar > input, .multi .menu input[type=search] { font: inherit; color: inherit; width: min(320px, 100%); background: var(--surface-low, Canvas); border: 1px solid var(--outline); border-radius: 8px; padding: 6px 10px; }
+.toolbar button { font: inherit; font-weight: 500; color: inherit; background: var(--surface-high); border: 1px solid var(--outline); border-radius: 8px; padding: 6px 14px; cursor: pointer; }
+.toolbar button.attention { background: var(--tertiary); color: var(--on-tertiary); border-color: transparent; }
+.block.dim { opacity: .22; }
+.multi { position: relative; }
+.multi summary { list-style: none; cursor: pointer; font-weight: 500; background: var(--surface-high); border: 1px solid var(--outline); border-radius: 8px; padding: 6px 12px; }
+.multi summary::-webkit-details-marker { display: none; }
+.multi summary::after { content: " ▾"; color: var(--muted); }
+.multi.active summary { border-color: var(--info, #7aa7ff); background: color-mix(in srgb, var(--info, #7aa7ff) 25%, var(--surface-low, Canvas)); }
+.multi .menu { position: absolute; top: calc(100% + 4px); left: 0; z-index: 10; width: 340px; max-height: 360px; overflow: auto; padding: 8px;
+  background: var(--surface, Canvas); border: 1px solid var(--outline); border-radius: 10px; box-shadow: 0 12px 32px rgba(0,0,0,.4); display: grid; gap: 2px; }
+.multi .menu input[type=search] { width: 100%; font-size: 13px; border-radius: 6px; padding: 6px 8px; margin-bottom: 4px; }
+.multi .menu label { display: grid; grid-template-columns: 18px 1fr; column-gap: 10px; align-items: start; font-size: 13px; line-height: 1.3; padding: 6px 8px; border-radius: 6px; cursor: pointer; }
+.multi .menu label:hover { background: var(--surface-high); }
+.multi .menu label input[type=checkbox] { width: 16px; height: 16px; margin: 1px 0 0; padding: 0; accent-color: var(--tertiary); }
+.multi .menu label span { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.multi .menu label small { grid-column: 2; color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.multi .menu .clear { justify-self: start; background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; font: inherit; font-size: 12px; padding: 4px 6px; }
+.addons { display: flex; flex-wrap: wrap; gap: 6px; }
+.addons button { font-weight: 400; font-size: 13px; padding: 4px 12px; border-radius: 16px; background: none; }
+.addons button[aria-pressed="true"] { background: color-mix(in srgb, var(--info, #7aa7ff) 25%, var(--surface-low, Canvas)); border-color: var(--info, #7aa7ff); }
+.holelist { display: grid; gap: 10px; }
+.conv { display: grid; gap: 12px; }
+.conv .msg { max-width: 82%; padding: 10px 14px; border-radius: 14px; font-size: 14px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.conv .msg time { display: block; font-size: 11px; color: var(--muted); margin-bottom: 2px; }
+.conv .me { justify-self: end; background: color-mix(in srgb, var(--tertiary) 22%, var(--surface-low, Canvas)); border-bottom-right-radius: 4px; }
+.conv .claude { justify-self: start; background: var(--surface-high); border-bottom-left-radius: 4px; }
+.conv .cmd { justify-self: end; font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); }
+.conv details { justify-self: start; max-width: 100%; font-size: 12px; color: var(--muted); }
+.conv details summary { cursor: pointer; }
+.conv details ul { margin: 6px 0 0; padding-left: 4px; max-height: none; }
+.conv details li code { color: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+.conv .msg code { font: 12.5px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; background: color-mix(in srgb, var(--on-surface) 8%, transparent); padding: 1px 5px; border-radius: 4px; }
+.conv .thinking { justify-self: start; color: #6fd08c; background: color-mix(in srgb, #6fd08c 10%, transparent); }
+.conv .question { justify-self: start; background: color-mix(in srgb, var(--tertiary) 12%, var(--surface-low, Canvas)); border-left: 3px solid var(--tertiary); }
+.conv .question b { display: block; }
+.conv .question ul { margin: 6px 0 0; padding-left: 18px; list-style: disc; max-height: none; display: block; font-size: 13px; }
+/* With several blocks, a side menu of them, oldest at the top, stays beside the conversation. */
+.convwrap.withindex { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 20px; align-items: start; }
+.convindex { position: sticky; top: 0; display: grid; gap: 4px; max-height: calc(100vh - 260px); overflow: auto; padding-right: 4px; }
+.detail .convindex a { display: grid; gap: 1px; color: var(--on-surface); text-decoration: none; padding: 6px 10px; border-radius: 8px; border-left: 3px solid transparent; font-size: 12px; }
+.detail .convindex a b { font-size: 13px; font-weight: 500; }
+.detail .convindex a small { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.detail .convindex a:hover { background: var(--surface-high); }
+.detail .convindex a[aria-current="true"] { background: color-mix(in srgb, var(--tertiary) 16%, transparent); border-left-color: var(--tertiary); }
+@media (max-width: 720px) { .convwrap.withindex { grid-template-columns: 1fr; } .convindex { position: static; max-height: none; } }
+.conv .convpart { display: flex; align-items: center; gap: 10px; margin-top: 12px; font-size: 12px; font-weight: 500; color: var(--muted); scroll-margin-top: 56px; }
+.conv .convpart::before, .conv .convpart::after { content: ""; flex: 1; border-top: 1px solid var(--outline); }
+.conv .convday { justify-self: center; font-size: 12px; font-weight: 500; text-transform: capitalize; padding: 2px 12px; border-radius: 10px; background: var(--surface-high); }
+.conv .turn, .conv .delay { justify-self: center; font-size: 11px; color: var(--muted); }
+.shell { display: flex; align-items: flex-start; }
+.shell > main { flex: 1 1 auto; min-width: 0; }
+.findpanel { flex: none; width: min(440px, 100vw); position: sticky; top: var(--topbar-h, 0px); height: calc(100vh - var(--topbar-h, 0px)); overflow: auto;
+  border-left: 1px solid var(--outline); background: var(--surface, Canvas); padding: 18px 18px 32px; display: grid; align-content: start; gap: 14px; }
+.findpanel[hidden] { display: none; }
+.findpanel header { display: flex; gap: 12px; align-items: flex-start; }
+.findpanel header > div { flex: 1; }
+.findpanel h2 { margin: 0; font-size: 18px; }
+.findpanel header p { margin: 4px 0 0; font-size: 12.5px; }
+.findpanel .close { width: 32px; height: 32px; border-radius: 8px; border: 0; background: none; color: inherit; font-size: 20px; cursor: pointer; }
+.findpanel .close:hover { background: var(--surface-high); }
+#findbtn[aria-pressed="true"] { background: var(--tertiary); color: var(--on-tertiary); border-color: transparent; }
+/* The row the page opens on: the brand, a link back to Claudar while it answers, this page. */
+.settings { display: grid; gap: 14px; }
+.settings .setting { display: grid; grid-template-columns: 180px 1fr; gap: 4px 16px; align-items: center; }
+.settings .lbl { font-weight: 500; font-size: 14px; }
+.settings .ctl { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.settings .ctl input[type=time], .settings .ctl select, .settings .ctl input[type=password] { font: inherit; color: inherit; background: var(--surface-low, Canvas); border: 1px solid var(--outline); border-radius: 8px; padding: 6px 10px; }
+.settings .ctl input[type=password] { flex: 1; min-width: 260px; }
+.settings .ctl input:disabled { opacity: .4; }
+.settings small { grid-column: 2; font-size: 12px; }
+.settings .inline { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; }
+@media (max-width: 640px) { .settings .setting { grid-template-columns: 1fr; } .settings small { grid-column: 1; } }
+.findform { display: flex; gap: 8px; }
+.combo { position: relative; flex: 1; min-width: 0; }
+.combo input { width: 100%; font: inherit; color: inherit; background: var(--surface-low, Canvas); border: 1px solid var(--outline); border-radius: 10px; padding: 9px 12px; }
+.combo input:focus { outline: 2px solid var(--tertiary); outline-offset: -1px; }
+.combo .suggest { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 20; margin: 0; padding: 6px; list-style: none; max-height: 360px; overflow: auto;
+  background: var(--surface-high, Canvas); border: 1px solid var(--outline); border-radius: 12px; box-shadow: 0 16px 40px rgba(0,0,0,.45); }
+.combo .suggest li { padding: 8px 10px; border-radius: 8px; cursor: pointer; display: grid; gap: 2px; }
+.combo .suggest li .top { display: flex; align-items: baseline; gap: 8px; }
+.combo .suggest li b { font-weight: 600; font-size: 13.5px; }
+.combo .suggest li small { margin-left: auto; color: var(--muted); font-size: 11.5px; flex: none; }
+.combo .suggest li span { color: var(--muted); font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.combo .suggest li[aria-selected="true"] { background: color-mix(in srgb, var(--tertiary) 18%, transparent); }
+.findform > button { font: inherit; font-weight: 500; background: var(--tertiary); color: var(--on-tertiary); border: 0; border-radius: 10px; padding: 9px 16px; cursor: pointer; }
+.found { display: grid; gap: 14px; }
+.found .hint { margin: 0; color: var(--muted); font-size: 13px; }
+.found .jira { padding: 14px; border: 1px solid var(--outline); border-radius: 12px; display: grid; gap: 6px; background: var(--surface-low, Canvas); }
+.found .jira .key { display: flex; gap: 8px; align-items: center; }
+.found .jira .status { font-size: 11.5px; padding: 1px 9px; border-radius: 10px; border: 1px solid var(--outline); background: var(--surface-high); }
+.found .jira a { color: var(--on-surface); font-weight: 500; text-decoration: none; line-height: 1.35; }
+.found .jira a:hover { text-decoration: underline; }
+.found .total { margin: 0; font-size: 13px; font-weight: 500; }
+.found .fday { display: grid; gap: 8px; }
+.found .fday h4 { margin: 0; display: flex; gap: 8px; align-items: baseline; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.found .fday h4 small { margin-left: auto; text-transform: none; letter-spacing: 0; }
+.found .sess { display: grid; gap: 6px; padding: 10px 12px; border: 1px solid var(--outline); border-radius: 10px; }
+.found .sess .top { display: flex; gap: 8px; align-items: baseline; }
+.found .sess .name { flex: 1; min-width: 0; text-align: left; font: inherit; font-weight: 500; font-size: 13.5px; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.found .sess .name:hover { text-decoration: underline; }
+.found .sess small { color: var(--muted); flex: none; }
+.found .moments { display: flex; flex-wrap: wrap; gap: 6px; }
+.found .moments button { font: inherit; font-size: 12px; color: inherit; background: var(--surface-high); border: 1px solid var(--outline); border-radius: 14px; padding: 3px 11px; cursor: pointer; }
+.found .moments button:hover { border-color: var(--tertiary); }
+@media (max-width: 900px) { .shell { display: block; } .findpanel { position: fixed; right: 0; top: var(--topbar-h, 0px); z-index: 30; box-shadow: -12px 0 32px rgba(0,0,0,.4); } }
+.hole { display: grid; gap: 6px; padding: 10px 12px; border: 1px solid var(--outline); border-radius: 10px; }
+.hole .when { font-weight: 500; display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.hole .done { color: var(--muted); }
+.hole .acts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.hole .acts button, .hole .acts input { font: inherit; font-size: 13px; color: inherit; background: var(--surface-high); border: 1px solid var(--outline); border-radius: 8px; padding: 4px 10px; }
+.hole .acts button.primary { background: var(--tertiary); color: var(--on-tertiary); border-color: transparent; }
+.hole .acts input { background: var(--surface-low); flex: 1; min-width: 120px; }
+.hole .acts .link { background: none; border: 0; text-decoration: underline; color: var(--muted); padding: 4px 2px; }
+
+.detail { width: min(960px, calc(100vw - 32px)); max-height: calc(100vh - 64px); overflow: auto; padding: 0; color: var(--on-surface);
+  background: var(--surface, Canvas); border: 1px solid var(--outline); border-radius: 16px; box-shadow: 0 24px 64px rgba(0,0,0,.45); }
+/* The header and the footer stay put; only the body scrolls. */
+.detail[open] { display: flex; flex-direction: column; overflow: hidden; }
+.detail > header, .detail > footer { flex: none; }
+.detail > .body { flex: 1 1 auto; min-height: 0; overflow: auto; }
+.detail .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--outline); }
+.detail .tabs button { font: inherit; font-size: 13px; font-weight: 500; color: var(--muted); background: none; border: 0; border-bottom: 2px solid transparent; padding: 8px 12px; margin-bottom: -1px; cursor: pointer; }
+.detail .tabs button[aria-selected="true"] { color: var(--on-surface); border-bottom-color: var(--tertiary); }
+.detail .tabs button:disabled { opacity: .4; cursor: default; }
+.detail .tabpanel ul { max-height: none; }
+.detail .footinfo { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 13px; color: var(--muted); }
+.detail .footinfo b { color: var(--on-surface); font-weight: 500; }
+.detail .footinfo code { font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; }
+/* The block's facts on the first line, its actions on the second. */
+.detail footer.oneline { flex-wrap: wrap; }
+.detail footer.oneline .footinfo { flex: 1 1 100%; min-width: 0; flex-wrap: nowrap; white-space: nowrap; overflow: hidden; }
+.detail footer.oneline .footinfo span { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.detail footer.oneline .footinfo span:first-child { flex: none; }
+.detail footer.oneline > button, .detail footer.oneline .ticketedit { flex: none; }
+@media (max-width: 720px) { .detail footer.oneline { flex-wrap: wrap; } .detail footer.oneline .footinfo { flex-basis: 100%; white-space: normal; } }
+.graphrepo { display: grid; gap: 8px; margin-bottom: 18px; }
+.graphrepo h5 { margin: 0; font-size: 13px; }
+.graphrepo .picks { font-size: 12px; color: var(--muted); display: grid; gap: 2px; }
+.graph { display: flex; align-items: flex-start; }
+.graph svg { flex: none; }
+.graph svg circle:hover, .graph svg rect:hover { stroke-width: 3.5; }
+.graph ol { list-style: none; margin: 0; padding: 0; flex: 1; min-width: 0; }
+.graph li { height: 30px; display: flex; align-items: center; gap: 8px; font-size: 13px; white-space: nowrap; border-bottom: 1px solid color-mix(in srgb, var(--outline) 35%, transparent); }
+.graph li.today { background: color-mix(in srgb, var(--tertiary) 9%, transparent); box-shadow: inset 3px 0 0 var(--tertiary); }
+.graph li .subj { overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 1; }
+.graph li code { font: 11.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); flex: none; }
+.graph li .when { color: var(--muted); font-size: 11.5px; flex: none; }
+.graph .chip { flex: none; font-size: 11px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--outline); color: inherit; text-decoration: none; }
+.graph .chip.branch { background: var(--surface-high); }
+.graph .chip.pick { border-color: #d29922; color: #e3b341; }
+.graph a.chip.mr { border-color: var(--info, #7aa7ff); }
+.detail::backdrop { background: rgba(0, 0, 0, .6); backdrop-filter: blur(2px); }
+.detail header { display: flex; align-items: flex-start; gap: 12px; padding: 20px 20px 14px; border-bottom: 1px solid var(--outline); }
+.detail .swatch { width: 12px; height: 40px; border-radius: 4px; flex: none; }
+.detail .heading { flex: 1; min-width: 0; }
+.detail h3 { margin: 0; font-size: 18px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.detail .status { font-size: 12px; font-weight: 500; padding: 2px 10px; border-radius: 10px; background: var(--surface-high); border: 1px solid var(--outline); }
+.detail .sub { margin-top: 4px; color: var(--muted); font-size: 13px; }
+.detail .close { flex: none; width: 32px; height: 32px; border-radius: 8px; border: 0; background: none; color: inherit; font-size: 20px; cursor: pointer; }
+.detail .close:hover, .detail .close:focus-visible { background: var(--surface-high); outline: none; }
+.detail .body { padding: 16px 20px; display: grid; gap: 16px; }
+.detail dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; font-size: 13px; }
+.detail dt { color: var(--muted); }
+.detail dd { margin: 0; overflow-wrap: anywhere; }
+.detail code { font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.detail h4 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.detail ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-size: 13px; }
+.detail li { display: flex; gap: 8px; }
+.detail li code { color: var(--muted); flex: none; }
+.detail .tag { font-size: 11px; padding: 0 6px; border-radius: 8px; border: 1px solid var(--outline); color: var(--muted); }
+.detail .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.detail .chips span { font-size: 12px; padding: 2px 10px; border-radius: 12px; background: var(--surface-high); }
+.detail .hint { font-size: 13px; color: var(--muted); margin: 0; }
+.detail a { color: var(--info, inherit); }
+.detail ul { max-height: 220px; overflow: auto; }
+.detail li span { overflow-wrap: anywhere; }
+.detail footer { padding: 14px 20px 20px; border-top: 1px solid var(--outline); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.detail footer input { flex: 1; min-width: 140px; font: inherit; color: inherit; background: var(--surface-low); border: 1px solid var(--outline); border-radius: 8px; padding: 8px 10px; }
+.detail footer button { font: inherit; font-weight: 500; color: inherit; background: var(--surface-high); border: 1px solid var(--outline); border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+.detail footer button.primary { background: var(--tertiary); color: var(--on-tertiary); border-color: transparent; }
+.detail footer .spacer { flex: 1; }
+.detail footer .ticketedit { display: inline-flex; gap: 8px; align-items: center; }
+.detail footer .ticketedit[hidden] { display: none; }
+.detail footer .ticketedit input { flex: none; width: 16ch; min-width: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; text-transform: uppercase; }
+.detail footer .ticketedit input[aria-invalid="true"] { border-color: #e5484d; }
+
+/* Claudar's page chrome: a segmented theme control, and a floating ⚑ bubble opening a three-tab panel.
+   Self-contained on purpose — it reads the host page's tokens when they exist and falls back
+   to Claudar's palette, so it drops into any board whatever that page named its colours. */
+.themesel,
+.bubble,
+.bubblepanel {
+  /* Aucun nom de token deviné. `Canvas` et `CanvasText` sont les couleurs système du
+     navigateur et suivent `color-scheme`, que chaque board déclare déjà — donc le panneau
+     part du vrai fond et de la vraie encre de la page, quels que soient les noms qu'elle
+     donne à ses variables. Les surfaces intermédiaires s'en déduisent par mélange.
+
+     La version d'avant devinait : une chaîne de replis par nom connu, qui finissait sur une
+     couleur en dur dès qu'un board nommait autrement. Ça a donné un panneau blanc sur page
+     noire (compose, sans --background), puis un onglet actif blanc (backlog, sans
+     --surface-high). Deux symptômes, une seule cause, et une chaîne ne la règle jamais : il
+     y aura toujours un nom de plus.
+
+     Restent en tokens les deux couleurs qui ne se déduisent de rien : l'accent de la marque,
+     et le rouge d'erreur. */
+  --c-bg: Canvas;
+  --c-fg: CanvasText;
+  --c-surface: color-mix(in srgb, CanvasText 4%, Canvas);
+  --c-surface-2: color-mix(in srgb, CanvasText 9%, Canvas);
+  --c-surface-3: color-mix(in srgb, CanvasText 16%, Canvas);
+  --c-outline: color-mix(in srgb, CanvasText 24%, Canvas);
+  --c-muted: color-mix(in srgb, CanvasText 62%, Canvas);
+  --c-faint: color-mix(in srgb, CanvasText 45%, Canvas);
+  --c-accent: var(--tertiary, var(--accent, var(--jaune, #ffcb00)));
+  /* Encre sombre sur le jaune de l'accent dans les deux thèmes : l'accent ne change pas. */
+  --c-accent-ink: var(--on-tertiary, var(--accent-ink, #201f1f));
+  --c-bad: var(--error, var(--alert, var(--bad, #a5000d)));
+  --c-info: var(--info, #164193);
+}
+
+/* Inline, in the page's own header — not floating. The banc d'essai puts it at the right end
+   of its topbar, and that is where a theme control belongs: it is a setting, not an action. */
+.themesel {
+  /* `margin-left: auto` puts it at the right end of any flex header without the page having
+     to keep a spacer for it, and costs nothing in a header that is not flex. */
+  margin-left: auto;
+  display: inline-flex; border: 1px solid var(--c-outline); border-radius: var(--r-md, 8px);
+  padding: 3px; gap: 2px; background: var(--c-surface);
+}
+.themesel button {
+  font: inherit; font-size: var(--fs-sm, 12px); font-weight: 600;
+  border: 0; background: transparent; color: var(--c-muted);
+  padding: 0 12px; border-radius: var(--r-sm, 6px); cursor: pointer; height: var(--ctl-sm, 26px);
+}
+.themesel button[aria-pressed="true"] { background: var(--c-accent); color: var(--c-accent-ink); }
+
+.bubble {
+  position: fixed; z-index: 50;
+  right: 18px; bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--c-accent); color: var(--c-accent-ink);
+  border: 1px solid var(--c-accent); cursor: pointer;
+  box-shadow: 0 8px 22px rgb(0 0 0 / 28%); font-size: 21px; line-height: 1;
+  display: grid; place-items: center;
+}
+.bubble:hover { filter: brightness(1.06); }
+.bubble-n {
+  position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px;
+  border-radius: 10px; background: var(--c-bad); color: #fff;
+  font-size: 11px; font-weight: 600; display: grid; place-items: center;
+}
+
+/* Above the bubble, never beside it: on a phone the two side by side leave no room for a
+   panel that has to stay readable. */
+.bubblepanel {
+  position: fixed; z-index: 51;
+  right: 18px; bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  width: min(420px, calc(100vw - 36px)); max-height: min(70vh, 620px);
+  background: var(--c-bg); border: 1px solid var(--c-outline); border-radius: 14px;
+  box-shadow: 0 18px 44px rgb(0 0 0 / 34%); display: flex; flex-direction: column; overflow: hidden;
+}
+.bp-top {
+  display: flex; align-items: center; gap: 8px; padding: 10px 12px;
+  border-bottom: 1px solid var(--c-outline); background: var(--c-surface);
+}
+.bp-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+.bp-tabs button {
+  font: inherit; font-weight: 600; font-size: 12.5px;
+  background: transparent; border: 1px solid transparent; border-radius: 18px;
+  color: var(--c-muted); padding: 7px 11px; cursor: pointer; min-height: 36px;
+}
+.bp-tabs button[aria-selected="true"] { background: var(--c-surface-3); color: var(--c-fg); }
+.bp-x {
+  margin-left: auto; background: transparent; border: 0; color: var(--c-faint);
+  font-size: 19px; line-height: 1; cursor: pointer; padding: 0 8px; min-height: 36px;
+}
+.bp-x:hover { color: var(--c-fg); }
+.bp-body { overflow-y: auto; padding: 12px 14px 16px; color: var(--c-fg); }
+.bp-lead { font-size: 13px; color: var(--c-muted); margin: 0 0 10px; }
+.bp-body select, .bp-body textarea, .bp-body input[type="text"] {
+  font: inherit; font-size: 13.5px; width: 100%; background: var(--c-surface); color: var(--c-fg);
+  border: 1px solid var(--c-outline); border-radius: 8px; padding: 7px 9px; margin-bottom: 8px;
+  /* Un <select> prend la largeur de sa plus longue option sans ça, et c'est elle qui mettait
+     une barre de défilement horizontale sous le panneau. */
+  min-width: 0;
+}
+.bp-body { overflow-x: hidden; }
+.bp-body textarea { resize: vertical; }
+.bp-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.bp-row select { margin-bottom: 0; }
+.bp-btn {
+  font: inherit; font-size: 13px; font-weight: 600; min-height: 40px; padding: 0 14px;
+  border-radius: 20px; cursor: pointer;
+  background: var(--c-accent); color: var(--c-accent-ink); border: 1px solid var(--c-accent);
+}
+.bp-ghost { background: var(--c-surface-2); color: var(--c-fg); border-color: var(--c-outline); }
+.bp-state { font-size: 12px; color: var(--c-muted); margin: 8px 0 0; }
+.bp-state.bad { color: var(--c-bad); }
+.bp-list { list-style: none; margin: 0; padding: 0; }
+.bp-list li { border-top: 1px solid var(--c-outline); padding: 9px 0; font-size: 13.5px; }
+.bp-list li:first-child { border-top: 0; }
+.bp-list .meta { display: block; color: var(--c-faint); font-size: 11.5px; margin-top: 3px; }
+.bp-list .rm {
+  float: right; background: transparent; border: 0; color: var(--c-faint);
+  cursor: pointer; font-size: 15px; line-height: 1; min-height: 32px; padding: 0 6px;
+}
+.bp-list .rm:hover { color: var(--c-bad); }
+.bugrow {
+  display: grid; grid-template-columns: auto 1fr; gap: 4px 10px;
+  border-top: 1px solid var(--c-outline); padding: 9px 0;
+}
+.bugrow:first-child { border-top: 0; }
+.bugkey { font-weight: 700; font-size: 12px; white-space: nowrap; }
+.bugkey a { color: var(--c-info); }
+.bugstate {
+  display: inline-block; font-size: 10.5px; border: 1px solid currentColor;
+  border-radius: 4px; padding: 0 5px; margin-left: 6px; vertical-align: 1px;
+}
+.bugwhere { grid-column: 2; color: var(--c-faint); font-size: 11.5px; }
+
+/* `display` beats `hidden`, on every element this component hides. Without this the badge
+   shows a 0 it was told to hide and the panel never closes — it is open from the first
+   paint, and the × does nothing. Artifacts are spared because the runtime wraps them in its
+   own `[hidden] { display: none !important }`; no locally served page has that, so the
+   component carries it. One rule, every hidden element, rather than one per symptom. */
+.themesel[hidden],
+.bubble[hidden],
+.bubble-n[hidden],
+.bubblepanel[hidden],
+.bp-body[hidden] { display: none; }
+
+/* A box cut at a fixed height never scrolls (docs/design-system.md): web/clip.js adds the toggle. */
+.clip-open { max-height: none !important; }
+.is-cut { mask-image: linear-gradient(#000 calc(100% - 48px), transparent); }
+.clip-toggle { justify-self: start; align-self: flex-start; margin: 4px 0 0; padding: 2px 10px; font: inherit; font-size: 12px; border: 1px solid var(--outline-variant); border-radius: 8px; background: var(--surface-container-low); color: var(--on-surface); cursor: pointer; }
+
+</style>
+<script>if (appearance && appearance.css) { var colours = document.createElement("style"); colours.textContent = appearance.css; document.head.appendChild(colours); }</script>
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="topbar-in">
+    <div class="brand"><span id="dayname"></span></div>
+    <div class="topbar-spacer"></div>
+    <nav class="daynav" aria-label="Changer de jour" data-i18n-aria-label="nav.day">
+      <button id="prev" aria-label="Jour précédent" data-i18n-aria-label="nav.prev">‹</button>
+      <input id="pick" type="date" aria-label="Jour" data-i18n-aria-label="nav.pick">
+      <button id="next" aria-label="Jour suivant" data-i18n-aria-label="nav.next">›</button>
+      <button id="today" type="button" data-i18n="today">Aujourd'hui</button>
+    </nav>
+    <nav class="daynav" aria-label="Zoom de la journée" data-i18n-aria-label="nav.zoom">
+      <button id="zoomout" aria-label="Resserrer les heures" data-i18n-aria-label="nav.zoomOut">−</button>
+      <span id="zoomlabel" class="muted"></span>
+      <button id="zoomin" aria-label="Espacer les heures" data-i18n-aria-label="nav.zoomIn">+</button>
+    </nav>
+    <nav class="daynav" aria-label="Réglages" data-i18n-aria-label="settings">
+      <button id="syncbtn" type="button" data-i18n="sync.button" hidden>Synchroniser l'agenda</button>
+      <button id="settingsbtn" type="button" aria-label="Réglages du journal" title="Réglages" data-i18n-aria-label="nav.settingsBtn" data-i18n-title="settings">⚙</button>
+    </nav>
+  </div>
+</header>
+
+<div class="shell">
+<main>
+  <p class="summary muted" id="summary"></p>
+  <div class="toolbar">
+    <details class="multi" id="f-sessions"><summary data-i18n="sessions">Sessions</summary><div class="menu"></div></details>
+    <details class="multi" id="f-tickets"><summary data-i18n="tickets">Tickets</summary><div class="menu"></div></details>
+    <datalist id="filter-options"></datalist>
+    <span id="views" class="addons" role="group" aria-label="Une colonne par" data-i18n-aria-label="toolbar.views"></span>
+    <span id="filtercount" class="muted"></span>
+    <span id="addons" class="addons" role="group" aria-label="Colonnes à afficher" data-i18n-aria-label="toolbar.addons"></span>
+    <span class="spacer"></span>
+    <button id="findbtn" type="button" data-i18n="find.title">Trouve-moi</button>
+    <button id="holesbtn" type="button" hidden></button>
+  </div>
+  <div class="timeline" id="timeline"></div>
+  <dialog class="detail" id="detail" aria-labelledby="detail-title"></dialog>
+</main>
+<aside id="findpanel" class="findpanel" hidden aria-label="Trouve-moi" data-i18n-aria-label="find.title"></aside>
+</div>
+
+<script>
+// Claudar's page chrome: a segmented Sombre/Clair pill, and a floating ⚑ bubble opening a panel with
+// three tabs — Signaler, Déjà connus, Signalements — with a count on the bubble.
+//
+// « Créer le ticket » appears only when the board passes `createTicket`: a page with no
+// Atlassian grant would otherwise show a button that cannot work. Without it the panel keeps
+// the one action, « Noter ».
+//
+// The page supplies what only it can know: the element its header keeps for the pill, where
+// it is, how to save a report, how to list them, and optionally what is already known. The
+// pre-paint theme line is not here and cannot be — it has to run before the stylesheet,
+// inline in the head. It reads the same key.
+
+const THEME_KEY = "claudar-theme";
+
+/** The kinds a report can be, when the board names none of its own. */
+const REPORT_KINDS = [
+  ["page", "Défaut de cette page"],
+  ["gabarit", "Amélioration du gabarit"],
+];
+
+function mountChrome(options) {
+  const {
+    key = THEME_KEY,
+    // localStorage by default. A set of pages served on several ports is several origins, so
+    // localStorage would stop the choice at whichever one set it; those pass a cookie adapter.
+    storage = {
+      read: () => {
+        try {
+          return localStorage.getItem(key);
+        } catch {
+          return null;
+        }
+      },
+      write: (value) => {
+        try {
+          localStorage.setItem(key, value);
+        } catch {
+          // Refusing to remember the choice is not a reason to refuse it for this page.
+        }
+      },
+    },
+    themeHost,
+    where,
+    kinds = REPORT_KINDS,
+    // The selects the board puts under the description: the banc d'essai asks who is
+    // reporting and which case. What they are is board-specific, that there are some is not.
+    // [{ id, label, options: () => [[value, label]] }]
+    context = [],
+    save,
+    createTicket = null,
+    list = () => [],
+    remove = null,
+    knownIssues = null,
+    onChange = () => {},
+  } = options;
+
+  const el = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  };
+
+  /* ---------------------------------------------------------------- the theme */
+
+  // The pill goes where the page keeps room for it, in its own header. A page that names no
+  // host gets it appended to <body>, which is wrong-looking on purpose: a control nobody
+  // placed should be noticed, not hidden in a corner.
+  const pill = el("div", "themesel");
+  pill.setAttribute("role", "group");
+  pill.setAttribute("aria-label", "Thème");
+  const dark = el("button", null, "Sombre");
+  const light = el("button", null, "Clair");
+  dark.type = light.type = "button";
+  pill.append(dark, light);
+
+  const applyTheme = (t) => {
+    document.documentElement.setAttribute("data-theme", t);
+    storage.write(t);
+    dark.setAttribute("aria-pressed", String(t === "dark"));
+    light.setAttribute("aria-pressed", String(t === "light"));
+  };
+
+  applyTheme(storage.read() === "light" ? "light" : "dark");
+  dark.addEventListener("click", () => applyTheme("dark"));
+  light.addEventListener("click", () => applyTheme("light"));
+
+  /* ------------------------------------------------------------- the reporter */
+
+  const bubble = el("button", "bubble");
+  bubble.type = "button";
+  bubble.setAttribute("aria-label", "Signaler un défaut");
+  const ico = el("span", null, "⚑");
+  ico.setAttribute("aria-hidden", "true");
+  const count = el("span", "bubble-n");
+  count.hidden = true;
+  bubble.append(ico, count);
+
+  const panel = el("div", "bubblepanel");
+  panel.hidden = true;
+  panel.setAttribute("role", "dialog");
+  panel.setAttribute("aria-label", "Signalement");
+
+  const tabs = el("div", "bp-tabs");
+  tabs.setAttribute("role", "tablist");
+  const TABS = [
+    ["report", "Signaler"],
+    ...(knownIssues ? [["known", "Déjà connus"]] : []),
+    ["list", "Signalements"],
+  ];
+  const tabButtons = {};
+  const bodies = {};
+  for (const [name, label] of TABS) {
+    const b = el("button", null, label);
+    b.type = "button";
+    b.setAttribute("role", "tab");
+    b.addEventListener("click", () => showTab(name));
+    tabButtons[name] = b;
+    tabs.append(b);
+    const body = el("div", "bp-body");
+    bodies[name] = body;
+  }
+  const close = el("button", "bp-x", "×");
+  close.type = "button";
+  close.setAttribute("aria-label", "Fermer");
+  const top = el("div", "bp-top");
+  top.append(tabs, close);
+  panel.append(top, ...Object.values(bodies));
+
+  // Signaler
+  const lead = el("p", "bp-lead");
+  lead.append(
+    (() => {
+      const b = el("b", null, knownIssues
+        ? "Avant d'ouvrir quoi que ce soit, regarde l'onglet « Déjà connus »."
+        : "Dis ce qui est faux, pas ce qu'il faudrait faire.");
+      return b;
+    })(),
+    document.createTextNode(knownIssues
+      ? " Un doublon coûte plus cher qu'un signalement de moins."
+      : " Le geste, l'attendu, l'observé : c'est ce qu'un correctif demande."),
+  );
+  const kind = el("select");
+  for (const [value, label] of kinds) {
+    const o = el("option", null, label);
+    o.value = value;
+    kind.append(o);
+  }
+  const title = el("input");
+  title.type = "text";
+  title.placeholder = "Une ligne : ce qui ne va pas";
+  title.autocomplete = "off";
+  const text = el("textarea");
+  text.rows = 4;
+  text.placeholder = "Ce qui a été mesuré : le geste, l'attendu, l'observé…";
+  const spot = el("p", "bp-lead");
+
+  const selects = context.map((field) => {
+    const select = el("select");
+    select.setAttribute("aria-label", field.label);
+    return { field, select };
+  });
+  const contextRow = el("div", "bp-row");
+  for (const { select } of selects) contextRow.append(select);
+
+  /** Refilled every time the panel opens: a board's people and items move under it. */
+  const fillContext = () => {
+    for (const { field, select } of selects) {
+      const chosen = select.value;
+      select.replaceChildren();
+      const none = el("option", null, field.label);
+      none.value = "";
+      select.append(none);
+      for (const [value, label] of field.options() ?? []) {
+        const option = el("option", null, label);
+        option.value = value;
+        select.append(option);
+      }
+      if (chosen) select.value = chosen;
+    }
+  };
+
+  const ticket = el("button", "bp-btn", "Créer le ticket");
+  ticket.type = "button";
+  const send = el("button", createTicket ? "bp-btn bp-ghost" : "bp-btn", createTicket ? "Noter sans ticket" : "Noter");
+  send.type = "button";
+  const actions = el("div", "bp-row");
+  actions.style.marginTop = "8px";
+  if (createTicket) actions.append(ticket, send);
+  else actions.append(send);
+  const state = el("p", "bp-state");
+  state.setAttribute("role", "status");
+  bodies.report.append(lead, kind, title, text, spot);
+  if (selects.length) bodies.report.append(contextRow);
+  bodies.report.append(actions, state);
+
+  // Signalements
+  const items = el("ul", "bp-list");
+  bodies.list.append(items);
+
+  const esc = (s) => String(s ?? "");
+
+  function renderCount() {
+    const n = list().length;
+    count.hidden = n === 0;
+    count.textContent = String(n);
+  }
+
+  function renderList() {
+    items.replaceChildren();
+    const rows = list();
+    if (!rows.length) {
+      const empty = el("li", "bp-lead", "Aucun signalement.");
+      empty.style.border = "0";
+      items.append(empty);
+      return;
+    }
+    for (const r of rows) {
+      const li = el("li");
+      if (remove) {
+        const rm = el("button", "rm", "×");
+        rm.type = "button";
+        rm.setAttribute("aria-label", `Retirer ${esc(r.title) || "ce signalement"}`);
+        rm.addEventListener("click", async () => {
+          rm.disabled = true;
+          try {
+            await remove(r.id);
+          } catch (err) {
+            state.textContent = String(err?.message ?? err);
+            state.className = "bp-state bad";
+            rm.disabled = false;
+          }
+        });
+        li.append(rm);
+      }
+      li.append(el("b", null, esc(r.title) || "(sans titre)"));
+      if (r.text) {
+        li.append(el("br"), document.createTextNode(esc(r.text)));
+      }
+      const meta = [r.kind, r.where, r.at ? new Date(r.at).toLocaleDateString("fr-CA") : null]
+        .filter(Boolean)
+        .join(" · ");
+      li.append(el("span", "meta", meta));
+      items.append(li);
+    }
+  }
+
+  function renderKnown() {
+    const box = bodies.known;
+    if (!box) return;
+    box.replaceChildren();
+    const rows = knownIssues() ?? [];
+    const head = el("p", "bp-lead");
+    head.append(
+      el("b", null, "Ce qui est déjà su."),
+      document.createTextNode(" Un défaut déjà listé ici ne se signale pas."),
+    );
+    box.append(head);
+    if (!rows.length) {
+      box.append(el("p", "bp-lead", "Rien de connu pour l'instant."));
+      return;
+    }
+    for (const b of rows) {
+      const row = el("div", "bugrow");
+      const k = el("span", "bugkey");
+      if (b.url && b.key) {
+        const a = el("a", null, b.key);
+        a.href = b.url;
+        a.target = "_blank";
+        a.rel = "noopener";
+        k.append(a);
+      } else {
+        k.textContent = b.key || "—";
+      }
+      const what = el("span", null, esc(b.title));
+      if (b.state) what.append(el("span", "bugstate", esc(b.state)));
+      row.append(k, what);
+      if (b.where) row.append(el("span", "bugwhere", esc(b.where)));
+      box.append(row);
+    }
+  }
+
+  function showTab(name) {
+    for (const [n] of TABS) {
+      tabButtons[n].setAttribute("aria-selected", String(n === name));
+      bodies[n].hidden = n !== name;
+    }
+    if (name === "known") renderKnown();
+    if (name === "list") renderList();
+  }
+
+  bubble.addEventListener("click", () => {
+    const opening = panel.hidden;
+    panel.hidden = !opening;
+    if (!opening) return;
+    title.value = "";
+    text.value = "";
+    state.textContent = "";
+    state.className = "bp-state";
+    send.disabled = false;
+    spot.textContent = where();
+    fillContext();
+    showTab("report");
+    title.focus();
+  });
+  close.addEventListener("click", () => (panel.hidden = true));
+
+  /**
+   * Both buttons write the report; the ticket one opens a Jira first and files its key with it.
+   * In that order on purpose: a ticket created and then lost because the write failed is worse
+   * than a report with no ticket, which anyone can see and act on.
+   */
+  async function file(withTicket) {
+    const line = title.value.trim();
+    if (!line) return title.focus();
+    ticket.disabled = send.disabled = true;
+    state.className = "bp-state";
+    state.textContent = withTicket ? "Création du ticket…" : "Envoi…";
+    const report = {
+      title: line,
+      text: text.value.trim(),
+      kind: kind.value,
+      where: where(),
+      at: new Date().toISOString(),
+      ...Object.fromEntries(selects.filter(({ select }) => select.value).map(({ field, select }) => [field.id, select.value])),
+    };
+    try {
+      if (withTicket) report.ticket = await createTicket(report);
+      state.textContent = "Enregistrement…";
+      await save(report);
+      title.value = "";
+      text.value = "";
+      state.textContent = report.ticket ? `Noté, ticket ${report.ticket}.` : "Noté.";
+      refresh();
+      onChange();
+    } catch (err) {
+      state.className = "bp-state bad";
+      // A ticket that exists while the write failed has to be named, or it is created twice.
+      state.textContent = report.ticket
+        ? `${report.ticket} est créé, mais le signalement n'a pas pu être enregistré : ${err?.message ?? err}`
+        : String(err?.message ?? err);
+    } finally {
+      ticket.disabled = send.disabled = false;
+    }
+  }
+
+  ticket.addEventListener("click", () => file(true));
+  send.addEventListener("click", () => file(false));
+
+  /** Call after the board's own store changes, so the count and the list follow. */
+  function refresh() {
+    renderCount();
+    if (!panel.hidden && !bodies.list.hidden) renderList();
+  }
+
+  showTab("report");
+  renderCount();
+  (themeHost ?? document.body).append(pill);
+  document.body.append(bubble, panel);
+  // `pill` comes back so a page that rebuilds its header can put it back: appending an
+  // existing node moves it, so re-placing costs nothing and loses no listener.
+  return { refresh, pill, setVariant: applyTheme };
+}
+
+</script>
+
+<script>
+(function () {
+  new ResizeObserver(function () {
+    document.documentElement.style.setProperty("--topbar-h", document.getElementById("topbar").offsetHeight + "px");
+  }).observe(document.getElementById("topbar"));
+  new ResizeObserver(function () {
+    document.documentElement.style.setProperty("--toolbar-h", document.querySelector(".toolbar").offsetHeight + "px");
+  }).observe(document.querySelector(".toolbar"));
+
+  // Every string the board shows, per language; t() falls back to French.
+  var I18N = {
+    fr: {
+      "title": "Journal de journée",
+      "today": "Aujourd'hui",
+      "nav.zoomOut": "Resserrer les heures",
+      "nav.zoomIn": "Espacer les heures",
+      "settings": "Réglages",
+      "nav.settingsBtn": "Réglages du journal",
+      "sessions": "Sessions",
+      "tickets": "Tickets",
+      "toolbar.views": "Une colonne par",
+      "toolbar.addons": "Colonnes à afficher",
+      "find.title": "Trouve-moi",
+      "range": "{from} à {to}",
+      "showDay": "Voir la journée", "nav.hub": "Claudar",
+      "sum.withClaude": "{d} avec Claude",
+      "sum.outside": " (dont {d} hors heures)",
+      "sum.sessions": "{n} session(s)",
+      "sum.automated": " dont {n} automatiques",
+      "sum.tickets": "{n} ticket(s)",
+      "sum.zone": "heures en {zone}",
+      "sum.noStatuses": "statuts Jira pas encore lus : demande /claudar-journal à Claude",
+      "sum.sourceError": "source en erreur : {sources}",
+      "empty.noSession": "Aucune session ce jour-là.",
+      "empty.noMatch": "Rien ne correspond aux filtres ce jour-là.",
+      "src.réunions": "Réunions",
+      "src.agenda": "Agenda",
+      "col.meetings": "{n} · réunion(s)",
+      "col.sessions": "{n} sessions",
+      "noTicket": "Sans ticket",
+      "noTicketLower": "sans ticket",
+      "col.noTicketSub": "{d} · sessions sans ticket",
+      "automated": "Automatiques",
+      "col.automated": "Automatiques · {n}",
+      "col.automatedSub": "sans interface · {repos}",
+      "col.otherTickets": "Autres tickets · {n}",
+      "filter.columns": "{n} colonne(s) sur {total} · ",
+      "filter.dropped": "{n} masquée(s) faute de place · ",
+      "filter.maskedOnly": "masquées seulement : les trous comptent tout",
+      "lunch": "dîner",
+      "answer.dîner": "dîner",
+      "answer.réunion": "réunion",
+      "answer.hors Claude": "hors Claude",
+      "hole.ignored": "ignoré",
+      "hole.ask": "Qu'est-ce que tu faisais ?",
+      "hole.aria": "Trou de {from} à {to} : {what}",
+      "search.placeholder": "Chercher…",
+      "search.aria": "Chercher dans {name}",
+      "clearAll": "Tout effacer",
+      "view.session": "Par session",
+      "view.ticket": "Par ticket",
+      "view.ledger": "Ledger",
+      "ledger.loading": "Lecture des transcripts…",
+      "ledger.failed": "Le ledger n'a pas pu être lu : {msg}",
+      "ledger.empty": "Aucun outil ce jour-là.",
+      "ledger.timeline": "Voir la ligne de temps ({n})",
+      "ledger.unrecognised": "lignes non reconnues : {n}",
+      "ledger.dropped": "entrées plus anciennes non affichées : {n}",
+      "ledger.col.kind": "Type",
+      "ledger.col.name": "Nom",
+      "ledger.col.count": "Fois",
+      "ledger.col.first": "Première",
+      "ledger.col.last": "Dernière",
+      "kind.instructions": "instructions",
+      "kind.rule": "règles",
+      "kind.skill": "skills",
+      "kind.mcp": "MCP",
+      "kind.agent": "agents",
+      "kind.command": "commandes",
+      "kind.tool": "outils",
+      "kind.hook": "hooks",
+      "addon.show": "Afficher la colonne {label}",
+      "addon.hide": "Masquer la colonne {label}",
+      "holes.pending": "Trous à qualifier · {n}",
+      "holes.done": "Trous · {n} qualifié(s)",
+      "find.intro": "Quand et dans quelle session un ticket a été travaillé. Un numéro seul prend le premier préfixe du profil Claudar ; Jira est consulté aussi.",
+      "find.close": "Fermer Trouve-moi",
+      "find.placeholder": "ABC-1234, 1234 ou un mot du titre",
+      "find.inputAria": "Ticket à trouver",
+      "find.go": "Chercher",
+      "find.invalid": "Un ticket comme ABC-1234, son numéro, ou choisis-le dans la liste.",
+      "find.searching": "Recherche dans tout le journal et dans Jira…",
+      "find.untitled": "sans titre",
+      "find.assigned": "Assigné à {name}",
+      "find.unassigned": "Non assigné",
+      "find.notInJira": "N'existe pas dans Jira.",
+      "find.noIssue": "Issue pas lue : dépôt introuvable, ou gh / glab n'a pas répondu.",
+      "find.noToken": "Jira pas consulté : pas de site ou de jeton Jira dans le profil Claudar (~/.config/claudar/profile.json).",
+      "find.jiraDown": "Jira n'a pas répondu.",
+      "find.none": "Aucune session Claude ne l'a travaillé dans le journal.",
+      "find.total": "{d} avec Claude · {n} jour(s)",
+      "find.automated": " · automatique",
+      "find.openFirst": "Ouvrir le premier moment de cette session",
+      "find.openBlock": "Ouvrir ce bloc · {d}",
+      "find.failed": "La recherche a échoué : {msg}",
+      "session": "Session",
+      "sessionShort": "Session {id}",
+      "sessionAutomated": "Automatique · {prompt}",
+      "holes.title": "Les trous de la journée",
+      "holes.toQualify": "{n} à qualifier",
+      "holes.allDone": "tout est qualifié",
+      "holes.sub": "Aucune session Claude ni réunion pendant 30 minutes ou plus, dans tes heures de travail. Calculés sur toute la journée, colonnes masquées comprises.",
+      "hole.other": "autre chose…",
+      "hole.otherAriaAt": "Autre réponse pour {at}",
+      "hole.otherAria": "Autre réponse",
+      "hole.ignore": "ignorer",
+      "hole.ignoreButton": "Ignorer",
+      "hole.see": "voir dans la journée",
+      "hole.title": "Trou · {range}",
+      "hole.answered": "Répondu : {answer}",
+      "hole.body": "Aucune session Claude n'était active pendant {d}. Qu'est-ce que tu faisais ?",
+      "hole.last": " La dernière fois à cette heure-là : {suggestion}.",
+      "close": "Fermer",
+      "detail.noTitleYet": "Titre et assigné pas encore lus dans Jira : demande /claudar-journal à Claude.",
+      "detail.assignee": "Assigné",
+      "detail.open": "Ouvrir {key}",
+      "detail.statusToday": "Statut aujourd'hui",
+      "tab.done": "Ce qu'on a fait",
+      "tab.commits": "Commits",
+      "tab.files": "Fichiers",
+      "foot.block": "Ce bloc",
+      "foot.repo": "Repo",
+      "foot.branch": "Branche",
+      "conv.whole": "Conversation complète",
+      "ticket.change": "Changer de ticket",
+      "ticket.attach": "Rattacher à un ticket",
+      "ticket.aria": "Ticket de ce bloc, ou son numéro",
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "conv.blocks": "{label} · {n} blocs",
+      "conv.readingTicket": "Lecture de tous les moments du ticket…",
+      "conv.back": "← Retour au bloc",
+      "conv.reading": "Lecture du transcript…",
+      "conv.sub": "{d} sur {days} jour(s), {sessions} session(s)",
+      "conv.empty": "Rien dans le transcript pour cette période (session sans interface, ou transcript supprimé).",
+      "conv.jump": "Aller au bloc",
+      "conv.block": "Bloc {n}",
+      "conv.blockOf": "Bloc {n} sur {total}",
+      "conv.tools": "{n} appel(s) d'outil · {at}",
+      "conv.you": "Toi",
+      "conv.thinking": "Claude réfléchit",
+      "conv.asks": "Claude demande",
+      "conv.answerHeader": "{header} : ",
+      "conv.note": "note : ",
+      "conv.turn": "── tour de {d} ──",
+      "conv.truncated": "Arrêté à 600 éléments : prends le bloc plutôt que toute la session.",
+      "conv.failed": "Lecture impossible : {msg}",
+      "graph.reading": "Lecture de l'historique de {ticket} sur toutes les branches…",
+      "graph.repoHead": "{repo} · {n} commit(s) du ticket en tout, dont {today} ce jour-là",
+      "graph.pickOf": "↪ {short} cherry-pick de {of}",
+      "graph.none": "Aucun commit de {ticket} dans ce repo.",
+      "graph.unknownBranch": "branche inconnue",
+      "graph.picked": "cherry-pické ×{n}",
+      "graph.others": "{n} autre(s) commit(s) faits pendant ces blocs, sur d'autres tickets",
+      "graph.failed": "Historique illisible : {msg}",
+      "ev.hours": "Heures",
+      "ev.planned": "Prévu à l'agenda",
+      "ev.note": "Note",
+      "ev.duration": "Durée",
+      "ev.with": "Avec",
+      "ev.ticket": "Ticket",
+      "ev.source": "Source",
+      "ev.plusAgenda": " + agenda",
+      "load.day": "Reconstitution de la journée…",
+      "load.dayOf": "Reconstitution du {date}…",
+      "load.nothing": "Rien à montrer pour {day} : {msg}",
+      "kind.page": "Défaut du journal",
+      "kind.data": "Journée mal reconstituée",
+      "kind.idea": "Amélioration",
+      "set.sub": "Enregistrés dans ~/.config/claudar/journal/config.json, sur ce poste seulement.",
+      "set.hours": "Heures de travail",
+      "set.to": "à",
+      "set.hoursHint": "Les trous ne sont cherchés que dans ces heures.",
+      "set.lunch": "Dîner",
+      "set.lunchHint": "Jamais demandé comme un trou.",
+      "set.icsSetPlaceholder": "configurée · colle une autre adresse pour la remplacer",
+      "set.icsRemove": " retirer",
+      "set.ics": "Agenda en direct",
+      "set.icsIsSet": "Une adresse est configurée. ",
+      "set.icsHint": "L'« adresse secrète au format iCal » de ton agenda Google. Elle n'est jamais réaffichée.",
+      "set.calendars": "Calendriers", "set.calendarsHint": "Lus par « Synchroniser l'agenda ». Aucun coché : le principal.", "set.calendarsFind": "Chercher mes calendriers",
+      "sync.button": "Synchroniser l'agenda", "sync.running": "Lecture de l'agenda…", "sync.done": "{n} événement(s)", "sync.failed": "Pas synchronisé : {msg}",
+      "set.autostart": "Démarrage automatique",
+      "set.autostartHint": "Le board démarre avec les sessions Claude.",
+      "set.failed": "Pas enregistré : {msg}",
+      "start.noActivity": "Aucune activité enregistrée. Le hook d'activité du plugin l'écrit, pour les sessions démarrées après son installation.",
+      "start.serverDown": "Le serveur du journal ne répond pas ({msg}). Lance node bin/claudar-journal.mjs open."
+    },
+    en: {
+      "title": "Day journal",
+      "today": "Today",
+      "nav.zoomOut": "Tighten the hours",
+      "nav.zoomIn": "Spread the hours",
+      "settings": "Settings",
+      "nav.settingsBtn": "Journal settings",
+      "sessions": "Sessions",
+      "tickets": "Tickets",
+      "toolbar.views": "One column per",
+      "toolbar.addons": "Columns to show",
+      "find.title": "Find me",
+      "range": "{from} to {to}",
+      "showDay": "Show the day", "nav.hub": "Claudar",
+      "sum.withClaude": "{d} with Claude",
+      "sum.outside": " ({d} of it outside hours)",
+      "sum.sessions": "{n} session(s)",
+      "sum.automated": ", {n} automated",
+      "sum.tickets": "{n} ticket(s)",
+      "sum.zone": "hours in {zone}",
+      "sum.noStatuses": "Jira statuses not read yet: ask Claude for /claudar-journal",
+      "sum.sourceError": "source in error: {sources}",
+      "empty.noSession": "No session that day.",
+      "empty.noMatch": "Nothing matches the filters that day.",
+      "src.réunions": "Meetings",
+      "src.agenda": "Calendar",
+      "col.meetings": "{n} · meeting(s)",
+      "col.sessions": "{n} sessions",
+      "noTicket": "No ticket",
+      "noTicketLower": "no ticket",
+      "col.noTicketSub": "{d} · sessions with no ticket",
+      "automated": "Automated",
+      "col.automated": "Automated · {n}",
+      "col.automatedSub": "headless · {repos}",
+      "col.otherTickets": "Other tickets · {n}",
+      "filter.columns": "{n} of {total} column(s) · ",
+      "filter.dropped": "{n} hidden for lack of room · ",
+      "filter.maskedOnly": "hidden only: the gaps count everything",
+      "lunch": "lunch",
+      "answer.dîner": "lunch",
+      "answer.réunion": "meeting",
+      "answer.hors Claude": "away from Claude",
+      "hole.ignored": "ignored",
+      "hole.ask": "What were you doing?",
+      "hole.aria": "Gap from {from} to {to}: {what}",
+      "search.placeholder": "Search…",
+      "search.aria": "Search in {name}",
+      "clearAll": "Clear all",
+      "view.session": "By session",
+      "view.ticket": "By ticket",
+      "view.ledger": "Ledger",
+      "ledger.loading": "Reading the transcripts…",
+      "ledger.failed": "The ledger could not be read: {msg}",
+      "ledger.empty": "No tool used that day.",
+      "ledger.timeline": "Show the timeline ({n})",
+      "ledger.unrecognised": "unrecognised rows: {n}",
+      "ledger.dropped": "older entries not shown: {n}",
+      "ledger.col.kind": "Kind",
+      "ledger.col.name": "Name",
+      "ledger.col.count": "Times",
+      "ledger.col.first": "First",
+      "ledger.col.last": "Last",
+      "kind.instructions": "instructions",
+      "kind.rule": "rules",
+      "kind.skill": "skills",
+      "kind.mcp": "MCP",
+      "kind.agent": "agents",
+      "kind.command": "commands",
+      "kind.tool": "tools",
+      "kind.hook": "hooks",
+      "addon.show": "Show the {label} column",
+      "addon.hide": "Hide the {label} column",
+      "holes.pending": "Gaps to qualify · {n}",
+      "holes.done": "Gaps · {n} qualified",
+      "find.intro": "When, and in which session, a ticket was worked on. A bare number takes the first prefix of the Claudar profile; Jira is checked too.",
+      "find.close": "Close Find me",
+      "find.placeholder": "ABC-1234, 1234 or a word of the title",
+      "find.inputAria": "Ticket to find",
+      "find.go": "Search",
+      "find.invalid": "A ticket like ABC-1234, its number, or pick it from the list.",
+      "find.searching": "Searching the whole journal and Jira…",
+      "find.untitled": "untitled",
+      "find.assigned": "Assigned to {name}",
+      "find.unassigned": "Unassigned",
+      "find.notInJira": "Does not exist in Jira.",
+      "find.noIssue": "Issue not read: repository not found, or gh / glab did not answer.",
+      "find.noToken": "Jira not checked: no Jira site or token in the Claudar profile (~/.config/claudar/profile.json).",
+      "find.jiraDown": "Jira did not answer.",
+      "find.none": "No Claude session worked on it in the journal.",
+      "find.total": "{d} with Claude · {n} day(s)",
+      "find.automated": " · automated",
+      "find.openFirst": "Open this session's first moment",
+      "find.openBlock": "Open this block · {d}",
+      "find.failed": "The search failed: {msg}",
+      "session": "Session",
+      "sessionShort": "Session {id}",
+      "sessionAutomated": "Automated · {prompt}",
+      "holes.title": "The day's gaps",
+      "holes.toQualify": "{n} to qualify",
+      "holes.allDone": "all qualified",
+      "holes.sub": "No Claude session or meeting for 30 minutes or more, within your work hours. Computed over the whole day, hidden columns included.",
+      "hole.other": "something else…",
+      "hole.otherAriaAt": "Other answer for {at}",
+      "hole.otherAria": "Other answer",
+      "hole.ignore": "ignore",
+      "hole.ignoreButton": "Ignore",
+      "hole.see": "see in the day",
+      "hole.title": "Gap · {range}",
+      "hole.answered": "Answered: {answer}",
+      "hole.body": "No Claude session was active for {d}. What were you doing?",
+      "hole.last": " Last time at this hour: {suggestion}.",
+      "close": "Close",
+      "detail.noTitleYet": "Title and assignee not read from Jira yet: ask Claude for /claudar-journal.",
+      "detail.assignee": "Assignee",
+      "detail.open": "Open {key}",
+      "detail.statusToday": "Status today",
+      "tab.done": "What was done",
+      "tab.commits": "Commits",
+      "tab.files": "Files",
+      "foot.block": "This block",
+      "foot.repo": "Repo",
+      "foot.branch": "Branch",
+      "conv.whole": "Full conversation",
+      "ticket.change": "Change ticket",
+      "ticket.attach": "Attach to a ticket",
+      "ticket.aria": "This block's ticket, or its number",
+      "save": "Save",
+      "cancel": "Cancel",
+      "conv.blocks": "{label} · {n} blocks",
+      "conv.readingTicket": "Reading every moment of the ticket…",
+      "conv.back": "← Back to the block",
+      "conv.reading": "Reading the transcript…",
+      "conv.sub": "{d} over {days} day(s), {sessions} session(s)",
+      "conv.empty": "Nothing in the transcript for this period (headless session, or transcript deleted).",
+      "conv.jump": "Go to block",
+      "conv.block": "Block {n}",
+      "conv.blockOf": "Block {n} of {total}",
+      "conv.tools": "{n} tool call(s) · {at}",
+      "conv.you": "You",
+      "conv.thinking": "Claude is thinking",
+      "conv.asks": "Claude asks",
+      "conv.answerHeader": "{header}: ",
+      "conv.note": "note: ",
+      "conv.turn": "── turn of {d} ──",
+      "conv.truncated": "Stopped at 600 items: open the block rather than the whole session.",
+      "conv.failed": "Could not read: {msg}",
+      "graph.reading": "Reading the history of {ticket} on every branch…",
+      "graph.repoHead": "{repo} · {n} commit(s) of the ticket in all, {today} of them that day",
+      "graph.pickOf": "↪ {short} cherry-pick of {of}",
+      "graph.none": "No commit of {ticket} in this repo.",
+      "graph.unknownBranch": "unknown branch",
+      "graph.picked": "cherry-picked ×{n}",
+      "graph.others": "{n} other commit(s) made during these blocks, on other tickets",
+      "graph.failed": "History unreadable: {msg}",
+      "ev.hours": "Hours",
+      "ev.planned": "Planned in the calendar",
+      "ev.note": "Note",
+      "ev.duration": "Duration",
+      "ev.with": "With",
+      "ev.ticket": "Ticket",
+      "ev.source": "Source",
+      "ev.plusAgenda": " + calendar",
+      "load.day": "Rebuilding the day…",
+      "load.dayOf": "Rebuilding {date}…",
+      "load.nothing": "Nothing to show for {day}: {msg}",
+      "kind.page": "Journal defect",
+      "kind.data": "Day rebuilt wrong",
+      "kind.idea": "Improvement",
+      "set.sub": "Saved in ~/.config/claudar/journal/config.json, on this workstation only.",
+      "set.hours": "Work hours",
+      "set.to": "to",
+      "set.hoursHint": "Gaps are only looked for within these hours.",
+      "set.lunch": "Lunch",
+      "set.lunchHint": "Never asked as a gap.",
+      "set.icsSetPlaceholder": "set · paste another address to replace it",
+      "set.icsRemove": " remove",
+      "set.ics": "Live calendar",
+      "set.icsIsSet": "An address is set. ",
+      "set.icsHint": "The \"secret address in iCal format\" of your Google Calendar. It is never shown again.",
+      "set.calendars": "Calendars", "set.calendarsHint": "Read by “Sync calendar”. None ticked: the primary one.", "set.calendarsFind": "Find my calendars",
+      "sync.button": "Sync calendar", "sync.running": "Reading the calendar…", "sync.done": "{n} event(s)", "sync.failed": "Not synced: {msg}",
+      "set.autostart": "Automatic start",
+      "set.autostartHint": "The board starts with the Claude sessions.",
+      "set.failed": "Not saved: {msg}",
+      "start.noActivity": "No activity recorded. The plugin's activity hook writes it, for the sessions started after its install.",
+      "start.serverDown": "The journal server does not answer ({msg}). Run node bin/claudar-journal.mjs open."
+    }
+  };
+  var LANG = "fr", LOCALE = "fr-CA";
+  function t(key, vars) {
+    var s = I18N[LANG] && I18N[LANG][key] != null ? I18N[LANG][key] : I18N.fr[key];
+    if (s == null) return key;
+    return vars ? s.replace(/\{(\w+)\}/g, function (m, k) { return vars[k] != null ? String(vars[k]) : m; }) : s;
+  }
+  function setLanguage(lang) {
+    LANG = I18N[lang] ? lang : "fr";
+    LOCALE = LANG === "en" ? "en-CA" : "fr-CA";
+    document.documentElement.lang = LANG;
+    document.title = t("title");
+    // Static markup names its key: data-i18n for the text, data-i18n-<attribute> for an attribute.
+    document.querySelectorAll("[data-i18n]").forEach(function (n) { n.textContent = t(n.getAttribute("data-i18n")); });
+    ["aria-label", "title"].forEach(function (attr) {
+      document.querySelectorAll("[data-i18n-" + attr + "]").forEach(function (n) { n.setAttribute(attr, t(n.getAttribute("data-i18n-" + attr))); });
+    });
+  }
+  // Hole answers are stored in French, which the server's suggestions compare against: only the label is translated.
+  var HOLE_ANSWERS = ["dîner", "réunion", "hors Claude"];
+  function answerLabel(value) { return HOLE_ANSWERS.indexOf(value) >= 0 ? t("answer." + value) : value; }
+  function sourceName(source) { var k = "src." + source; return t(k) !== k ? t(k) : source.charAt(0).toUpperCase() + source.slice(1); }
+
+  var days = [], model = null, reports = [];
+  // Multiple selection in each filter: tickets ("" is no ticket) survive a change of day, sessions do not.
+  var pickedTickets = {}, pickedSessions = {}, keepSessions = false;
+  // Columns turned off with the add-on toggles (a source such as réunions or agenda, or the headless sessions).
+  var hidden = {};
+  // One column per session by default; per ticket gathers the sessions that worked on one ticket.
+  var view = "session";
+  try { var savedView = localStorage.getItem("claudar-journal-view"); if (savedView === "ticket" || savedView === "ledger") view = savedView; } catch (e) {}
+  // The Ledger view's data, read from /api/ledger/<day> when the view first shows that day.
+  var ledger = null;
+  var COL_MIN = 100;
+  try { hidden = JSON.parse(localStorage.getItem("claudar-journal-hidden") || "{}") || {}; } catch (e) {}
+  // Pixels per hour, down the page. Tall by default: one session often switches tickets every few minutes.
+  var ZOOMS = [60, 120, 240, 480, 960], zoom = 2;
+  try { var saved = localStorage.getItem("claudar-journal-vzoom"); if (saved !== null && ZOOMS[Number(saved)]) zoom = Number(saved); } catch (e) {}
+  var $ = function (id) { return document.getElementById(id); };
+  var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  // Hours in the zone the day was cut in, which under WSL2 can differ from the browser's.
+  var hm = function (iso) { return new Date(iso).toLocaleTimeString(LOCALE, { hour: "2-digit", minute: "2-digit", timeZone: model && model.timeZone || undefined }); };
+  // A session can run over several days: wherever it is told, its hours carry their date.
+  var dateOf = function (iso) { return new Date(iso).toLocaleDateString(LOCALE, { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: model && model.timeZone || undefined }); };
+  var shortDate = function (iso) { return new Date(iso).toLocaleDateString(LOCALE, { day: "numeric", month: "short", year: "numeric", timeZone: model && model.timeZone || undefined }); };
+  var dhm = function (iso) { return shortDate(iso) + ", " + hm(iso); };
+  var between = function (from, to) { return shortDate(from) === shortDate(to) ? shortDate(from) + ", " + t("range", { from: hm(from), to: hm(to) }) : t("range", { from: dhm(from), to: dhm(to) }); };
+  var dur = function (min) { return min >= 60 ? Math.floor(min / 60) + " h " + String(min % 60).padStart(2, "0") : min + " min"; };
+
+  function colorOf(ticket) {
+    // FNV-1a, then spread by the golden angle: neighbouring keys (ABC-8516, ABC-8517) get distant hues.
+    var h = 2166136261;
+    for (var i = 0; i < ticket.length; i++) h = Math.imul(h ^ ticket.charCodeAt(i), 16777619) >>> 0;
+    return "hsl(" + Math.round((h % 1000) * 137.508) % 360 + " 70% 68%)";
+  }
+
+  function api(path, body) {
+    return fetch(path, body ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) } : {})
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error(j.error || r.status); return j; }); });
+  }
+
+  function render() {
+    var tl = $("timeline");
+    tl.querySelectorAll(":scope > :not(.loader)").forEach(function (n) { n.remove(); });
+    renderHolesButton();
+    if (!model) return;
+    $("dayname").textContent = new Date(model.day + "T12:00:00").toLocaleDateString(LOCALE, { weekday: "long", day: "numeric", month: "long" });
+    var total = model.totals.reduce(function (s, t) { return s + t.activeMinutes; }, 0);
+    var tickets = model.totals.filter(function (t) { return t.ticket; }).length;
+    $("summary").textContent = t("sum.withClaude", { d: dur(total) }) + (model.outsideMinutes ? t("sum.outside", { d: dur(model.outsideMinutes) }) : "") + " · " + t("sum.sessions", { n: model.lanes.length }) + (model.lanes.some(function (l) { return l.automated; }) ? t("sum.automated", { n: model.lanes.filter(function (l) { return l.automated; }).length }) : "") + " · " + t("sum.tickets", { n: tickets }) + " · " + t("sum.zone", { zone: model.timeZone || Intl.DateTimeFormat().resolvedOptions().timeZone }) +
+      (model.statusesFetchedAt || !(settings.jira && settings.jira.site) ? "" : " · " + t("sum.noStatuses")) +
+      (model.sourceErrors && model.sourceErrors.length ? " · " + t("sum.sourceError", { sources: model.sourceErrors.map(function (e) { return e.source; }).join(", ") }) : "");
+    if (view === "ledger") {
+      fillFilterOptions();
+      renderFilters();
+      renderViews();
+      renderAddons(model.lanes.some(function (l) { return l.automated; }) ? [{ key: "automated" }] : []);
+      renderLedger(tl);
+      return;
+    }
+    if (!model.window) { tl.appendChild(el("p", "empty muted", t("empty.noSession"))); return; }
+
+    // The axis covers the work hours too, so a late start still shows the hole before it.
+    var first = model.workHours && model.workHours.start < model.window.start ? model.workHours.start : model.window.start;
+    var last = model.workHours && model.workHours.end > model.window.end ? model.workHours.end : model.window.end;
+    // Today, the axis runs to now: the red line has somewhere to be even after the last session.
+    var isToday = model.day === new Date().toLocaleDateString("en-CA", { timeZone: model.timeZone || undefined });
+    if (isToday && new Date() > new Date(last)) last = new Date().toISOString();
+    var start = new Date(first); start.setMinutes(0, 0, 0);
+    var end = new Date(last); if (end.getMinutes() || end.getSeconds()) { end.setHours(end.getHours() + 1, 0, 0, 0); }
+    var span = end - start;
+    var pct = function (iso) { return ((new Date(iso) - start) / span) * 100; };
+
+    var hourPx = ZOOMS[zoom], height = (span / 3600000) * hourPx;
+    var y = function (iso) { return ((new Date(iso) - start) / 3600000) * hourPx; };
+
+    var people = model.lanes.filter(function (l) { return !l.automated; });
+    var bots = model.lanes.filter(function (l) { return l.automated; });
+    var itemsOf = function (lanes) { return lanes.reduce(function (all, l) { return all.concat(l.blocks.map(function (b) { return { lane: l, b: b }; })); }, []); };
+    // Meetings first: they are what explains the gaps between the sessions.
+    var cols = (model.sources || []).map(function (src) {
+      return { key: "source:" + src.source, source: src, name: sourceName(src.source), sub: t("col.meetings", { n: src.blocks.length }) };
+    });
+    if (view === "ticket") {
+      var byTicket = {}, order = [];
+      itemsOf(people).forEach(function (it) {
+        var k = it.b.ticket || "";
+        if (!byTicket[k]) { byTicket[k] = []; order.push(k); }
+        byTicket[k].push(it);
+      });
+      var minutes = function (items) { return items.reduce(function (m, it) { return m + it.b.activeMinutes; }, 0); };
+      order.filter(function (k) { return k; }).sort(function (x, y) { return minutes(byTicket[y]) - minutes(byTicket[x]); }).forEach(function (k) {
+        var info = model.tickets && model.tickets[k];
+        var sessions = byTicket[k].map(function (it) { return it.lane.session; }).filter(function (v, i, all) { return all.indexOf(v) === i; }).length;
+        cols.push({ ticket: k, items: byTicket[k], name: k, title: info && info.title, sub: (info && info.title ? info.title + " · " : "") + dur(minutes(byTicket[k])) + (sessions > 1 ? " · " + t("col.sessions", { n: sessions }) : "") });
+      });
+      if (byTicket[""]) cols.push({ key: "noticket", items: byTicket[""], name: t("noTicket"), sub: t("col.noTicketSub", { d: dur(minutes(byTicket[""])) }) });
+    } else {
+      people.forEach(function (l) { cols.push({ items: itemsOf([l]), name: sessionName(l), sub: laneSub(l) }); });
+    }
+    if (bots.length) {
+      var repos = bots.map(function (l) { return l.repo; }).filter(function (r, i, all) { return all.indexOf(r) === i; });
+      cols.push({ key: "automated", items: itemsOf(bots), name: t("col.automated", { n: bots.length }), sub: t("col.automatedSub", { repos: repos.slice(0, 3).join(", ") + (repos.length > 3 ? " +" + (repos.length - 3) : "") }), automated: true });
+    }
+
+    fillFilterOptions();
+    renderFilters();
+    renderViews();
+    renderAddons(cols);
+    cols = cols.filter(function (c) { return !hidden[c.key]; });
+    // Each filter keeps the columns with a block it selects, and dims that column's other blocks.
+    // Meeting columns follow their own toggles only.
+    var tSel = Object.keys(pickedTickets), sSel = Object.keys(pickedSessions), filtering = tSel.length + sSel.length > 0;
+    var itemHit = function (it) { return (!tSel.length || pickedTickets[it.b.ticket || ""]) && (!sSel.length || pickedSessions[it.lane.session]); };
+    var total = cols.length;
+    if (filtering) cols = cols.filter(function (c) { return c.source || c.items.some(itemHit); });
+    // Only the columns that fit the window are shown. Per ticket, the shortest tickets share one
+    // column; per session, the headless sessions go first, then the shortest sessions.
+    var fit = Math.max(3, Math.floor((tl.clientWidth - 56) / COL_MIN)), dropped = 0;
+    var minutesOf = function (c) { return (c.items || []).reduce(function (m, it) { return m + it.b.activeMinutes; }, 0); };
+    if (view === "ticket") {
+      var tix = cols.filter(function (c) { return c.ticket; });
+      var slots = fit - (cols.length - tix.length);
+      if (tix.length > slots && slots >= 2) {
+        var rest = tix.slice(slots - 1);
+        var others = { items: rest.reduce(function (all, c) { return all.concat(c.items); }, []), name: t("col.otherTickets", { n: rest.length }), sub: rest.map(function (c) { return c.ticket; }).join(", "), mixed: true };
+        var at = cols.indexOf(rest[0]);
+        cols = cols.filter(function (c) { return rest.indexOf(c) < 0; });
+        cols.splice(at, 0, others);
+      }
+    }
+    if (cols.length > fit) {
+      var candidates = cols.filter(function (c) { return !c.source; }).sort(function (x, y) { return (y.automated ? 1 : 0) - (x.automated ? 1 : 0) || minutesOf(x) - minutesOf(y); });
+      var gone = candidates.slice(0, cols.length - fit);
+      dropped = gone.length;
+      cols = cols.filter(function (c) { return gone.indexOf(c) < 0; });
+    }
+    var masked = filtering || Object.keys(hidden).some(function (k) { return hidden[k]; });
+    $("filtercount").textContent = (filtering ? t("filter.columns", { n: cols.length, total: total }) : "") + (dropped ? t("filter.dropped", { n: dropped }) : "") + (masked || dropped ? t("filter.maskedOnly") : "");
+    if (!cols.length) { tl.appendChild(el("p", "empty muted", t("empty.noMatch"))); return; }
+    var dimmed = function (hit) { return filtering && !hit; };
+
+    var grid = el("div", "grid");
+    grid.style.setProperty("--cols", cols.length);
+    grid.style.setProperty("--hour-px", hourPx + "px");
+    grid.appendChild(el("div", "colhead corner"));
+    cols.forEach(function (c) {
+      var head = el("div", "colhead" + (c.automated ? " automated" : ""));
+      head.appendChild(el("div", "name", c.name));
+      if (c.sub) head.appendChild(el("div", "muted", c.sub));
+      head.title = c.name + (c.sub ? " · " + c.sub : "");
+      grid.appendChild(head);
+    });
+
+    var body = el("div", "body-row");
+    body.style.cssText = "grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; position: relative; height: " + height + "px";
+    var axis = el("div", "axis");
+    for (var tickAt = new Date(start); tickAt <= end; tickAt.setHours(tickAt.getHours() + 1)) {
+      var tick = el("span", "tick muted", Number(new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hourCycle: "h23", timeZone: model.timeZone || undefined }).format(tickAt)) + " h");
+      tick.style.top = ((tickAt - start) / 3600000) * hourPx + "px"; axis.appendChild(tick);
+    }
+    body.appendChild(axis);
+    // Outside work hours is shaded, lunch is a band: both from the developer's config.
+    function band(cls, from, to, text) {
+      var a = Math.max(0, y(from)), b = Math.min(height, y(to));
+      if (b <= a) return;
+      var n = el("div", "band " + cls); n.style.top = a + "px"; n.style.height = (b - a) + "px";
+      if (text) n.appendChild(el("span", null, text));
+      body.appendChild(n);
+    }
+    if (model.workHours) {
+      band("offhours", start.toISOString(), model.workHours.start);
+      band("offhours", model.workHours.end, end.toISOString());
+    }
+    if (model.lunch) band("lunch", model.lunch.start, model.lunch.end, t("lunch"));
+    nowLine = null;
+    if (isToday) {
+      nowLine = { el: el("div", "nowline"), y: y, height: height };
+      nowLine.el.appendChild(el("span"));
+      body.appendChild(nowLine.el);
+      placeNowLine();
+    }
+
+    // Below this height a label is unreadable: the block keeps its colour, the tooltip says the rest.
+    var place = function (n, b) {
+      var top = y(b.start), h = Math.max(y(b.end) - top, 4);
+      n.style.top = top + "px"; n.style.height = h + "px";
+      if (h < 22) n.classList.add("narrow");
+    };
+    cols.forEach(function (c) {
+      var track = el("div", "track" + (c.automated ? " automated" : ""));
+      if (c.source) {
+        c.source.blocks.forEach(function (b) {
+          var n = el("button", "block event"); place(n, b);
+          n.appendChild(el("div", null, b.title));
+          n.appendChild(el("div", "when", t("range", { from: hm(b.start), to: hm(b.end) })));
+          var says = b.title + ", " + t("range", { from: hm(b.start), to: hm(b.end) }) + (b.detail ? ", " + b.detail : "");
+          n.setAttribute("aria-label", says); n.title = says;
+          n.addEventListener("click", function () { showEvent(c, b); });
+          track.appendChild(n);
+        });
+      } else {
+        // Blocks that overlap in one column (two sessions on one ticket at once) share its width.
+        var ends = [];
+        c.items.slice().sort(function (x, y) { return x.b.start < y.b.start ? -1 : 1; }).forEach(function (it) {
+          var i = ends.findIndex(function (e) { return e <= it.b.start; });
+          if (i < 0) { i = ends.length; ends.push(it.b.end); } else ends[i] = it.b.end;
+          it.sub = i;
+        });
+        var k = Math.max(1, ends.length);
+        c.items.forEach(function (it) {
+          var lane = it.lane, b = it.b;
+          var n = el("button", "block" + (b.ticket ? "" : " noticket") + (dimmed(itemHit(it)) ? " dim" : "")); place(n, b);
+          if (k > 1) { n.style.left = "calc(4px + (100% - 8px) * " + it.sub / k + ")"; n.style.right = "auto"; n.style.width = "calc((100% - 8px) / " + k + " - 2px)"; }
+          if (b.ticket) n.style.background = colorOf(b.ticket);
+          var label = c.ticket || c.key === "noticket" ? sessionName(lane) : c.mixed ? b.ticket + " · " + sessionName(lane) : b.ticket || t("noTicketLower");
+          n.appendChild(el("div", null, label));
+          var meta = n.appendChild(el("div", null, dur(b.activeMinutes) + " "));
+          if (b.status) meta.appendChild(el("span", "pill" + (b.status.approximate ? " approx" : ""), b.status.name));
+          var says = sessionName(lane) + " · " + (b.ticket || t("noTicketLower")) + ", " + t("range", { from: hm(b.start), to: hm(b.end) }) + ", " + dur(b.activeMinutes) + (b.status ? ", " + b.status.name : "");
+          n.setAttribute("aria-label", says); n.title = says;
+          n.addEventListener("click", function () { showDetail(lane, b); });
+          track.appendChild(n);
+        });
+      }
+      body.appendChild(track);
+    });
+    model.holes.forEach(function (h) {
+      var g = el("button", "gap" + (h.answer ? " answered" : ""));
+      g.style.top = y(h.start) + "px"; g.style.height = (y(h.end) - y(h.start)) + "px";
+      var what = h.answer ? (h.answer.kind === "ignore" ? t("hole.ignored") : answerLabel(h.answer.value)) : t("hole.ask");
+      g.appendChild(el("span", null, t("range", { from: hm(h.start), to: hm(h.end) }) + " · " + what));
+      g.setAttribute("aria-label", t("hole.aria", { from: hm(h.start), to: hm(h.end), what: what }));
+      g.addEventListener("click", function () { showHole(h); });
+      body.appendChild(g);
+    });
+    grid.appendChild(body);
+    tl.appendChild(grid);
+
+  }
+
+  function fillFilterOptions() {
+    var list = $("filter-options"); list.textContent = "";
+    var seen = {};
+    var add = function (v) { if (v && !seen[v]) { seen[v] = true; var o = document.createElement("option"); o.value = v; list.appendChild(o); } };
+    model.totals.forEach(function (t) { add(t.ticket); });
+    add(t("noTicketLower"));
+    model.lanes.filter(function (l) { return !l.automated; }).forEach(function (l) { add(sessionName(l)); });
+  }
+
+  function renderFilters() {
+    var tickets = {}, minutes = {};
+    model.lanes.forEach(function (l) { l.blocks.forEach(function (b) { var k = b.ticket || ""; tickets[k] = true; minutes[k] = (minutes[k] || 0) + b.activeMinutes; }); });
+    var ticketOptions = Object.keys(tickets).sort(function (x, y) { return minutes[y] - minutes[x]; }).map(function (k) {
+      var info = k && model.tickets && model.tickets[k];
+      return { value: k, label: k || t("noTicket"), hint: (info && info.title ? info.title + " · " : "") + dur(minutes[k]) };
+    });
+    var sessionOptions = model.lanes.filter(function (l) { return !l.automated; }).map(function (l) {
+      return { value: l.session, label: sessionName(l), hint: dur(l.blocks.reduce(function (m, b) { return m + b.activeMinutes; }, 0)) };
+    });
+    multi($("f-sessions"), t("sessions"), sessionOptions, pickedSessions);
+    multi($("f-tickets"), t("tickets"), ticketOptions, pickedTickets);
+  }
+
+  function multi(box, name, options, picked) {
+    var count = options.filter(function (o) { return picked[o.value]; }).length;
+    box.querySelector("summary").textContent = name + (count ? " · " + count : "");
+    box.classList.toggle("active", count > 0);
+    var menu = box.querySelector(".menu"), kept = menu.querySelector("input[type=search]");
+    var typed = kept ? kept.value : "";
+    menu.textContent = "";
+    var search = el("input"); search.type = "search"; search.placeholder = t("search.placeholder"); search.value = typed; search.setAttribute("aria-label", t("search.aria", { name: name }));
+    menu.appendChild(search);
+    var rows = options.map(function (o) {
+      var label = el("label"), cb = el("input"); cb.type = "checkbox"; cb.checked = !!picked[o.value];
+      cb.addEventListener("change", function () { if (cb.checked) picked[o.value] = true; else delete picked[o.value]; render(); });
+      label.appendChild(cb); label.appendChild(el("span", null, o.label)); label.appendChild(el("small", null, o.hint)); label.title = o.label + " · " + o.hint;
+      menu.appendChild(label);
+      return { label: label, text: (o.label + " " + o.hint).toLowerCase() };
+    });
+    var narrow = function () { var q = search.value.trim().toLowerCase(); rows.forEach(function (r) { r.label.hidden = q && r.text.indexOf(q) < 0; }); };
+    search.addEventListener("input", narrow); narrow();
+    if (count) {
+      var clear = el("button", "clear", t("clearAll")); clear.type = "button";
+      clear.addEventListener("click", function () { Object.keys(picked).forEach(function (k) { delete picked[k]; }); render(); });
+      menu.appendChild(clear);
+    }
+  }
+
+  function renderViews() {
+    var box = $("views"); box.textContent = "";
+    [["session", t("view.session")], ["ticket", t("view.ticket")], ["ledger", t("view.ledger")]].forEach(function (v) {
+      var b = el("button", null, v[1]); b.type = "button";
+      b.setAttribute("aria-pressed", String(view === v[0]));
+      b.addEventListener("click", function () {
+        view = v[0];
+        try { localStorage.setItem("claudar-journal-view", view); } catch (e) {}
+        render();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function renderAddons(cols) {
+    var box = $("addons"); box.textContent = "";
+    cols.filter(function (c) { return c.key; }).forEach(function (c) {
+      var label = c.source ? c.name : t("automated");
+      var b = el("button", null, label); b.type = "button";
+      b.setAttribute("aria-pressed", String(!hidden[c.key]));
+      b.title = t(hidden[c.key] ? "addon.show" : "addon.hide", { label: label });
+      b.addEventListener("click", function () {
+        if (hidden[c.key]) delete hidden[c.key]; else hidden[c.key] = true;
+        try { localStorage.setItem("claudar-journal-hidden", JSON.stringify(hidden)); } catch (e) {}
+        render();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function renderHolesButton() {
+    var btn = $("holesbtn"), holes = model ? model.holes : [];
+    var pending = holes.filter(function (h) { return !h.answer; }).length;
+    btn.hidden = !holes.length;
+    btn.textContent = pending ? t("holes.pending", { n: pending }) : t("holes.done", { n: holes.length });
+    btn.classList.toggle("attention", pending > 0);
+  }
+
+  // Every moment a ticket was worked on, across every logged day; a moment opens its day, filtered on it.
+  // Trouve-moi is a side panel that pushes the day aside, not a dialog over it: a block opened from
+  // it is then the only dialog on screen.
+  var suggestions = null;
+  function toggleFind(initial) {
+    var panel = $("findpanel");
+    if (!panel.hidden && !initial) { closeFind(); return; }
+    panel.hidden = false;
+    $("findbtn").setAttribute("aria-pressed", "true");
+    if (!panel.firstChild) buildFind(panel);
+    window.dispatchEvent(new Event("resize"));
+    var input = panel.querySelector(".combo input");
+    if (initial) { input.value = initial; panel.querySelector("form").requestSubmit(); }
+    input.focus();
+  }
+  function closeFind() {
+    $("findpanel").hidden = true;
+    $("findbtn").setAttribute("aria-pressed", "false");
+    window.dispatchEvent(new Event("resize"));
+  }
+
+  function buildFind(panel) {
+    var head = el("header");
+    var titles = el("div"); titles.appendChild(el("h2", null, t("find.title")));
+    titles.appendChild(el("p", "muted", t("find.intro")));
+    head.appendChild(titles);
+    var close = el("button", "close", "×"); close.type = "button"; close.setAttribute("aria-label", t("find.close")); close.addEventListener("click", closeFind);
+    head.appendChild(close);
+    panel.appendChild(head);
+
+    var form = el("form", "findform");
+    var combo = el("div", "combo");
+    var input = el("input"); input.placeholder = t("find.placeholder"); input.autocomplete = "off";
+    input.setAttribute("role", "combobox"); input.setAttribute("aria-expanded", "false"); input.setAttribute("aria-controls", "find-suggest"); input.setAttribute("aria-label", t("find.inputAria"));
+    var list = el("ul", "suggest"); list.id = "find-suggest"; list.setAttribute("role", "listbox"); list.hidden = true;
+    combo.append(input, list);
+    var go = el("button", null, t("find.go")); go.type = "submit";
+    form.append(combo, go);
+    var out = el("div", "found");
+    panel.append(form, out);
+
+    // The tickets of the last three months, latest first, titled from Jira when a token is set.
+    if (!suggestions) api("api/tickets").then(function (r) { suggestions = r.tickets; if (document.activeElement === input) suggest(); }, function () { suggestions = []; });
+    var active = -1, shown = [];
+    var choose = function (t) { input.value = t.ticket; list.hidden = true; input.setAttribute("aria-expanded", "false"); form.requestSubmit(); };
+    var highlight = function (i) {
+      active = i;
+      [].forEach.call(list.children, function (li, k) { li.setAttribute("aria-selected", String(k === i)); if (k === i) li.scrollIntoView({ block: "nearest" }); });
+    };
+    var suggest = function () {
+      var q = input.value.trim().toLowerCase();
+      var words = q.split(/\s+/).filter(Boolean);
+      shown = (suggestions || []).filter(function (t) { var text = (t.ticket + " " + (t.title || "")).toLowerCase(); return words.every(function (w) { return text.indexOf(w) >= 0; }); }).slice(0, 40);
+      list.textContent = "";
+      shown.forEach(function (t, i) {
+        var li = el("li"); li.setAttribute("role", "option"); li.setAttribute("aria-selected", "false");
+        var top = el("div", "top"); top.appendChild(el("b", null, t.ticket)); top.appendChild(el("small", null, shortDate(t.last + "T12:00:00") + " · " + dur(t.minutes)));
+        li.appendChild(top);
+        if (t.title) li.appendChild(el("span", null, t.title));
+        li.addEventListener("mousedown", function (e) { e.preventDefault(); choose(t); });
+        li.addEventListener("mousemove", function () { if (active !== i) highlight(i); });
+        list.appendChild(li);
+      });
+      list.hidden = !shown.length;
+      input.setAttribute("aria-expanded", String(!list.hidden));
+      active = -1;
+    };
+    input.addEventListener("focus", suggest);
+    input.addEventListener("input", suggest);
+    input.addEventListener("blur", function () { setTimeout(function () { list.hidden = true; input.setAttribute("aria-expanded", "false"); }, 120); });
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowDown" && shown.length) { e.preventDefault(); if (list.hidden) suggest(); highlight(Math.min(active + 1, shown.length - 1)); }
+      else if (e.key === "ArrowUp" && shown.length) { e.preventDefault(); highlight(Math.max(active - 1, 0)); }
+      else if (e.key === "Enter" && active >= 0 && !list.hidden) { e.preventDefault(); choose(shown[active]); }
+      else if (e.key === "Escape") { if (!list.hidden) { list.hidden = true; input.setAttribute("aria-expanded", "false"); } else closeFind(); }
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      list.hidden = true;
+      var raw = input.value.trim().toUpperCase();
+      var ticket = bareKey(raw);
+      if (!/^[A-Z][A-Z0-9]+-\d+$/.test(ticket)) {
+        var only = shown.length === 1 ? shown[0] : null;
+        if (only) { choose(only); return; }
+        out.textContent = ""; out.appendChild(el("p", "hint", t("find.invalid")));
+        return;
+      }
+      input.value = ticket;
+      out.textContent = ""; out.appendChild(el("p", "hint", t("find.searching")));
+      var jira = fetch("api/jira/" + encodeURIComponent(ticket)).then(function (res) { return res.json().then(function (j) { return { status: res.status, body: j }; }); }, function () { return { status: 0 }; });
+      Promise.all([api("api/find?ticket=" + encodeURIComponent(ticket)), jira]).then(function (both) {
+        var r = both[0], j = both[1];
+        out.textContent = "";
+        var card = el("div", "jira");
+        if (j.status === 200) {
+          var title = el("a", null, j.body.title || t("find.untitled")); var jiraHref = j.body.url || jiraUrl(j.body.ticket); if (jiraHref) { title.href = jiraHref; title.target = "_blank"; title.rel = "noopener"; }
+          var keyLine = el("div", "key"); keyLine.appendChild(el("b", null, j.body.ticket));
+          if (j.body.current) keyLine.appendChild(el("span", "status", j.body.current));
+          card.append(keyLine, title, el("div", "muted", j.body.assignee ? t("find.assigned", { name: j.body.assignee }) : t("find.unassigned")));
+        } else {
+          card.appendChild(el("div", "key")).appendChild(el("b", null, ticket));
+          card.appendChild(el("div", "muted", j.status === 404 ? t(isForgeKey(ticket) ? "find.noIssue" : "find.notInJira") : j.status === 501 ? t("find.noToken") : t("find.jiraDown")));
+        }
+        out.appendChild(card);
+        if (!r.days.length) { out.appendChild(el("p", "hint", t("find.none"))); return; }
+        out.appendChild(el("p", "total", t("find.total", { d: dur(r.totalMinutes), n: r.days.length })));
+        r.days.slice().reverse().forEach(function (d) {
+          var box = el("section", "fday");
+          var h = el("h4"); h.appendChild(el("span", null, new Date(d.day + "T12:00:00").toLocaleDateString(LOCALE, { weekday: "long", day: "numeric", month: "long", year: "numeric" }))); h.appendChild(el("small", null, dur(d.minutes)));
+          box.appendChild(h);
+          d.sessions.forEach(function (sess) {
+            var row = el("div", "sess");
+            var name = el("button", "name", (sess.title || t("sessionShort", { id: sess.session.slice(0, 8) })) + (sess.automated ? t("find.automated") : "")); name.type = "button";
+            name.title = t("find.openFirst");
+            name.addEventListener("click", function () { openBlock(d.day, sess.session, sess.moments[0].start); });
+            var top = el("div", "top"); top.append(name, el("small", null, dur(sess.minutes)));
+            row.appendChild(top);
+            var moments = el("div", "moments");
+            sess.moments.forEach(function (m) {
+              var b = el("button", null, t("range", { from: hm(m.start), to: hm(m.end) })); b.type = "button";
+              b.title = t("find.openBlock", { d: dur(m.activeMinutes) });
+              b.addEventListener("click", function () { openBlock(d.day, sess.session, m.start); });
+              moments.appendChild(b);
+            });
+            row.appendChild(moments);
+            box.appendChild(row);
+          });
+          out.appendChild(box);
+        });
+      }, function (err) { out.textContent = t("find.failed", { msg: err.message }); });
+    });
+  }
+
+  // Opens the block a moment starts in: its day first, then its dialog.
+  // Opens the block a moment starts in, over the day on screen: the day changes only if asked,
+  // with the dialog's own button.
+  function openBlock(day, session, at) {
+    (model && model.day === day ? Promise.resolve(model) : api("api/day/" + day)).then(function (dm) {
+      var lane = dm.lanes.find(function (l) { return l.session === session; });
+      if (!lane) return;
+      var when = new Date(at);
+      var block = lane.blocks.find(function (x) { return new Date(x.start) <= when && when < new Date(x.end); }) || lane.blocks.find(function (x) { return x.start >= at; }) || lane.blocks[0];
+      if (dm === model) scrollToMoment(block.start);
+      showDetail(lane, block, dm);
+    });
+  }
+
+  // Every hole of the day in one dialog, each answered in place; the dialog stays open between answers.
+  function showHoles() {
+    var pending = model.holes.filter(function (h) { return !h.answer; }).length;
+    var ui = dialogShell("transparent", t("holes.title"), pending ? t("holes.toQualify", { n: pending }) : t("holes.allDone"), t("holes.sub"));
+    ui.d.querySelector(".swatch").style.border = "1px dashed var(--muted)";
+    var list = el("div", "holelist");
+    model.holes.forEach(function (h) {
+      var span = Math.round((new Date(h.end) - new Date(h.start)) / 60000);
+      var row = el("div", "hole");
+      var when = el("div", "when"); when.appendChild(el("span", null, t("range", { from: hm(h.start), to: hm(h.end) })));
+      when.appendChild(el("span", "muted", dur(span)));
+      if (h.answer) when.appendChild(el("span", "done", "· " + (h.answer.kind === "ignore" ? t("hole.ignored") : answerLabel(h.answer.value))));
+      else if (h.suggestion) when.appendChild(el("span", "muted", "· " + answerLabel(h.suggestion) + " ?"));
+      row.appendChild(when);
+      var acts = el("div", "acts");
+      var reply = function (kind, value) { answer(h, kind, value).then(showHoles); };
+      HOLE_ANSWERS.forEach(function (v) {
+        var bt = el("button", v === (h.answer ? h.answer.value : h.suggestion) ? "primary" : null, answerLabel(v));
+        bt.addEventListener("click", function () { reply("label", v); }); acts.appendChild(bt);
+      });
+      var free = el("input"); free.placeholder = t("hole.other"); free.setAttribute("aria-label", t("hole.otherAriaAt", { at: hm(h.start) }));
+      free.addEventListener("keydown", function (e) { if (e.key === "Enter" && free.value.trim()) reply("label", free.value.trim()); });
+      acts.appendChild(free);
+      var skip = el("button", null, t("hole.ignore")); skip.addEventListener("click", function () { reply("ignore", null); }); acts.appendChild(skip);
+      var see = el("button", "link", t("hole.see")); see.addEventListener("click", function () { ui.d.close(); scrollToMoment(h.start); }); acts.appendChild(see);
+      row.appendChild(acts);
+      list.appendChild(row);
+    });
+    ui.body.appendChild(list);
+    ui.foot.remove();
+    if (!ui.d.open) ui.d.showModal();
+  }
+
+  function answerButton(hole, kind, value, text) {
+    var b = el("button", null, text); b.addEventListener("click", function () { answer(hole, kind, value); }); return b;
+  }
+
+  function answer(hole, kind, value) {
+    return api("api/answer", { day: model.day, target: "hole:" + hole.id, kind: kind, value: value }).then(function (r) { model = r.day; render(); });
+  }
+
+  function dialogShell(swatch, titleText, statusText, subText) {
+    var d = $("detail"); d.textContent = "";
+    var head = el("header");
+    var sw = el("div", "swatch"); sw.style.background = swatch; head.appendChild(sw);
+    var heading = el("div", "heading");
+    var h = el("h3"); h.id = "detail-title"; h.appendChild(el("span", null, titleText));
+    if (statusText) h.appendChild(el("span", "status", statusText));
+    heading.appendChild(h);
+    if (subText) heading.appendChild(el("div", "sub", subText));
+    head.appendChild(heading);
+    var close = el("button", "close", "×"); close.setAttribute("aria-label", t("close")); close.addEventListener("click", function () { d.close(); });
+    head.appendChild(close);
+    d.appendChild(head);
+    var body = el("div", "body"); d.appendChild(body);
+    var foot = el("footer"); d.appendChild(foot);
+    return { d: d, body: body, foot: foot };
+  }
+
+  function facts(pairs) {
+    var dl = el("dl");
+    pairs.forEach(function (p) { if (p[1] == null || p[1] === "") return; dl.appendChild(el("dt", null, p[0])); var dd = el("dd"); if (p[2]) dd.appendChild(el("code", null, p[1])); else dd.textContent = p[1]; dl.appendChild(dd); });
+    return dl;
+  }
+
+  // Under the session's name: the tickets it worked on that day, longest first, then where.
+  function laneSub(l) {
+    var t = l.tickets || [], r = l.repos && l.repos.length ? l.repos : [l.repo];
+    return (t.length ? t.slice(0, 2).join(" · ") + (t.length > 2 ? " +" + (t.length - 2) : "") + " · " : "") + r.slice(0, 2).join(", ") + (r.length > 2 ? " +" + (r.length - 2) : "");
+  }
+
+  var hms = function (iso) { return new Date(iso).toLocaleTimeString(LOCALE, { hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: model && model.timeZone || undefined }); };
+  var KIND_ORDER = ["rule", "skill", "mcp", "agent", "command", "tool", "instructions", "hook"];
+
+  function renderLedger(tl) {
+    var day = model.day;
+    if (!ledger || ledger.day !== day) {
+      tl.appendChild(el("p", "empty muted", t("ledger.loading")));
+      ledger = { day: day, pending: true };
+      api("api/ledger/" + day).then(function (d) { if (model && model.day === day) { ledger = d; render(); } },
+        function (e) { if (model && model.day === day) { ledger = { day: day, error: e.message, sessions: [] }; render(); } });
+      return;
+    }
+    if (ledger.pending) { tl.appendChild(el("p", "empty muted", t("ledger.loading"))); return; }
+    if (ledger.error) { tl.appendChild(el("p", "empty muted", t("ledger.failed", { msg: ledger.error }))); return; }
+    var sSel = Object.keys(pickedSessions);
+    var laneOf = function (session) { return model.lanes.filter(function (l) { return l.session === session; })[0]; };
+    var shown = ledger.sessions.filter(function (s) {
+      var lane = laneOf(s.session);
+      if (lane && lane.automated && hidden.automated) return false;
+      return !sSel.length || pickedSessions[s.session];
+    });
+    if (!shown.some(function (s) { return s.tools.length; })) { tl.appendChild(el("p", "empty muted", t("ledger.empty"))); return; }
+    shown.forEach(function (s) {
+      var lane = laneOf(s.session);
+      var box = el("section", "ledger");
+      box.appendChild(el("h3", null, (lane && sessionName(lane)) || s.title || s.session.slice(0, 8)));
+      var counts = KIND_ORDER.map(function (k) { return t("kind." + k) + " " + (s.counts[k] || 0); });
+      if (s.unrecognised) counts.push(t("ledger.unrecognised", { n: s.unrecognised }));
+      if (s.dropped) counts.push(t("ledger.dropped", { n: s.dropped }));
+      box.appendChild(el("p", "counts muted", (s.repos.length ? s.repos.join(", ") + " · " : "") + counts.join(" · ")));
+      if (!s.tools.length) { box.appendChild(el("p", "muted", t("ledger.empty"))); tl.appendChild(box); return; }
+      var table = el("table"), head = el("tr");
+      ["kind", "name", "count", "first", "last"].forEach(function (c) { head.appendChild(el("th", null, t("ledger.col." + c))); });
+      table.appendChild(head);
+      s.tools.slice().sort(function (a, b) { return KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) || b.count - a.count; }).forEach(function (r) {
+        var tr = el("tr");
+        tr.appendChild(el("td", null, t("kind." + r.kind)));
+        var name = el("td", "name", r.name);
+        if (r.scope) name.appendChild(el("span", "scope", r.scope));
+        tr.appendChild(name);
+        tr.appendChild(el("td", "num", String(r.count)));
+        tr.appendChild(el("td", null, hm(r.first)));
+        tr.appendChild(el("td", null, hm(r.last)));
+        table.appendChild(tr);
+      });
+      var scroll = el("div", "scroll"); scroll.appendChild(table); box.appendChild(scroll);
+      var more = el("details"); more.appendChild(el("summary", null, t("ledger.timeline", { n: s.entries.length })));
+      var list = el("ol");
+      s.entries.forEach(function (e) {
+        list.appendChild(el("li", null, [hms(e.at), t("kind." + e.kind), e.name + (e.scope ? " [" + e.scope + "]" : ""), e.detail || "", e.agentId ? "(agent " + e.agentId + ")" : ""].filter(Boolean).join("  ")));
+      });
+      more.appendChild(list); box.appendChild(more);
+      tl.appendChild(box);
+    });
+  }
+
+  function sessionName(lane) {
+    return lane.title || (lane.automated && lane.firstPrompt ? t("sessionAutomated", { prompt: lane.firstPrompt.slice(0, 60) }) : lane.repo);
+  }
+
+  function section(title, items, row) {
+    if (!items || !items.length) return null;
+    var sec = el("section"); sec.appendChild(el("h4", null, title));
+    var ul = el("ul"); items.forEach(function (it) { ul.appendChild(row(it)); }); sec.appendChild(ul);
+    return sec;
+  }
+
+  function shortPath(file) { var parts = file.split("/"); return parts.slice(-3).join("/"); }
+
+  // The block's day may not be the day on screen (a block opened from Trouve-moi): dm is its model.
+  function showDetail(lane, b, dm) {
+    dm = dm || model;
+    var tk = b.ticket && dm.tickets ? dm.tickets[b.ticket] : null;
+    var status = tk && tk.current ? tk.current : b.status ? b.status.name + (b.status.approximate ? " ≈" : "") : null;
+    var ui = dialogShell(b.ticket ? colorOf(b.ticket) : "#9aa0a6", b.ticket || t("noTicket"), status,
+      tk && tk.title ? tk.title : sessionName(lane));
+    var add = function (node) { if (node) ui.body.appendChild(node); };
+    if (tk) {
+      if (!tk.title) add(el("p", "hint", t("detail.noTitleYet")));
+      var href = tk.url || jiraUrl(tk.ticket);
+      add(facts([
+        [t("detail.assignee"), tk.assignee],
+        [t("today"), dur(tk.activeMinutes) + " · " + t("range", { from: hm(tk.first), to: hm(tk.last) })],
+        [isForgeKey(tk.ticket) ? "Issue" : "Jira", href ? href.replace(/^https?:\/\//, "") : null]
+      ]));
+      var link = ui.body.querySelector("dd:last-of-type");
+      if (link && href) { link.textContent = ""; var a = el("a", null, t("detail.open", { key: tk.ticket })); a.href = href; a.target = "_blank"; a.rel = "noopener"; link.appendChild(a); }
+      add(section(t("sessions"), tk.sessions, function (s) { var li = el("li"); li.appendChild(el("span", null, s.title || s.session.slice(0, 8))); li.appendChild(el("span", "tag", dur(s.activeMinutes))); return li; }));
+      add(section(t("detail.statusToday"), tk.transitionsToday, function (x) { var li = el("li"); li.appendChild(el("code", null, hm(x.at))); li.appendChild(el("span", null, (x.from || "?") + " → " + x.to)); return li; }));
+    }
+    // What was done, the commits and the files: one tab each, the first that has something open.
+    var prompts = tk ? tk.prompts : b.prompts, commits = tk ? tk.commits : b.commits, files = tk ? tk.files : b.files;
+    var tabs = [
+      [t("tab.done"), prompts, function (p) { var li = el("li"); li.appendChild(el("code", null, hm(p.at))); li.appendChild(el("span", null, p.text)); return li; }],
+      [t("tab.commits"), commits, null],
+      [t("tab.files"), files, function (f) { var li = el("li"); var c = el("code", null, shortPath(f)); c.title = f; li.appendChild(c); return li; }]
+    ];
+    var bar = el("div", "tabs"), panel = el("div", "tabpanel");
+    bar.setAttribute("role", "tablist");
+    // The graph loads into a holder of its own: switching tab detaches it, so a late answer never
+    // lands in another tab, and coming back shows it without loading it again.
+    var graphHolder = null;
+    var openTab = function (i) {
+      [].forEach.call(bar.children, function (btn, j) { btn.setAttribute("aria-selected", String(i === j)); });
+      panel.textContent = "";
+      if (!tabs[i][2]) {
+        if (!graphHolder) { graphHolder = el("div"); commitGraph(graphHolder, b.ticket, commits); }
+        panel.appendChild(graphHolder);
+        return;
+      }
+      var ul = el("ul"); tabs[i][1].forEach(function (it) { ul.appendChild(tabs[i][2](it)); }); panel.appendChild(ul);
+    };
+    tabs.forEach(function (tab, i) {
+      var btn = el("button", null, tab[0] + " · " + tab[1].length); btn.type = "button"; btn.setAttribute("role", "tab");
+      btn.disabled = !tab[1].length;
+      btn.addEventListener("click", function () { openTab(i); });
+      bar.appendChild(btn);
+    });
+    var first = tabs.findIndex(function (tab) { return tab[1].length; });
+    if (first >= 0) { add(bar); add(panel); openTab(first); }
+
+    // The block itself sits in the footer, with its conversation and the attachment.
+    var info = el("div", "footinfo");
+    var item = function (label, value, code) { if (!value) return; var sp = el("span"); sp.appendChild(document.createTextNode(label + " ")); sp.appendChild(el(code ? "code" : "b", null, value)); info.appendChild(sp); };
+    item(t("foot.block"), between(b.start, b.end) + " · " + dur(b.activeMinutes));
+    item(t("session"), sessionName(lane));
+    item(t("foot.repo"), b.repo);
+    item(t("foot.branch"), b.branch, true);
+    var dayFrom = lane.blocks[0].start, dayTo = lane.blocks[lane.blocks.length - 1].end;
+    var whole = el("button", null, t("conv.whole")); whole.type = "button";
+    whole.addEventListener("click", function () { showConversation(lane, b, dayFrom, dayTo, t("conv.whole"), dm); });
+    ui.foot.classList.add("oneline");
+    ui.foot.appendChild(info);
+    ui.foot.appendChild(whole);
+    if (!model || dm.day !== model.day) {
+      var showDay = el("button", null, t("showDay")); showDay.type = "button";
+      showDay.addEventListener("click", function () { ui.d.close(); load(dm.day).then(function () { scrollToMoment(b.start); }); });
+      ui.foot.appendChild(showDay);
+    }
+    // Correcting the block's ticket is one button; the small field shows only once it is asked for.
+    // With a default project, 1123 and its full key are the same ticket.
+    var cta = el("button", null, b.ticket ? t("ticket.change") : t("ticket.attach")); cta.type = "button";
+    var edit = el("span", "ticketedit"); edit.hidden = true;
+    var input = el("input"); input.placeholder = "ABC-1123"; input.maxLength = 12; input.setAttribute("aria-label", t("ticket.aria"));
+    var save = el("button", "primary", t("save")); save.type = "button";
+    var cancel = el("button", null, t("cancel")); cancel.type = "button";
+    edit.append(input, save, cancel);
+    cta.addEventListener("click", function () { cta.hidden = true; edit.hidden = false; input.value = ""; input.focus(); });
+    cancel.addEventListener("click", function () { edit.hidden = true; cta.hidden = false; input.removeAttribute("aria-invalid"); });
+    save.addEventListener("click", function () {
+      var raw = input.value.trim().toUpperCase();
+      var key = bareKey(raw);
+      if (!/^[A-Z][A-Z0-9]+-\d+$/.test(key)) { input.setAttribute("aria-invalid", "true"); input.focus(); return; }
+      api("api/answer", { day: dm.day, target: "block:" + b.id, kind: "ticket", value: key }).then(function (r) { ui.d.close(); if (model && r.day.day === model.day) { model = r.day; render(); } });
+    });
+    input.addEventListener("keydown", function (e) { if (e.key === "Enter") save.click(); if (e.key === "Escape") { e.preventDefault(); cancel.click(); } });
+    input.addEventListener("input", function () { input.removeAttribute("aria-invalid"); });
+    ui.foot.append(cta, edit);
+    if (!ui.d.open) ui.d.showModal();
+    ui.d.querySelector(".close").focus();
+  }
+
+  // What was said in a session over a window, the way cctail shows it: the developer's messages,
+  // Claude's replies, its displayed thinking, questions and answers, each turn's length; tool calls folded.
+  function showConversation(lane, b, from, to, label, dm) {
+    // With a ticket, the conversation is the ticket's: every moment it was worked on, any session,
+    // any day. Without one, the session's day. Either way cut into blocks, with an index to jump.
+    var ticketMode = !!b.ticket;
+    var parts = ticketMode ? [] : lane.blocks.filter(function (x) { return x.end > from && x.start < to; });
+    var whole = parts.length > 1;
+    var ui = dialogShell(b.ticket ? colorOf(b.ticket) : "#9aa0a6", ticketMode ? b.ticket : sessionName(lane), ticketMode ? label : whole ? t("conv.blocks", { label: label, n: parts.length }) : label, ticketMode ? t("conv.readingTicket") : between(from, to));
+    var back = el("button", null, t("conv.back")); back.type = "button";
+    back.addEventListener("click", function () { showDetail(lane, b, dm); });
+    ui.foot.appendChild(back);
+    var wrap = el("div", "convwrap");
+    var conv = el("div", "conv", t("conv.reading"));
+    wrap.appendChild(conv);
+    ui.body.appendChild(wrap);
+    if (!ui.d.open) ui.d.showModal();
+    // A minute on each side: a prompt is logged just before the block it opens.
+    var pad = 60000;
+    var convUrl = function (session, a, z) { return "api/conversation?session=" + encodeURIComponent(session) + "&from=" + new Date(new Date(a) - pad).toISOString() + "&to=" + new Date(new Date(z).getTime() + pad).toISOString(); };
+    var load = ticketMode
+      ? api("api/find?ticket=" + encodeURIComponent(b.ticket)).then(function (f) {
+          var ps = [];
+          f.days.forEach(function (d) { d.sessions.forEach(function (sx) { sx.moments.forEach(function (m) { ps.push({ start: m.start, end: m.end, activeMinutes: m.activeMinutes, ticket: f.ticket, session: sx.session, title: sx.title || t("sessionShort", { id: sx.session.slice(0, 8) }) }); }); }); });
+          ps.sort(function (x, y) { return x.start < y.start ? -1 : 1; });
+          return Promise.all(ps.map(function (x, i) { return api(convUrl(x.session, x.start, x.end)).then(function (c) { return c.entries.map(function (e) { var t = Object.assign({}, e); t.part = i; return t; }); }); }))
+            .then(function (lists) { return { parts: ps, entries: [].concat.apply([], lists), minutes: f.totalMinutes, days: f.days.length }; });
+        })
+      : api(convUrl(lane.session, from, to)).then(function (c) { return { parts: parts, entries: c.entries, truncated: c.truncated }; });
+    load.then(function (r) {
+      parts = r.parts; whole = parts.length > 1;
+      if (ticketMode) {
+        var sessions = parts.map(function (x) { return x.session; }).filter(function (v, i, all) { return all.indexOf(v) === i; }).length;
+        ui.d.querySelector(".status").textContent = t("conv.blocks", { label: label, n: parts.length });
+        ui.d.querySelector(".sub").textContent = t("conv.sub", { d: dur(r.minutes), days: r.days, sessions: sessions }) + (parts.length ? " · " + between(parts[0].start, parts[parts.length - 1].end) : "");
+      }
+      conv.textContent = "";
+      if (!r.entries.length) { conv.appendChild(el("p", "hint", t("conv.empty"))); return; }
+      // As cctail shows it: the time Claude took to answer, then the reply; a line at each turn's end.
+      var tools = null, waitingSince = null;
+      var shownDay = null;
+      var dayMark = function (at) { var d = dateOf(at); if (d === shownDay) return; shownDay = d; conv.appendChild(el("div", "convday", d)); };
+      var bubble = function (cls, who, at) { dayMark(at); var m = el("div", "msg " + cls); m.appendChild(el("time", null, who + " · " + hm(at))); m.title = dhm(at); conv.appendChild(m); return m; };
+      var replied = function (at) {
+        if (!waitingSince) return;
+        var secs = Math.max(0, Math.round((new Date(at) - new Date(waitingSince)) / 1000));
+        waitingSince = null;
+        conv.appendChild(el("div", "delay", "⏱ " + (secs < 60 ? secs + " s" : Math.floor(secs / 60) + " min " + String(secs % 60).padStart(2, "0") + " s")));
+      };
+      var current = -1;
+      var partOf = function (at) { var i = 0; parts.forEach(function (x, j) { if (new Date(x.start) - pad <= new Date(at)) i = j; }); return i; };
+      if (whole) {
+        var index = el("nav", "convindex"); index.setAttribute("aria-label", t("conv.jump"));
+        parts.forEach(function (x, j) {
+          var a = el("a"); a.href = "#conv-part-" + j; a.title = t("conv.block", { n: j + 1 }) + " · " + between(x.start, x.end);
+          a.appendChild(el("b", null, t("conv.block", { n: j + 1 })));
+          a.appendChild(el("span", null, dhm(x.start)));
+          a.appendChild(el("small", null, (x.title || x.ticket || t("noTicketLower")) + " · " + dur(x.activeMinutes)));
+          a.addEventListener("click", function (ev) { ev.preventDefault(); var t = conv.querySelector("#conv-part-" + j); if (t) { markPart(j); jumping = true; t.scrollIntoView({ block: "start" }); setTimeout(function () { jumping = false; }, 400); } });
+          index.appendChild(a);
+        });
+        wrap.classList.add("withindex");
+        wrap.insertBefore(index, conv);
+        // The block on screen is the last separator above the top of the dialog's body.
+        var jumping = false;
+        var markPart = function (j) { [].forEach.call(index.children, function (a, k) { if (k === j) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); }); };
+        var spy = function () {
+          if (jumping) return;
+          var top = ui.body.getBoundingClientRect().top + 40, on = 0;
+          conv.querySelectorAll(".convpart").forEach(function (sep, k) { if (sep.getBoundingClientRect().top <= top) on = k; });
+          markPart(on);
+        };
+        ui.body.addEventListener("scroll", function () { requestAnimationFrame(spy); }, { passive: true });
+        // Opened from a block: start at that block.
+        var mine = parts.findIndex(function (x) { return x.id ? x.id === b.id : x.session === lane.session && new Date(x.start) <= new Date(b.start) && new Date(b.start) < new Date(x.end); });
+        setTimeout(function () {
+          var target = mine > 0 ? conv.querySelector("#conv-part-" + mine) : null;
+          if (target) { jumping = true; target.scrollIntoView({ block: "start" }); markPart(mine); setTimeout(function () { jumping = false; }, 400); } else spy();
+        }, 0);
+      }
+      r.entries.forEach(function (e) {
+        var p = whole ? (e.part != null ? e.part : partOf(e.at)) : 0;
+        if (whole && p !== current) {
+          for (var k = current + 1; k <= p; k++) {
+            var x = parts[k], sep = el("div", "convpart");
+            sep.id = "conv-part-" + k;
+            sep.appendChild(el("span", null, t("conv.blockOf", { n: k + 1, total: parts.length }) + " · " + between(x.start, x.end) + " · " + (x.title || x.ticket || t("noTicketLower")) + " · " + dur(x.activeMinutes)));
+            conv.appendChild(sep);
+          }
+          current = p; tools = null;
+        }
+        if (e.kind === "tool") {
+          if (!tools) {
+            var d = el("details"); tools = { d: d, n: 0, sum: el("summary"), list: el("ul") };
+            d.appendChild(tools.sum); d.appendChild(tools.list); conv.appendChild(d);
+          }
+          tools.n++; tools.sum.textContent = t("conv.tools", { n: tools.n, at: hm(e.at) });
+          var li = el("li"); li.appendChild(el("code", null, e.name + " · " + e.text)); tools.list.appendChild(li);
+          return;
+        }
+        tools = null;
+        if (e.kind === "prompt") { waitingSince = e.at; inlineMarkdown(bubble("me", t("conv.you"), e.at), e.text); return; }
+        if (e.kind === "command") { conv.appendChild(el("div", "cmd", hm(e.at) + " · " + e.text)); return; }
+        if (e.kind === "reply") { replied(e.at); inlineMarkdown(bubble("claude", "Claude", e.at), e.text); return; }
+        if (e.kind === "thinking") { replied(e.at); inlineMarkdown(bubble("thinking", t("conv.thinking"), e.at), e.text); return; }
+        if (e.kind === "question") {
+          replied(e.at);
+          var q = bubble("question", t("conv.asks"), e.at);
+          e.questions.forEach(function (x) {
+            if (x.header) q.appendChild(el("b", null, x.header));
+            q.appendChild(document.createTextNode(x.text));
+            var ul = el("ul"); x.options.forEach(function (o) { ul.appendChild(el("li", null, o)); }); q.appendChild(ul);
+          });
+          return;
+        }
+        if (e.kind === "answer") {
+          waitingSince = e.at;
+          var a = bubble("me", t("conv.you"), e.at);
+          a.appendChild(document.createTextNode(e.answers.map(function (x) { return "→ " + (e.answers.length > 1 ? t("conv.answerHeader", { header: x.header }) : "") + x.choice + (x.notes ? "\n   " + t("conv.note") + x.notes : ""); }).join("\n")));
+          return;
+        }
+        if (e.kind === "turn") {
+          waitingSince = null;
+          var secs = Math.round(e.ms / 1000);
+          conv.appendChild(el("div", "turn", t("conv.turn", { d: secs < 60 ? secs + " s" : Math.floor(secs / 60) + " min " + String(secs % 60).padStart(2, "0") + " s" })));
+        }
+      });
+      if (r.truncated) conv.appendChild(el("p", "hint", t("conv.truncated")));
+    }, function (err) { conv.textContent = t("conv.failed", { msg: err.message }); });
+  }
+
+  // A ticket's commits on every branch of each repository it touched, drawn like a git client's graph:
+  // merges, cherry-picks and the branches holding them, the pull or merge request of each commit.
+  var LANE_COLORS = ["#4aa3df", "#b16fd8", "#e8735a", "#4cc38a", "#e3b341", "#d75fa0", "#6c8cff", "#3fb8af"];
+  function commitGraph(panel, ticket, commits) {
+    var repos = commits.map(function (c) { return c.repo; }).filter(function (r, i, all) { return r && all.indexOf(r) === i; });
+    if (!ticket || !repos.length) {
+      var ul = el("ul"); commits.forEach(function (c) { var li = el("li"); li.appendChild(el("code", null, c.sha)); li.appendChild(el("span", null, c.subject)); ul.appendChild(li); }); panel.appendChild(ul);
+      return;
+    }
+    panel.appendChild(el("p", "hint", t("graph.reading", { ticket: ticket })));
+    api("api/ticket-graph?ticket=" + encodeURIComponent(ticket) + "&repos=" + encodeURIComponent(repos.join(","))).then(function (r) {
+      panel.textContent = "";
+      r.repos.forEach(function (g) {
+        var box = el("div", "graphrepo");
+        // The tab counts this day's commits; the graph holds the ticket's whole history. Say both.
+        var today = function (c) { return commits.some(function (d) { return d.repo && c.sha.indexOf(d.sha) === 0; }); };
+        var todays = g.rows.filter(today).length;
+        box.appendChild(el("h5", null, t("graph.repoHead", { repo: g.repo, n: g.rows.length, today: todays })));
+        var picks = g.rows.filter(function (x) { return x.pickOf; });
+        if (picks.length) {
+          var pl = el("div", "picks");
+          picks.forEach(function (p) { pl.appendChild(el("div", null, t("graph.pickOf", { short: p.short, of: p.pickOf.slice(0, 9) }) + (p.branches && p.branches.length ? " → " + p.branches.join(", ") : ""))); });
+          box.appendChild(pl);
+        }
+        if (!g.rows.length) { box.appendChild(el("p", "hint", t("graph.none", { ticket: ticket }))); panel.appendChild(box); return; }
+        var ROW = 30, LANE = 16, w = Math.max(1, g.width) * LANE + 8, h = g.rows.length * ROW;
+        var NS = "http://www.w3.org/2000/svg";
+        var svg = document.createElementNS(NS, "svg"); svg.setAttribute("width", w); svg.setAttribute("height", h); svg.setAttribute("aria-hidden", "true");
+        var x = function (col) { return col * LANE + 10; }, yy = function (row) { return row * ROW + ROW / 2; };
+        var color = function (col) { return LANE_COLORS[col % LANE_COLORS.length]; };
+        g.rows.forEach(function (c, i) {
+          c.edges.forEach(function (e) {
+            var p = document.createElementNS(NS, "path");
+            var x1 = x(c.col), y1 = yy(i), x2 = x(e.toCol), y2 = e.toRow === null ? y1 + ROW * 0.6 : yy(e.toRow);
+            p.setAttribute("d", x1 === x2 ? "M" + x1 + " " + y1 + " L" + x2 + " " + y2 : "M" + x1 + " " + y1 + " C" + x1 + " " + (y1 + ROW * 0.6) + " " + x2 + " " + (y1 + ROW * 0.4) + " " + x2 + " " + (y1 + ROW) + " L" + x2 + " " + y2);
+            p.setAttribute("fill", "none"); p.setAttribute("stroke-width", "2"); p.setAttribute("stroke", color(x1 === x2 ? c.col : e.toCol));
+            if (e.toRow === null) p.setAttribute("stroke-dasharray", "2 3");
+            svg.appendChild(p);
+          });
+        });
+        g.rows.forEach(function (c, i) {
+          var dot = document.createElementNS(NS, c.pickOf ? "rect" : "circle");
+          if (c.pickOf) { dot.setAttribute("x", x(c.col) - 5); dot.setAttribute("y", yy(i) - 5); dot.setAttribute("width", 10); dot.setAttribute("height", 10); dot.setAttribute("transform", "rotate(45 " + x(c.col) + " " + yy(i) + ")"); }
+          else { dot.setAttribute("cx", x(c.col)); dot.setAttribute("cy", yy(i)); dot.setAttribute("r", c.parents.length > 1 ? 4 : 5); }
+          dot.setAttribute("fill", c.parents.length > 1 ? "var(--surface, #1e1e1e)" : color(c.col)); dot.setAttribute("stroke", color(c.col)); dot.setAttribute("stroke-width", "2");
+          // Hovering a dot names its branch, then the commit.
+          var tip = document.createElementNS(NS, "title");
+          var where = c.pickOf && c.branches && c.branches.length ? c.branches.join(", ") : c.branch ? c.branch.replace(/^origin\//, "") : t("graph.unknownBranch");
+          tip.textContent = where + "\n" + c.short + " · " + c.subject;
+          dot.appendChild(tip);
+          dot.style.cursor = "help";
+          svg.appendChild(dot);
+        });
+        var list = el("ol"), shownMr = {}, shownBranch = {};
+        g.rows.forEach(function (c) {
+          var li = el("li", today(c) ? "today" : null);
+          var tips = (c.refs || []).map(function (ref) { return ref.replace(/^HEAD -> /, "").replace(/^origin\//, ""); }).filter(function (ref, i, all) { return ref !== "HEAD" && all.indexOf(ref) === i; });
+          if (!tips.length && c.branch && shownBranch[c.col] !== c.branch) tips = [c.branch.replace(/^origin\//, "")];
+          shownBranch[c.col] = c.branch;
+          tips.slice(0, 2).forEach(function (t) { li.appendChild(el("span", "chip branch", t)); });
+          var subj = el("span", "subj", c.subject); subj.title = c.subject + " · " + c.author; li.appendChild(subj);
+          if (c.pickOf) li.appendChild(el("span", "chip pick", "cherry-pick"));
+          if (c.pickedTo && c.pickedTo.length) li.appendChild(el("span", "chip pick", t("graph.picked", { n: c.pickedTo.length })));
+          (g.mrs[c.sha] || []).forEach(function (m) {
+            if (shownMr[m.iid]) return; shownMr[m.iid] = true;
+            var a = el("a", "chip mr", (g.forge === "github" ? "#" : "!") + m.iid + " · " + m.state); a.href = m.url; a.target = "_blank"; a.rel = "noopener"; a.title = m.title; li.appendChild(a);
+          });
+          li.appendChild(el("code", null, c.short));
+          li.appendChild(el("span", "when", shortDate(c.at)));
+          list.appendChild(li);
+        });
+        var graph = el("div", "graph"); graph.appendChild(svg); graph.appendChild(list);
+        box.appendChild(graph);
+        panel.appendChild(box);
+      });
+      // The tab counts every commit made during the ticket's blocks; those on another ticket are
+      // not in its history, so they are listed here and the two numbers add up.
+      var inGraph = function (d) { return r.repos.some(function (g) { return g.rows.some(function (c) { return c.sha.indexOf(d.sha) === 0; }); }); };
+      var others = commits.filter(function (d) { return !inGraph(d); });
+      if (others.length) {
+        var sec = el("section", "graphrepo");
+        sec.appendChild(el("h5", null, t("graph.others", { n: others.length })));
+        var ul = el("ul"); others.forEach(function (c) { var li = el("li"); li.appendChild(el("code", null, c.sha)); li.appendChild(el("span", null, c.subject)); ul.appendChild(li); });
+        sec.appendChild(ul);
+        panel.appendChild(sec);
+      }
+    }, function (err) { panel.textContent = t("graph.failed", { msg: err.message }); });
+  }
+
+  // Bold and inline code only, built as nodes: the text is never parsed as HTML.
+  function inlineMarkdown(parent, text) {
+    text.split(/(\*\*[^*\n]+\*\*|`[^`\n]+`)/).forEach(function (part) {
+      if (/^\*\*[^*]+\*\*$/.test(part)) parent.appendChild(el("strong", null, part.slice(2, -2)));
+      else if (/^`[^`]+`$/.test(part)) parent.appendChild(el("code", null, part.slice(1, -1)));
+      else if (part) parent.appendChild(document.createTextNode(part));
+    });
+  }
+
+  function showEvent(rowSpec, b) {
+    var ui = dialogShell("var(--info, #7aa7ff)", b.title, dur(b.activeMinutes), rowSpec.name);
+    ui.body.appendChild(facts([[t("ev.hours"), t("range", { from: hm(b.start), to: hm(b.end) })], [t("ev.planned"), b.planned ? t("range", { from: hm(b.planned.start || b.planned.at), to: hm(b.planned.end) }) : null], [t("ev.note"), b.note], [t("ev.duration"), dur(b.activeMinutes)], [t("ev.with"), b.detail], [t("ev.ticket"), b.ticket], [t("ev.source"), sourceName(rowSpec.source.source) + (b.planned ? t("ev.plusAgenda") : "")]]));
+    ui.foot.remove();
+    ui.d.showModal();
+    ui.d.querySelector(".close").focus();
+  }
+
+  function showHole(h) {
+    var span = Math.round((new Date(h.end) - new Date(h.start)) / 60000);
+    var ui = dialogShell("transparent", t("hole.title", { range: t("range", { from: hm(h.start), to: hm(h.end) }) }), dur(span),
+      h.answer ? t("hole.answered", { answer: h.answer.kind === "ignore" ? t("hole.ignored") : answerLabel(h.answer.value) }) : null);
+    ui.d.querySelector(".swatch").style.border = "1px dashed var(--muted)";
+    ui.body.appendChild(el("p", "hint", t("hole.body", { d: dur(span) }) + (h.suggestion ? t("hole.last", { suggestion: answerLabel(h.suggestion) }) : "")));
+    function reply(kind, value) { answer(h, kind, value).then(function () { ui.d.close(); }); }
+    HOLE_ANSWERS.forEach(function (v) { var bt = el("button", v === h.suggestion ? "primary" : null, answerLabel(v)); bt.addEventListener("click", function () { reply("label", v); }); ui.foot.appendChild(bt); });
+    var free = el("input"); free.placeholder = t("hole.other"); free.setAttribute("aria-label", t("hole.otherAria"));
+    free.addEventListener("keydown", function (e) { if (e.key === "Enter" && free.value.trim()) reply("label", free.value.trim()); });
+    ui.foot.appendChild(free);
+    var skip = el("button", null, t("hole.ignoreButton")); skip.addEventListener("click", function () { reply("ignore", null); }); ui.foot.appendChild(skip);
+    ui.d.showModal();
+    ui.foot.querySelector("button").focus();
+  }
+
+  // A click on the backdrop lands on the dialog itself, outside its content box.
+  $("detail").addEventListener("click", function (e) {
+    var r = this.getBoundingClientRect();
+    if (e.target === this && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) this.close();
+  });
+
+  // Where we are in the day: moved every 30 s, without a render, so a filter or an open menu stays put.
+  var nowLine = null;
+  function placeNowLine() {
+    if (!nowLine) return;
+    var at = nowLine.y(new Date().toISOString());
+    nowLine.el.hidden = at < 0 || at > nowLine.height;
+    nowLine.el.style.top = at + "px";
+    nowLine.el.firstChild.textContent = hm(new Date().toISOString());
+  }
+  setInterval(placeNowLine, 30000);
+
+  function load(day) {
+    var tl = $("timeline");
+    tl.classList.add("loading"); tl.setAttribute("aria-busy", "true");
+    if (!tl.querySelector(".loader")) tl.prepend(el("div", "loader", t("load.day")));
+    tl.querySelector(".loader").textContent = t("load.dayOf", { date: new Date(day + "T12:00:00").toLocaleDateString(LOCALE, { weekday: "long", day: "numeric", month: "long" }) });
+    ["prev", "next", "pick"].forEach(function (id) { $(id).disabled = true; });
+    var done = function () { tl.classList.remove("loading"); tl.removeAttribute("aria-busy"); $("pick").disabled = false; };
+    return api("api/day/" + day).then(function (m) {
+      done();
+      if ((!model || model.day !== day) && !keepSessions) pickedSessions = {};
+      keepSessions = false;
+      model = m; $("pick").value = day;
+      var i = days.indexOf(day);
+      $("prev").disabled = i <= 0; $("next").disabled = i < 0 || i >= days.length - 1;
+      try { history.replaceState(null, "", "#" + day); } catch (e) {}
+      render();
+      // Today opens on what was done last; another day on the start of its work hours.
+      scrollToMoment(day === new Date().toLocaleDateString("en-CA") ? model.window && model.window.end : model.workHours && model.workHours.start);
+    }, function (e) { done(); model = null; render(); $("summary").textContent = t("load.nothing", { day: day, msg: e.message }); });
+  }
+
+  // Scrolls the page so that an instant of the day sits just under the pinned column names.
+  function scrollToMoment(iso) {
+    var body = document.querySelector(".body-row"), head = document.querySelector(".colhead");
+    if (!iso || !body || !model.window) { window.scrollTo(0, 0); return; }
+    var first = model.workHours && model.workHours.start < model.window.start ? model.workHours.start : model.window.start;
+    var start = new Date(first); start.setMinutes(0, 0, 0);
+    var offset = ((new Date(iso) - start) / 3600000) * ZOOMS[zoom];
+    var css = getComputedStyle(document.documentElement);
+    var pinned = (parseFloat(css.getPropertyValue("--topbar-h")) || 0) + (parseFloat(css.getPropertyValue("--toolbar-h")) || 0) + head.offsetHeight;
+    window.scrollTo(window.scrollX, Math.max(0, body.getBoundingClientRect().top + window.scrollY + offset - pinned - 40));
+  }
+
+  function setZoom(next) {
+    zoom = Math.max(0, Math.min(ZOOMS.length - 1, next));
+    try { localStorage.setItem("claudar-journal-vzoom", String(zoom)); } catch (e) {}
+    $("zoomlabel").textContent = ZOOMS[zoom] + " px/h";
+    $("zoomout").disabled = zoom === 0; $("zoomin").disabled = zoom === ZOOMS.length - 1;
+    var ratio = window.scrollY / Math.max(1, document.documentElement.scrollHeight);
+    render();
+    window.scrollTo(window.scrollX, ratio * document.documentElement.scrollHeight);
+  }
+  $("zoomout").addEventListener("click", function () { setZoom(zoom - 1); });
+  $("zoomin").addEventListener("click", function () { setZoom(zoom + 1); });
+  $("zoomlabel").textContent = ZOOMS[zoom] + " px/h";
+  $("zoomout").disabled = zoom === 0; $("zoomin").disabled = zoom === ZOOMS.length - 1;
+
+  $("holesbtn").addEventListener("click", showHoles);
+  $("findbtn").addEventListener("click", function () { toggleFind(); });
+  $("today").addEventListener("click", function () { load(new Date().toLocaleDateString("en-CA")); });
+  var resizing = null;
+  window.addEventListener("resize", function () { clearTimeout(resizing); resizing = setTimeout(function () { if (model) render(); }, 150); });
+  // A menu closes on a click anywhere else.
+  document.addEventListener("click", function (e) {
+    document.querySelectorAll("details.multi[open]").forEach(function (d) { if (!d.contains(e.target)) d.open = false; });
+  });
+
+  $("prev").addEventListener("click", function () { var i = days.indexOf(model && model.day); if (i > 0) load(days[i - 1]); });
+  $("next").addEventListener("click", function () { var i = days.indexOf(model && model.day); if (i >= 0 && i < days.length - 1) load(days[i + 1]); });
+  $("pick").addEventListener("change", function () { if ($("pick").value) load($("pick").value); });
+
+  // Mounted once the language is known: the chrome reads the report kinds' labels only at mount.
+  var chrome = null;
+  function mountPageChrome() {
+    chrome = mountChrome({
+      // Claudar owns the mode: the pill goes to a node that is never shown.
+      themeHost: document.createElement("div"),
+      storage: { read: function () { return document.documentElement.dataset.theme; }, write: function () {} },
+      where: function () { return document.title + (model ? " " + model.day : ""); },
+      kinds: [["page", t("kind.page")], ["donnees", t("kind.data")], ["idee", t("kind.idea")]],
+      list: function () { return reports; },
+      save: function (report) {
+        return api("api/report", report).then(function () { reports = [report].concat(reports); chrome.refresh(); });
+      }
+    });
+  }
+
+  // Claudar gets its link while it answers; a workstation without it shows none.
+
+  // The developer's settings, written into ~/.config/claudar/journal/config.json by the server.
+  // The iCal address is a secret: the server only says whether one is set.
+  var settings = { language: "fr" };
+
+  // Jira's site and default project come from the Claudar profile, through /api/settings.
+  function isForgeKey(key) { return /^G[HL]-\d+$/.test(key); }
+  function jiraUrl(key) {
+    if (isForgeKey(key)) return null;
+    var site = settings.jira && settings.jira.site;
+    return site ? site + "/browse/" + encodeURIComponent(key) : null;
+  }
+  function bareKey(raw) {
+    var project = settings.jira && settings.jira.project;
+    return /^\d+$/.test(raw) && project ? project + "-" + raw : raw;
+  }
+  function showSettings() {
+    var ui = dialogShell("var(--tertiary)", t("settings"), null, t("set.sub"));
+    var form = el("form", "settings");
+    var row = function (label, control, hint) {
+      var r = el([].concat(control).some(function (c) { return c.className === "cals"; }) ? "div" : "label", "setting"); r.appendChild(el("span", "lbl", label));
+      var box = el("span", "ctl"); [].concat(control).forEach(function (c) { box.appendChild(c); }); r.appendChild(box);
+      if (hint) r.appendChild(el("small", "muted", hint));
+      form.appendChild(r);
+    };
+    var time = function (value) { var i = el("input"); i.type = "time"; i.value = value || ""; i.required = true; return i; };
+    var ws = time(settings.workHours && settings.workHours.start), we = time(settings.workHours && settings.workHours.end);
+    row(t("set.hours"), [ws, el("span", "muted", t("set.to")), we], t("set.hoursHint"));
+    var hasLunch = el("input"); hasLunch.type = "checkbox"; hasLunch.checked = !!settings.lunch;
+    var ls = time(settings.lunch ? settings.lunch.start : "12:00"), le = time(settings.lunch ? settings.lunch.end : "13:00");
+    var syncLunch = function () { ls.disabled = le.disabled = !hasLunch.checked; };
+    hasLunch.addEventListener("change", syncLunch); syncLunch();
+    row(t("set.lunch"), [hasLunch, ls, el("span", "muted", t("set.to")), le], t("set.lunchHint"));
+    var ics = el("input"); ics.type = "password"; ics.autocomplete = "off"; ics.placeholder = settings.calendarIcsSet ? t("set.icsSetPlaceholder") : "https://calendar.google.com/calendar/ical/…/basic.ics";
+    var clearIcs = el("input"); clearIcs.type = "checkbox";
+    var icsCtl = [ics];
+    if (settings.calendarIcsSet) { var cl = el("span", "inline"); cl.append(clearIcs, document.createTextNode(t("set.icsRemove"))); icsCtl.push(cl); }
+    var chosen = settings.calendarIds || [];
+    var picks = (settings.calendars || []).map(function (c) { var box = el("input"); box.type = "checkbox"; box.value = c.id; box.checked = chosen.indexOf(c.id) >= 0; var label = el("label"); label.title = c.name; label.append(box, el("span", "name", c.name)); return { box: box, label: label }; });
+    var grid = el("span", "cals"); picks.forEach(function (p) { grid.appendChild(p.label); });
+    var calendarCtl = picks.length ? [grid] : [];
+    // Only the cockpit can list the account's calendars.
+    if (location.pathname === "/journal/") {
+      var find = el("button", "find", t("set.calendarsFind")); find.type = "button";
+      find.addEventListener("click", function () {
+        find.disabled = true; find.classList.add("is-busy"); find.textContent = t("sync.running");
+        api("calendars", {}).then(function (r) { settings.calendars = r.calendars; ui.d.close(); showSettings(); }, function (e) { find.disabled = false; find.classList.remove("is-busy"); find.textContent = t("sync.failed", { msg: e.message }); });
+      });
+      calendarCtl.push(find);
+    }
+    if (calendarCtl.length) row(t("set.calendars"), calendarCtl, t("set.calendarsHint"));
+    row(t("set.ics"), icsCtl, (settings.calendarIcsSet ? t("set.icsIsSet") : "") + t("set.icsHint"));
+    var auto = el("input"); auto.type = "checkbox"; auto.checked = settings.autostart !== false;
+    // Inside Claudar there is no board of the plugin's own to start.
+    if (location.pathname !== "/journal/") row(t("set.autostart"), auto, t("set.autostartHint"));
+    var err = el("p", "hint");
+    form.appendChild(err);
+    ui.body.appendChild(form);
+    var save = el("button", "primary", t("save")); save.type = "button";
+    var cancel = el("button", null, t("cancel")); cancel.type = "button";
+    cancel.addEventListener("click", function () { ui.d.close(); });
+    save.addEventListener("click", function () {
+      var patch = { workHours: { start: ws.value, end: we.value }, lunch: hasLunch.checked ? { start: ls.value, end: le.value } : null, autostart: auto.checked };
+      if (picks.length) patch.calendarIds = picks.filter(function (p) { return p.box.checked; }).map(function (p) { return p.box.value; });
+      if (clearIcs.checked) patch.calendarIcs = "";
+      else if (ics.value.trim()) patch.calendarIcs = ics.value.trim();
+      api("api/settings", patch).then(function (r) {
+        settings = r; ui.d.close();
+        if (model) load(model.day);
+      }, function (e) { err.textContent = t("set.failed", { msg: e.message }); });
+    });
+    ui.foot.append(save, cancel);
+    ui.d.showModal();
+  }
+  // Inside Claudar the cockpit can have the calendar read.
+  if (location.pathname === "/journal/") {
+    $("syncbtn").hidden = false;
+    $("syncbtn").addEventListener("click", function () {
+      if (!model) return;
+      var button = $("syncbtn");
+      button.disabled = true; button.classList.add("is-busy"); button.textContent = t("sync.running");
+      api("sync", { day: model.day }).then(function (r) {
+        button.textContent = t("sync.done", { n: r.events });
+        return load(model.day);
+      }, function (e) { button.textContent = t("sync.failed", { msg: e.message }); }).then(function () { button.disabled = false; button.classList.remove("is-busy"); });
+    });
+  }
+  $("settingsbtn").addEventListener("click", function () { api("api/settings").then(function (r) { settings = r; showSettings(); }); });
+  // The language decides every string, so the settings are read before the first day is drawn.
+  api("api/settings").then(function (r) { settings = r; }, function () {}).then(function () {
+    setLanguage(settings.language);
+    mountPageChrome();
+    api("api/reports").then(function (r) { reports = r.reports; chrome.refresh(); }, function () {});
+    return api("api/days").then(function (r) {
+      days = r.days;
+      var today = new Date().toLocaleDateString("en-CA");
+      var asked = (location.hash || "").slice(1);
+      // Today first: the day is rebuilt on every read, so the board follows it as it is written.
+      var day = days.indexOf(asked) >= 0 ? asked : days.indexOf(today) >= 0 ? today : days[days.length - 1];
+      if (day) load(day); else $("summary").textContent = t("start.noActivity");
+    }, function (e) { $("summary").textContent = t("start.serverDown", { msg: e.message }); });
+  });
+})();
+</script>
+</body>
+</html>

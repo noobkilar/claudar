@@ -1,0 +1,11 @@
+  Ask · Envoi
+
+  Quoi envoyer ?
+    1. [ ] Envoyer
+           Send message.
+    2. [ ] Ne pas envoyer
+           Hold message.
+  ❯ 3. [✔] z
+       Submit
+
+  ↑/↓ to navigate · enter to confirm · ctrl+g to edit in VS Code · esc to cancel

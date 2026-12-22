@@ -1,0 +1,66 @@
+#!/usr/bin/env node
+// claudar-backlog list [--repo <repo>] [--all]
+// claudar-backlog add <title> [--note <text>] [--repo <repo>] [--ticket <url>]
+// claudar-backlog done <id>
+// claudar-backlog link <id> <url>
+// Exit 0 done, 1 refused input, 2 Claudar not running.
+import { readFileSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
+
+const port = process.env.CLAUDAR_PORT || '3020';
+const secretFile = join(process.env.XDG_STATE_HOME || join(homedir(), '.local', 'state'), 'claudar', 'secret');
+const usage = 'usage: claudar-backlog list [--repo <repo>] [--all]\n'
+  + '       claudar-backlog add <title> [--note <text>] [--repo <repo>] [--ticket <url>]\n'
+  + '       claudar-backlog done <id>\n'
+  + '       claudar-backlog link <id> <url>';
+const fail = (message, code = 1) => { process.stderr.write(`${message}\n`); process.exit(code); };
+
+const [command, ...rest] = process.argv.slice(2);
+const positional = [];
+const options = {};
+for (let i = 0; i < rest.length; i += 1) {
+  const arg = rest[i];
+  if (arg === '--all') options.all = true;
+  else if (arg === '--repo' || arg === '--note' || arg === '--ticket') options[arg.slice(2)] = rest[++i] ?? fail(usage);
+  else if (arg.startsWith('--')) fail(usage);
+  else positional.push(arg);
+}
+
+async function call(method, path, body) {
+  const down = () => fail(`Claudar is not running on 127.0.0.1:${port}: nothing was saved, tell the developer`, 2);
+  let res;
+  try {
+    const secret = readFileSync(secretFile, 'utf8').trim();
+    res = await fetch(`http://127.0.0.1:${port}${path}`, {
+      method,
+      headers: { 'x-claudar-secret': secret, origin: `http://127.0.0.1:${port}`, ...(body ? { 'content-type': 'application/json' } : {}) },
+      body: body ? JSON.stringify(body) : undefined,
+      signal: AbortSignal.timeout(20_000),
+    });
+  } catch { down(); }
+  const text = await res.text();
+  let answer = null;
+  try { answer = JSON.parse(text); } catch {}
+  if (!res.ok || !answer) fail(answer?.message ?? `refused by Claudar (${res.status} ${text.trim()})`);
+  return answer;
+}
+
+const line = (t) => [t.id, t.status, t.repo ?? '-', t.title, t.ticket?.url].filter(Boolean).join('  ');
+const [first, second] = positional;
+
+if (command === 'list') {
+  const { isAvailable, tasks } = await call('GET', '/backlog');
+  if (!isAvailable) fail('backlog.json cannot be read: tell the developer');
+  const shown = tasks.filter((t) => (options.all || t.status === 'open') && (!options.repo || t.repo === options.repo));
+  process.stdout.write(shown.length ? `${shown.map(line).join('\n')}\n` : 'no task\n');
+} else if (command === 'add' && first) {
+  const { task } = await call('POST', '/backlog', { title: positional.join(' '), note: options.note, repo: options.repo, ticketUrl: options.ticket, sessionId: process.env.CLAUDE_CODE_SESSION_ID || null });
+  process.stdout.write(`added ${line(task)}\n`);
+} else if (command === 'done' && first) {
+  const { task } = await call('POST', '/backlog/update', { id: first, status: 'done' });
+  process.stdout.write(`done ${line(task)}\n`);
+} else if (command === 'link' && first && second) {
+  const { task } = await call('POST', '/backlog/update', { id: first, ticketUrl: second });
+  process.stdout.write(`linked ${line(task)}\n`);
+} else fail(usage);

@@ -1,0 +1,9 @@
+
+  │ Dans le sélecteur de tests api, quand un provider de domaine change, qu'est-ce qu'il doit sélectionner au lieu des 2650 fichiers de la carte ?
+  ❯ 1. Lignes modifiées (Recommandé)
+       Le sélecteur prend les suites du domaine touché, puis ne garde que les classes App nommées sur une ligne ajoutée ou retirée du provider, parce qu'une ligne qui nomme
+       une classe désigne précisément les tests qui la couvrent. Si une ligne modifiée ne nomme aucune classe, il retombe sur la suite complète du domaine, parce qu'il n'a
+       pas de preuve plus fine de ce qui a changé. Sur le diff actuel, cela ramène la sélection à 80 fichiers au lieu de 2647, sans lancer de test que la modification ne
+       peut pas casser. Le coût est une dépendance au format des lignes du provider : une classe renommée sans que la ligne soit touchée n'est pas détectée.
+ ↑ 2 more lines
+  ↑/↓ to navigate · enter to select · esc to cancel

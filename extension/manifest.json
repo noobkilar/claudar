@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Claudar Claude",
+  "version": "1.2.0",
+  "description": "The local Claudar (localhost:3020) in Chrome's side panel; reports the titles of the boards it lists and opens its claude.ai boards in a tab beside it.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAr1Y8mrZcWS1pB6OuB37pxtxY6WOJ10njLpj3+fxhDHd7xA27nF/+f87Ra5lBYX4pOR8SRPpXfqsB+1ypx23fERqT5TJ8AU1JXA60yrA+YNZMwsUBqd0Xdv8JolV/2xeWfew+yXGxr4n1IrklGaxrZfXP3R6JJL7mAFYQ/TZro51cwCE+4P3f6bM+63lY3svyfng2gDtjLMKoFfEwKFQT6iSJOhB3M1ZqoNf8M2QDe2z12iNmicPWa3tgexg+s671oliOFyQI6E0eUJjUMqTVnrT5FH3QnH7mLD4pUJe7c/iovla6lDWq5jnGkB8lh8KtKdXWX5rfpqgk6ofa+d7j5QIDAQAB",
+  "permissions": ["sidePanel"],
+  "host_permissions": ["http://localhost:3020/*", "http://127.0.0.1:3020/*", "https://claude.ai/*"],
+  "background": { "service_worker": "background.js" },
+  "side_panel": { "default_path": "panel.html" },
+  "action": { "default_title": "Claudar Claude" }
+}

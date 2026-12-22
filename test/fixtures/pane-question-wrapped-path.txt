@@ -1,0 +1,13 @@
+  Ask · Run
+
+  │ Should the runner check /home/dev/projects/averyveryv
+  │ erylongdirectorynamewithoutanyspace/anotherlongdirect
+  │ orynamehere/finalfilenamethatgoesonandon.test.mjs
+  │ before it starts?
+  ❯ 1. Yes
+       Check the file first
+    2. No
+       Skip the check
+    3. Type something else
+
+  ↑/↓ to navigate · enter to select · esc to cancel

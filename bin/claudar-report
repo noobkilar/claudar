@@ -1,0 +1,41 @@
+#!/usr/bin/env node
+// claudar-report <file>
+// Exit 0 accepted, 1 refused, 2 Claudar not running.
+import { readFileSync, realpathSync, statSync } from 'node:fs';
+import { homedir, tmpdir } from 'node:os';
+import { join, sep } from 'node:path';
+
+const port = process.env.CLAUDAR_PORT || '3020';
+const secretFile = join(process.env.XDG_STATE_HOME || join(homedir(), '.local', 'state'), 'claudar', 'secret');
+const fail = (message, code = 1) => { process.stderr.write(`${message}\n`); process.exit(code); };
+
+const [file, ...extra] = process.argv.slice(2);
+if (!file || extra.length) fail('usage: claudar-report <file>');
+const sessionId = process.env.CLAUDE_CODE_SESSION_ID;
+if (!sessionId) fail('not inside a Claude Code session: CLAUDE_CODE_SESSION_ID is not set');
+// The command runs without a permission dialog: it must not carry a file of the developer's to the orchestrator.
+const isTemporary = (path) => ['/tmp', tmpdir()].some((root) => {
+  try { return path.startsWith(realpathSync(root) + sep); } catch { return false; }
+});
+let report;
+try {
+  const path = realpathSync(file);
+  if (!isTemporary(path) || !statSync(path).isFile()) fail(`refused: ${file} is not a file under the temporary folder, write the report in your scratchpad`);
+  report = readFileSync(path, 'utf8');
+} catch (error) { fail(`cannot read ${file}: ${error.code ?? error.message}`); }
+
+let res;
+try {
+  const secret = readFileSync(secretFile, 'utf8').trim();
+  res = await fetch(`http://127.0.0.1:${port}/session/report`, {
+    method: 'POST',
+    headers: { 'x-claudar-secret': secret, origin: `http://127.0.0.1:${port}`, 'content-type': 'application/json' },
+    body: JSON.stringify({ sessionId, report }),
+    signal: AbortSignal.timeout(20_000),
+  });
+} catch { fail(`Claudar is not running on 127.0.0.1:${port}: the report was not delivered`, 2); }
+const text = await res.text();
+let answer = null;
+try { answer = JSON.parse(text); } catch {}
+if (!res.ok || !answer) fail(answer?.message ?? `refused by Claudar (${res.status} ${text.trim()})`);
+process.stdout.write('report accepted\n');

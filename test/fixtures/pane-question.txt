@@ -1,0 +1,13 @@
+❯ Call the AskUserQuestion tool exactly once with two questions: first header 'Colour', question 'Which colour?', options Red, Green, Blue, single select; second header 'Fruits', question 'Which
+  fruits?', options Apple, Pear, Plum, multiSelect true. Do nothing else.
+
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Ask  Colour   Fruits   Submit
+
+  Which colour?
+  ❯ 1. Red
+       Red
+  ↓ 2. Green
+       Green
+
+  ↑/↓ to navigate · ←/→ to switch · Enter to select · Esc to cancel

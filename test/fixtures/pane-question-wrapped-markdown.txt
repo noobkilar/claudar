@@ -1,0 +1,19 @@
+  Ask · Run
+
+  │ Run `npm test` on **main** for
+  │ user_profile_store.js and __init__.py
+  │ with _care_?
+  │ Then check /home/dev/projects/averyve
+  │ ryverylongdirectorynamewithoutanyspac
+  │ e/anotherlongdirectorynamehere/andyet
+  │ anotheronegoingonandon/finalfilenamet
+  │ hatgoesonandon.test.mjs now, see [the
+  │ docs](https://example.com/docs)
+  │ ~~old~~ *new* 2 * 3 <tag> # end?
+  ❯ 1. Yes
+       Execute tests
+    2. No
+       Skip tests
+    3. Type something else
+
+  enter to select · esc to cancel

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Fed the status line's stdin JSON: keeps the account limits and the session's cache state where the
+# claudar reads them. Claude Code already computes these for the status line, so reading them costs
+# no token.
+dir="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/claudar/status"
+mkdir -p "$dir"
+input=$(cat)
+# Claudar renders the status line itself from a saved input: that replay must not count as news.
+[ -n "$CLAUDAR_STATUSLINE_REPLAY" ] && exit 0
+sid=$(jq -r '.session_id // empty' <<<"$input" 2>/dev/null)
+[[ "$sid" =~ ^[0-9a-f-]{36}$ ]] || exit 0
+jq -c '{session_id, at: now, rate_limits, prompt_cache, context_window: (.context_window | {used_percentage, context_window_size, current_usage}), model: .model.display_name, is_claudar: (env.CLAUDAR_SESSION == "1"), pane: env.HERDR_PANE_ID}' <<<"$input" > "$dir/$sid.json.tmp" 2>/dev/null && mv "$dir/$sid.json.tmp" "$dir/$sid.json"
+# The raw input too, so Claudar can render the user's own status line for that session.
+( umask 077; printf %s "$input" > "$dir/$sid.input.json.tmp" ) && mv "$dir/$sid.input.json.tmp" "$dir/$sid.input.json"

@@ -1,0 +1,16 @@
+[Unit]
+Description=Claudar's own claude-runner (127.0.0.1:3021): Haiku sentences for Claudar
+After=default.target
+PartOf=claudar.service
+
+[Service]
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin:/bin
+EnvironmentFile=%h/.local/state/claudar/runner/runner.env
+Environment=CLAUDE_RUNNER_CONFIG=%h/.local/state/claudar/runner/clean-config
+Environment=CLAUDE_RUNNER_JOBS=%h/.local/state/claudar/runner/jobs.json
+Environment=CLAUDE_RUNNER_USAGE=%h/.local/state/claudar/runner/usage.jsonl
+# Runs on the workstation's own login, linked by the runner: Claudar never holds a Claude token.
+UnsetEnvironment=CLAUDE_CODE_OAUTH_TOKEN
+ExecStart=%h/.local/bin/claudar runner
+Restart=on-failure
+RestartSec=5

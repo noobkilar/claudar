@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# SUDO_ASKPASS that asks in Claudar page: sudo -A runs it with its prompt, and the password goes
+# from Claudar straight to sudo's pipe, never through a shell variable. Falls back to zenity.
+#   SUDO_ASKPASS=~/.local/bin/claudar-askpass sudo -A <command>
+set -uo pipefail
+prompt="${1:-Mot de passe sudo}"
+port="${CLAUDAR_PORT:-3020}"
+secret_file="${XDG_STATE_HOME:-$HOME/.local/state}/claudar/secret"
+# 401 is the access code page: Claudar is there.
+is_running() { case "$(curl -sS -o /dev/null -w '%{http_code}' --max-time 2 "http://127.0.0.1:$port/" 2>/dev/null)" in 200|401) ;; *) return 1 ;; esac; }
+
+if [ -r "$secret_file" ] && is_running; then
+  body=$(node -e 'process.stdout.write(JSON.stringify({ kind: "sudo", label: process.argv[1], sessionId: process.argv[2] || null }))' "$prompt" "${CLAUDE_CODE_SESSION_ID:-}")
+  curl -sS --max-time 250 -X POST "http://127.0.0.1:$port/secrets/ask" \
+    -H "x-claudar-secret: $(cat "$secret_file")" -H "origin: http://127.0.0.1:$port" -H 'content-type: application/json' --data-binary "$body" |
+    node -e 'let s="";process.stdin.on("data",(d)=>s+=d).on("end",()=>{let r={};try{r=JSON.parse(s)}catch{}
+      if(r.status==="ok"){process.stdout.write(r.value+"\n");process.exit(0)}process.exit(1);})'
+  exit $?
+fi
+command -v zenity >/dev/null && [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ] || exit 1
+exec zenity --password --title "$prompt" --timeout 240

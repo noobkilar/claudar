@@ -1,0 +1,33 @@
+#!/usr/bin/env node
+// claudar-relaunch
+// Asks Claudar to close this session once its turn ends, then to resume it where it was.
+// Exit 0 asked, 1 refused, 2 Claudar not running.
+import { readFileSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
+
+const port = process.env.CLAUDAR_PORT || '3020';
+const origin = `http://127.0.0.1:${port}`;
+const secretFile = join(process.env.XDG_STATE_HOME || join(homedir(), '.local', 'state'), 'claudar', 'secret');
+const fail = (message, code = 1) => { process.stderr.write(`${message}\n`); process.exit(code); };
+
+if (process.argv.length > 2) fail('usage: claudar-relaunch');
+const sessionId = process.env.CLAUDE_CODE_SESSION_ID;
+if (!sessionId) fail('not inside a Claude Code session');
+
+let res;
+try {
+  res = await fetch(`${origin}/session/relaunch`, {
+    method: 'POST',
+    headers: { 'x-claudar-secret': readFileSync(secretFile, 'utf8').trim(), origin, 'content-type': 'application/json' },
+    body: JSON.stringify({ sessionId }),
+    signal: AbortSignal.timeout(20_000),
+  });
+} catch {
+  fail(`Claudar is not running on 127.0.0.1:${port}: nothing was closed, tell the developer`, 2);
+}
+if (!res.ok) {
+  const answer = await res.json().catch(() => null);
+  fail(answer?.message ?? `refused by Claudar (${res.status} ${answer?.code ?? ''})`);
+}
+process.stdout.write('this session closes when its turn ends, then Claudar resumes it: end the turn now\n');

@@ -1,0 +1,13 @@
+{
+  "name": "claudar-storybook",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "storybook": "storybook dev -p 6006 -h 127.0.0.1 --exact-port --ci"
+  },
+  "devDependencies": {
+    "@storybook/html-vite": "^11.0.5",
+    "storybook": "^11.0.5",
+    "vite": "^8.4.3"
+  }
+}

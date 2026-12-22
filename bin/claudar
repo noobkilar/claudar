@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# claudar serve | runner | open | build | code | addon | update
+set -euo pipefail
+here="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"
+port="${CLAUDAR_PORT:-3020}"
+case "${1:-open}" in
+  serve) exec node "$here/server/main.mjs" ;;
+  runner) exec node "$here/runner/server.mjs" ;;
+  build) exec node "$here/web/build.mjs" ;;
+  open)
+    # localhost, not 127.0.0.1: a dev page framed in the Navigateur must be the same site to be signed in.
+    url="http://localhost:$port/"
+    for browser in google-chrome google-chrome-stable chromium chromium-browser; do
+      if command -v "$browser" >/dev/null; then exec "$browser" --app="$url" >/dev/null 2>&1; fi
+    done
+    if [[ "$OSTYPE" == darwin* ]]; then
+      open -na "Google Chrome" --args --app="$url" 2>/dev/null || open "$url"
+    elif [ -n "${WSL_DISTRO_NAME:-}" ] && command -v cmd.exe >/dev/null; then
+      # No Linux browser in the distro: Windows' own Chrome, which reaches the distro through WSL's
+      # localhost forwarding.
+      (cd /mnt/c 2>/dev/null; cmd.exe /c start "" chrome --app="$url" 2>/dev/null || cmd.exe /c start "" "$url")
+    else
+      xdg-open "$url"
+    fi
+    ;;
+  code) cat "${CLAUDAR_STATE_DIR:-$HOME/.local/state/claudar}/access-code" ;;
+  update) exec bash "$here/scripts/update.sh" ;;
+  addon) shift; exec node "$here/scripts/addon.mjs" "$@" ;;
+  *) echo "usage: claudar serve|runner|open|build|code|addon|update" >&2; exit 2 ;;
+esac

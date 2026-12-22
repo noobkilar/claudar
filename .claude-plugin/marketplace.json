@@ -1,0 +1,15 @@
+{
+  "name": "claudar",
+  "owner": {
+    "name": "noobkilar",
+    "url": "https://github.com/noobkilar"
+  },
+  "description": "Plugins that come with Claudar, installable without the cockpit.",
+  "plugins": [
+    {
+      "name": "claudar-journal",
+      "source": "./plugins/claudar-journal",
+      "description": "Rebuilds a past working day from this workstation's own records: one lane per Claude session, ticket statuses, what to do next, and a local board."
+    }
+  ]
+}

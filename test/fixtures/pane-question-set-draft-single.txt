@@ -1,0 +1,10 @@
+  Ask  Colour   Fruits   Size   Submit
+
+  Which colour?
+  ❯ 1. Red
+       Red
+    2. Blue
+       Blue
+    3. zz
+
+  ↑/↓ to navigate · ←/→ to switch · enter to select · esc to cancel

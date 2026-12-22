@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "merge": "ask",
+  "maxParallel": 3,
+  "gates": {
+    "plan":     { "by": "session", "mission": "plan", "per": "work" },
+    "approve":  { "by": "developer", "needs": ["plan"] },
+    "build":    { "by": "session", "mission": "build", "per": "lot", "needs": ["approve"] },
+    "tests":    { "by": "command", "run": null, "in": "build" },
+    "validate": { "by": "session", "mission": "check", "per": "work", "needs": ["build", "tests"] },
+    "review":   { "by": "subagent", "role": "reviewer", "skill": "code-review", "in": "validate" },
+    "e2e":      { "by": "session", "mission": "check", "per": "work", "needs": ["review"] },
+    "pr":       { "by": "agent", "in": "e2e", "needs": ["e2e"] },
+    "merge":    { "by": "merge", "needs": ["pr"] }
+  },
+  "roles": {
+    "implementer": { "agent": "claudar-implementer" },
+    "reviewer": { "agent": "claudar-reviewer" }
+  }
+}

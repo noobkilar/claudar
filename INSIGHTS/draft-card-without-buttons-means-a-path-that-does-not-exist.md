@@ -1,0 +1,3 @@
+# A draft card with no buttons is a draft whose file path does not exist
+
+A draft card in the Effets panel with no Envoyer, Mettre à jour or Annuler is a draft the server did not list in `latestDraftIds`: `GET /effects` drops any draft whose `ref.file` does not exist. A shell heredoc to `~/.local/...` carried the path unexpanded, so the file "did not exist" and the card was shown without gestures. Replay the session's transcript offline (`effectsOf` + `createDraftTrace().eventsFor` + `latestDraftIdsOf`, with `test/effects-core.mjs` imported first) and look at the action's `id` and `ref.file`: a `backfill:` id with a non-absolute path is this bug. Write drafts with absolute paths, and normalise any new way of naming one through `expandHome`.

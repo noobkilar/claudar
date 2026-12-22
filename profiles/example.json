@@ -1,0 +1,16 @@
+{
+  "workspace": "~/projects",
+  "startRepo": null,
+  "ticketPrefixes": null,
+  "jira": null,
+  "gitlab": null,
+  "github": null,
+  "slots": null,
+  "layerUpdate": null,
+  "dictation": null,
+  "apis": null,
+  "browser": null,
+  "profileRules": null,
+  "modNoticeEndings": null,
+  "flows": null
+}

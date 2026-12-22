@@ -1,0 +1,1 @@
+{"issues":{"nodes":[{"key":"ABC-8869","changelog":{"startAt":0,"maxResults":1,"total":1,"histories":[{"id":"244343","created":"2026-11-06T22:32:26.964-0500","items":[{"field":"status","fieldtype":"jira","fieldId":"status","from":"1","fromString":"Nouveau","to":"10026","toString":"In Development"}]}]},"fields":{"status":{"name":"In Development","id":"10026"}}}]}}

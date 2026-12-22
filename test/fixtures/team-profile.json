@@ -1,0 +1,82 @@
+{
+  "workspace": "~/work/acme",
+  "worktreeRoots": [
+    "~/work/acme",
+    "~/work/infra"
+  ],
+  "startRepo": "acme-orchestrator",
+  "ticketPrefixes": [
+    "ABC",
+    "QAT",
+    "OPS"
+  ],
+  "ticketStartSteps": [
+    "Read the ticket {key} in full.",
+    "Create a worktree for each repo it touches."
+  ],
+  "handoffDir": "~/work/handoffs",
+  "jira": {
+    "site": "https://acme.atlassian.net",
+    "tokenFile": "~/.config/acme/atlassian-token.env"
+  },
+  "gitlab": {
+    "host": "gitlab.com",
+    "defaultGroup": "acme/product",
+    "groupOf": {
+      "ai-maintainer": "acme",
+      "release-board": "acme"
+    }
+  },
+  "slots": {
+    "dir": "~/work/slots",
+    "slotLabel": "acme.slot",
+    "ticketLabel": "acme.ticket"
+  },
+  "layerUpdate": {
+    "composeDir": "~/work/acme/compose"
+  },
+  "e2eLockDir": "acme-e2e-run-locks",
+  "apis": {
+    "default": "api",
+    "list": {
+      "api": {
+        "base": "http://localhost:8083/api",
+        "openapi": "http://localhost:8083/internal-docs/api-docs.json",
+        "generate": "cd ~/work/acme/compose && docker compose exec api php artisan l5-swagger:generate",
+        "production": [
+          "api.acme.app",
+          "acme.app",
+          "legacy.acme.app"
+        ],
+        "identities": {
+          "kind": "login",
+          "login": {
+            "method": "POST",
+            "url": "/v2/authorization/give",
+            "body": {
+              "email": "{user}",
+              "password": "{password}"
+            },
+            "cookies": [
+              "access_token",
+              "refresh_token",
+              "laravel_session"
+            ],
+            "csrf": {
+              "body": [
+                "data.csrf_token",
+                "csrf_token"
+              ],
+              "header": "X-CSRF-Token"
+            }
+          },
+          "credentials": "node -e \"process.stdout.write(JSON.stringify({admin:{user:'admin@example.com',password:'secret'}}))\""
+        }
+      }
+    }
+  },
+  "browser": {
+    "base": "http://localhost:8087",
+    "storybook": "http://localhost:6006"
+  }
+}

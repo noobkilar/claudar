@@ -1,0 +1,301 @@
+#!/usr/bin/env node
+// claudar-gate check <file> | effective [<folder>] | ledger [<repo>] | run <gate> | pass|fail <gate> <file> | plan <folder> | show | merge
+// Exit 0 passed, 1 refused or failed, 2 Claudar not running.
+import { spawn } from 'node:child_process';
+import { closeSync, existsSync, mkdtempSync, openSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs';
+import { constants, homedir, tmpdir } from 'node:os';
+import { basename, dirname, join, resolve, sep } from 'node:path';
+import { setTimeout as sleep } from 'node:timers/promises';
+import { readCheckout, readHead } from '../server/flowgit.mjs';
+import { isFailure } from '../server/flowledger.mjs';
+import { fileErrors, loadFlow } from '../server/flowload.mjs';
+import { profile, profilePath } from '../server/profile.mjs';
+
+const port = process.env.CLAUDAR_PORT || '3020';
+const secretFile = join(process.env.XDG_STATE_HOME || join(homedir(), '.local', 'state'), 'claudar', 'secret');
+const usage = 'usage: claudar-gate check <file>\n'
+  + '       claudar-gate effective [<folder>]\n'
+  + '       claudar-gate ledger [<repo>]\n'
+  + '       claudar-gate run <gate>\n'
+  + '       claudar-gate pass <gate> <file>\n'
+  + '       claudar-gate fail <gate> <file>\n'
+  + '       claudar-gate plan <folder>\n'
+  + '       claudar-gate show\n'
+  + '       claudar-gate merge';
+// The variables let the tests shrink a limit, never raise it.
+const atMost = (variable, max) => Math.min(Number(process.env[variable]) || max, max);
+const runTimeoutMs = atMost('CLAUDAR_GATE_TIMEOUT_MS', 30 * 60_000);
+const maxLogBytes = atMost('CLAUDAR_GATE_LOG_BYTES', 10 * 1024 * 1024);
+const retryMs = atMost('CLAUDAR_GATE_RETRY_MS', 1000);
+const RETRY_DELAY_FACTORS = [1, 2, 4, 8];
+// Something the command leaves behind may hold the output pipe for ever.
+const DRAIN_MS = 1000;
+const TIMED_OUT_CODE = 124;
+const VERDICT_CHARS = 600;
+const CALL_TIMEOUT_MS = 20_000;
+const MERGE_TIMEOUT_MS = 60_000;
+const fail = (message, code = 1) => { process.stderr.write(`${message}\n`); process.exit(code); };
+// Text from a verdict, a question, a flow file or a command is data: one plain line, no escape sequence.
+const plain = (value) => String(value ?? '')
+  .replace(/\u001b\[[0-?]*[ -/]*[@-~]/g, '')
+  .replace(/\u001b\][^\u0007\u001b]*(?:\u0007|\u001b\\)?/g, '')
+  .replace(/[\u0000-\u001f\u007f-\u009f]+/g, ' ')
+  .trim();
+const say = (line) => process.stdout.write(`${plain(line)}\n`);
+
+async function call(path, body) {
+  const down = `Claudar is not running on 127.0.0.1:${port}: nothing was recorded`;
+  const isProof = path === '/flow/proof';
+  const isMerge = path === '/flow/merge';
+  let secret;
+  try { secret = readFileSync(secretFile, 'utf8').trim(); } catch { fail(down, 2); }
+  let res;
+  let text;
+  let hasMaybeArrived = false;
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      res = await fetch(`http://127.0.0.1:${port}${path}`, {
+        method: 'POST',
+        headers: { 'x-claudar-secret': secret, origin: `http://127.0.0.1:${port}`, 'content-type': 'application/json' },
+        body: JSON.stringify({ sessionId: process.env.CLAUDE_CODE_SESSION_ID, ...body }),
+        signal: AbortSignal.timeout(isMerge ? MERGE_TIMEOUT_MS : CALL_TIMEOUT_MS),
+      });
+      text = await res.text();
+      break;
+    } catch (error) {
+      const isUnsent = error.cause?.code === 'ECONNREFUSED';
+      hasMaybeArrived ||= !isUnsent;
+      // A failure that arrived twice counts twice against its gate.
+      if (isProof && attempt < RETRY_DELAY_FACTORS.length && (isUnsent || !isFailure(body))) await sleep(retryMs * RETRY_DELAY_FACTORS[attempt]);
+      else if (!hasMaybeArrived) fail(down, 2);
+      else fail(`no answer from Claudar on 127.0.0.1:${port}${isProof ? ': the proof may or may not be recorded, see claudar-gate show' : isMerge ? ': the merge may have happened, see claudar-gate show' : ''}`, 2);
+    }
+  }
+  let answer = null;
+  try { answer = JSON.parse(text); } catch {}
+  if (!res.ok || !answer) fail(answer?.code && answer.message ? `${answer.code}: ${answer.message}` : answer?.message ?? `refused by Claudar (${res.status} ${text.trim()})`);
+  return answer;
+}
+
+const headOf = (folder, planFolder) => readHead(folder, planFolder).catch((error) => fail(`cannot read git in ${folder}: ${error.message}`));
+
+// The proof is read in the gate's folder: working elsewhere would prove other commits.
+function requireInside(folder) {
+  let root;
+  try { root = realpathSync(folder); } catch (error) { fail(`cannot read ${folder}: ${error.code}`); }
+  const here = realpathSync(process.cwd());
+  if (here !== root && !here.startsWith(root + sep)) fail(`refused: ${here} is outside ${root}, the folder of this gate`);
+}
+
+const isUnder = (path, roots) => roots.some((root) => {
+  try { return path.startsWith(realpathSync(root) + sep); } catch { return false; }
+});
+const temporaryFolders = ['/tmp', tmpdir()];
+
+function verdictIn(file) {
+  const refuseLength = () => fail(`refused: a verdict is 1 to ${VERDICT_CHARS} characters`);
+  try {
+    const path = realpathSync(file);
+    const stats = statSync(path);
+    // The command runs without a permission dialog: it must not carry a file of the developer's to Claudar.
+    if (!isUnder(path, temporaryFolders) || !stats.isFile()) fail(`refused: ${file} is not a file under the temporary folder, write the verdict in your scratchpad`);
+    if (stats.size > VERDICT_CHARS * 4) refuseLength();
+    const text = readFileSync(path, 'utf8').trim();
+    if (!text || text.length > VERDICT_CHARS) refuseLength();
+    return text;
+  } catch (error) { return fail(`cannot read ${file}: ${error.code ?? error.message}`); }
+}
+
+function killGroup(pid) {
+  try { process.kill(-pid, 'SIGKILL'); } catch {}
+}
+
+// The first half is written as it comes, the last half once the command ends: a flood cannot fill the disk.
+function openLog(logPath) {
+  const half = Math.floor(maxLogBytes / 2);
+  const file = openSync(logPath, 'w', 0o600);
+  // A full disk must not leave the command running with nobody to kill it.
+  const append = (bytes) => { try { writeFileSync(file, bytes); } catch {} };
+  let startBytes = 0;
+  let tail = [];
+  let tailBytes = 0;
+  let cutBytes = 0;
+  return {
+    write(chunk) {
+      const start = chunk.subarray(0, half - startBytes);
+      startBytes += start.length;
+      if (start.length) append(start);
+      tail.push(chunk.subarray(start.length));
+      tailBytes += chunk.length - start.length;
+      while (tail.length && tailBytes - tail[0].length >= half) {
+        const { length } = tail.shift();
+        tailBytes -= length;
+        cutBytes += length;
+      }
+    },
+    close() {
+      const end = Buffer.concat(tail).subarray(-half);
+      cutBytes += tailBytes - end.length;
+      if (cutBytes) append(`\n[${cutBytes} bytes cut]\n`);
+      append(end);
+      closeSync(file);
+    },
+  };
+}
+
+// Its own process group, so that nothing the command starts outlives it.
+function execute(command, cwd, logPath) {
+  const log = openLog(logPath);
+  // Node's stdio are sockets, which /dev/stderr cannot open: the command writes to a shell pipe. It stays an argument,
+  // never part of the script, and its status comes on its own descriptor while the pipe may still be held.
+  const script = '{ /bin/sh -c "$1" 2>&1 3>&-; echo $? >&3; } | cat 3>&-';
+  const child = spawn('/bin/sh', ['-c', script, 'sh', command], { cwd, detached: true, stdio: ['ignore', 'pipe', 'ignore', 'pipe'] });
+  child.stdout.on('data', log.write);
+  let isTimedOut = false;
+  const timer = setTimeout(() => {
+    isTimedOut = true;
+    killGroup(child.pid);
+  }, runTimeoutMs);
+  const abort = () => {
+    killGroup(child.pid);
+    log.close();
+    fail('interrupted: the command was killed, nothing was recorded');
+  };
+  const signals = ['SIGINT', 'SIGTERM', 'SIGHUP'];
+  for (const signal of signals) process.on(signal, abort);
+  return new Promise((done) => {
+    let status = '';
+    let killLeftovers;
+    let drain;
+    child.stdio[3].on('data', (chunk) => {
+      status += chunk;
+      clearTimeout(timer);
+      killLeftovers ??= setTimeout(() => killGroup(child.pid), DRAIN_MS);
+    });
+    child.on('error', (error) => fail(`cannot run the command of this gate: ${error.message}`));
+    child.on('exit', () => {
+      clearTimeout(timer);
+      clearTimeout(killLeftovers);
+      killGroup(child.pid);
+      drain = setTimeout(() => child.stdout.destroy(), DRAIN_MS);
+    });
+    child.on('close', (code, signal) => {
+      clearTimeout(drain);
+      for (const name of signals) process.off(name, abort);
+      log.close();
+      const outerCode = isTimedOut ? TIMED_OUT_CODE : code ?? 128 + constants.signals[signal];
+      done({ exitCode: status ? Number(status) : outerCode, isTimedOut });
+    });
+  });
+}
+
+async function prove(gate, proof) {
+  const { state, owed } = await call('/flow/proof', { gate, ...proof });
+  const exit = proof.kind === 'command' ? ` (exit ${proof.exitCode})` : '';
+  say(`gate ${gate}: ${state}${exit}, owed: ${owed.join(', ') || 'nothing'}`);
+  if (state !== 'passed') process.exitCode = 1;
+}
+
+async function runGate(gate) {
+  const { run, cwd, planFolder } = await call('/flow/command', { gate });
+  requireInside(cwd);
+  const logPath = join(mkdtempSync(join(tmpdir(), 'claudar-gate-')), 'output.log');
+  say(`log: ${logPath}`);
+  const before = await headOf(cwd, planFolder);
+  const { exitCode, isTimedOut } = await execute(run, cwd, logPath);
+  if (isTimedOut) process.stderr.write(`killed after ${runTimeoutMs} ms\n`);
+  const after = await headOf(cwd, planFolder);
+  // A pass proves the commit the command started on, so that one must be what was tested.
+  const doubt = (!before.isClean && 'the folder had uncommitted changes when the command started')
+    || (before.head !== after.head && 'HEAD moved while the command ran');
+  if (exitCode === 0 && doubt) fail(`gate ${gate}: passed but not recorded, ${doubt}: commit, then run it again`);
+  await prove(gate, { kind: 'command', exitCode, ...after, logPath });
+}
+
+async function judge(verdict, gate, file) {
+  const text = verdictIn(file);
+  const { cwd, planFolder } = await call('/flow/show');
+  requireInside(cwd);
+  await prove(gate, { kind: 'verdict', verdict, text, ...await headOf(cwd, planFolder) });
+}
+
+async function provePlan(folder) {
+  const planFolder = resolve(folder);
+  const { cwd, sessionGate } = await call('/flow/show');
+  // git status runs what a repository's config names: never in one the session picked.
+  const [own, given] = await Promise.all([cwd, planFolder].map((path) => readCheckout(path).catch(() => null)));
+  if (!own || given?.commonDir !== own.commonDir) fail(`refused: ${planFolder} is not in the repository of this work`);
+  // Read in the plan's own checkout: the session may have committed it in another worktree.
+  await prove(sessionGate, { kind: 'plan', planFolder, ...await headOf(planFolder, planFolder) });
+}
+
+async function show() {
+  const { gates } = await call('/flow/show');
+  for (const { id, state, by } of gates) say(`${id}  ${state}  ${by}`);
+}
+
+async function merge() {
+  const { url } = await call('/flow/merge', {});
+  say(`merged: ${url}`);
+}
+
+function check(file) {
+  let path = resolve(file);
+  // Allowlisted, and its errors quote the file's keys.
+  try {
+    path = realpathSync(path);
+    if (!isUnder(path, [process.cwd(), ...temporaryFolders])) fail(`refused: ${file} is neither under the current folder nor the temporary folder`);
+  } catch {}
+  const errors = fileErrors(path);
+  if (errors.length) fail(errors.join('\n'));
+  say('ok');
+}
+
+function effective(folder = '.') {
+  const repoDir = resolve(folder);
+  const configDir = dirname(profilePath());
+  let trusted = {};
+  try { trusted = JSON.parse(readFileSync(join(dirname(secretFile), 'state.json'), 'utf8')).trustedFlows ?? {}; } catch {}
+  const loaded = loadFlow({ repo: basename(repoDir), repoDir, configDir, profile: profile(), trusted });
+  if (loaded.errors.length) fail(loaded.errors.map(plain).join('\n'));
+  for (const [id, gate] of Object.entries(loaded.flow.gates)) {
+    say([id, gate.by, gate.run || '-', gate.isBlocking === false ? 'non-blocking' : 'blocking', gate.needs?.length ? gate.needs.join(',') : '-'].join('  '));
+  }
+  if (loaded.removed.length) say(`removed: ${loaded.removed.join(', ')}`);
+  if (loaded.unset.length) say(`no command: ${loaded.unset.join(', ')}`);
+  say(`merge: ${loaded.flow.merge}${loaded.ignoredMerge ? ` (repo file asked for ${loaded.ignoredMerge}, ignored)` : ''}`);
+  const hasFile = loaded.untrusted || loaded.ignoredMerge !== null || existsSync(join(repoDir, '.claudar', 'flow.json'));
+  say(`repo file: ${!hasFile ? 'none' : loaded.untrusted ? 'not approved' : 'approved'}`);
+}
+
+async function ledger(repo) {
+  if (repo !== undefined && !/^\w[\w.-]*$/.test(repo)) fail('refused: the repo is a folder name, not a path');
+  const { works } = await call('/flow/ledger', { repo: repo ?? null });
+  if (!works.length) say('no work recorded');
+  for (const work of works) {
+    say(`${work.id}  ${work.repo}  ${work.isStopped ? 'stopped' : work.isDone ? 'done' : 'running'}  ${work.startedAt ?? '-'}`);
+    say(`  ${work.request}`);
+    for (const gate of work.gates) say(`  ${gate.id}${gate.lot === null ? '' : `@${gate.lot}`}  ${gate.state}  failures ${gate.failures}`);
+    for (const entry of work.log) say(`  ${entry.at}  ${entry.outcome}  ${entry.gate ?? '-'}${entry.text ? `  ${entry.text}` : ''}`);
+    for (const question of work.questions) say(`  ${question.at}  ${question.gate ?? '-'}  ${question.text}  ${question.answeredBy ?? 'open'}`);
+  }
+}
+
+const COMMANDS = {
+  check: [1, check],
+  effective: [[0, 1], effective],
+  ledger: [[0, 1], ledger],
+  run: [1, runGate],
+  pass: [2, (gate, file) => judge('pass', gate, file)],
+  fail: [2, (gate, file) => judge('fail', gate, file)],
+  plan: [1, provePlan],
+  show: [0, show],
+  merge: [0, merge],
+};
+
+const [name, ...args] = process.argv.slice(2);
+const [arity, command] = Object.hasOwn(COMMANDS, name ?? '') ? COMMANDS[name] : [];
+const [min, max] = Array.isArray(arity) ? arity : [arity, arity];
+if (!command || args.length < min || args.length > max) fail(usage);
+if (!['check', 'effective', 'ledger'].includes(name) && !process.env.CLAUDE_CODE_SESSION_ID) fail('not inside a Claude Code session: CLAUDE_CODE_SESSION_ID is not set');
+await command(...args);

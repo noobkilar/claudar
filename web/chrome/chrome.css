@@ -1,0 +1,149 @@
+/* Claudar's page chrome: a segmented theme control, and a floating ⚑ bubble opening a three-tab panel.
+   Self-contained on purpose — it reads the host page's tokens when they exist and falls back
+   to Claudar's palette, so it drops into any board whatever that page named its colours. */
+.themesel,
+.bubble,
+.bubblepanel {
+  /* Aucun nom de token deviné. `Canvas` et `CanvasText` sont les couleurs système du
+     navigateur et suivent `color-scheme`, que chaque board déclare déjà — donc le panneau
+     part du vrai fond et de la vraie encre de la page, quels que soient les noms qu'elle
+     donne à ses variables. Les surfaces intermédiaires s'en déduisent par mélange.
+
+     La version d'avant devinait : une chaîne de replis par nom connu, qui finissait sur une
+     couleur en dur dès qu'un board nommait autrement. Ça a donné un panneau blanc sur page
+     noire (compose, sans --background), puis un onglet actif blanc (backlog, sans
+     --surface-high). Deux symptômes, une seule cause, et une chaîne ne la règle jamais : il
+     y aura toujours un nom de plus.
+
+     Restent en tokens les deux couleurs qui ne se déduisent de rien : l'accent de la marque,
+     et le rouge d'erreur. */
+  --c-bg: Canvas;
+  --c-fg: CanvasText;
+  --c-surface: color-mix(in srgb, CanvasText 4%, Canvas);
+  --c-surface-2: color-mix(in srgb, CanvasText 9%, Canvas);
+  --c-surface-3: color-mix(in srgb, CanvasText 16%, Canvas);
+  --c-outline: color-mix(in srgb, CanvasText 24%, Canvas);
+  --c-muted: color-mix(in srgb, CanvasText 62%, Canvas);
+  --c-faint: color-mix(in srgb, CanvasText 45%, Canvas);
+  --c-accent: var(--tertiary, var(--accent, var(--jaune, #ffcb00)));
+  /* Encre sombre sur le jaune de l'accent dans les deux thèmes : l'accent ne change pas. */
+  --c-accent-ink: var(--on-tertiary, var(--accent-ink, #201f1f));
+  --c-bad: var(--error, var(--alert, var(--bad, #a5000d)));
+  --c-info: var(--info, #164193);
+}
+
+/* Inline, in the page's own header — not floating. The banc d'essai puts it at the right end
+   of its topbar, and that is where a theme control belongs: it is a setting, not an action. */
+.themesel {
+  /* `margin-left: auto` puts it at the right end of any flex header without the page having
+     to keep a spacer for it, and costs nothing in a header that is not flex. */
+  margin-left: auto;
+  display: inline-flex; border: 1px solid var(--c-outline); border-radius: var(--r-md, 8px);
+  padding: 3px; gap: 2px; background: var(--c-surface);
+}
+.themesel button {
+  font: inherit; font-size: var(--fs-sm, 12px); font-weight: 600;
+  border: 0; background: transparent; color: var(--c-muted);
+  padding: 0 12px; border-radius: var(--r-sm, 6px); cursor: pointer; height: var(--ctl-sm, 26px);
+}
+.themesel button[aria-pressed="true"] { background: var(--c-accent); color: var(--c-accent-ink); }
+
+.bubble {
+  position: fixed; z-index: 50;
+  right: 18px; bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--c-accent); color: var(--c-accent-ink);
+  border: 1px solid var(--c-accent); cursor: pointer;
+  box-shadow: 0 8px 22px rgb(0 0 0 / 28%); font-size: 21px; line-height: 1;
+  display: grid; place-items: center;
+}
+.bubble:hover { filter: brightness(1.06); }
+.bubble-n {
+  position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 5px;
+  border-radius: 10px; background: var(--c-bad); color: #fff;
+  font-size: 11px; font-weight: 600; display: grid; place-items: center;
+}
+
+/* Above the bubble, never beside it: on a phone the two side by side leave no room for a
+   panel that has to stay readable. */
+.bubblepanel {
+  position: fixed; z-index: 51;
+  right: 18px; bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  width: min(420px, calc(100vw - 36px)); max-height: min(70vh, 620px);
+  background: var(--c-bg); border: 1px solid var(--c-outline); border-radius: 14px;
+  box-shadow: 0 18px 44px rgb(0 0 0 / 34%); display: flex; flex-direction: column; overflow: hidden;
+}
+.bp-top {
+  display: flex; align-items: center; gap: 8px; padding: 10px 12px;
+  border-bottom: 1px solid var(--c-outline); background: var(--c-surface);
+}
+.bp-tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+.bp-tabs button {
+  font: inherit; font-weight: 600; font-size: 12.5px;
+  background: transparent; border: 1px solid transparent; border-radius: 18px;
+  color: var(--c-muted); padding: 7px 11px; cursor: pointer; min-height: 36px;
+}
+.bp-tabs button[aria-selected="true"] { background: var(--c-surface-3); color: var(--c-fg); }
+.bp-x {
+  margin-left: auto; background: transparent; border: 0; color: var(--c-faint);
+  font-size: 19px; line-height: 1; cursor: pointer; padding: 0 8px; min-height: 36px;
+}
+.bp-x:hover { color: var(--c-fg); }
+.bp-body { overflow-y: auto; padding: 12px 14px 16px; color: var(--c-fg); }
+.bp-lead { font-size: 13px; color: var(--c-muted); margin: 0 0 10px; }
+.bp-body select, .bp-body textarea, .bp-body input[type="text"] {
+  font: inherit; font-size: 13.5px; width: 100%; background: var(--c-surface); color: var(--c-fg);
+  border: 1px solid var(--c-outline); border-radius: 8px; padding: 7px 9px; margin-bottom: 8px;
+  /* Un <select> prend la largeur de sa plus longue option sans ça, et c'est elle qui mettait
+     une barre de défilement horizontale sous le panneau. */
+  min-width: 0;
+}
+.bp-body { overflow-x: hidden; }
+.bp-body textarea { resize: vertical; }
+.bp-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.bp-row select { margin-bottom: 0; }
+.bp-btn {
+  font: inherit; font-size: 13px; font-weight: 600; min-height: 40px; padding: 0 14px;
+  border-radius: 20px; cursor: pointer;
+  background: var(--c-accent); color: var(--c-accent-ink); border: 1px solid var(--c-accent);
+}
+.bp-ghost { background: var(--c-surface-2); color: var(--c-fg); border-color: var(--c-outline); }
+.bp-state { font-size: 12px; color: var(--c-muted); margin: 8px 0 0; }
+.bp-state.bad { color: var(--c-bad); }
+.bp-list { list-style: none; margin: 0; padding: 0; }
+.bp-list li { border-top: 1px solid var(--c-outline); padding: 9px 0; font-size: 13.5px; }
+.bp-list li:first-child { border-top: 0; }
+.bp-list .meta { display: block; color: var(--c-faint); font-size: 11.5px; margin-top: 3px; }
+.bp-list .rm {
+  float: right; background: transparent; border: 0; color: var(--c-faint);
+  cursor: pointer; font-size: 15px; line-height: 1; min-height: 32px; padding: 0 6px;
+}
+.bp-list .rm:hover { color: var(--c-bad); }
+.bugrow {
+  display: grid; grid-template-columns: auto 1fr; gap: 4px 10px;
+  border-top: 1px solid var(--c-outline); padding: 9px 0;
+}
+.bugrow:first-child { border-top: 0; }
+.bugkey { font-weight: 700; font-size: 12px; white-space: nowrap; }
+.bugkey a { color: var(--c-info); }
+.bugstate {
+  display: inline-block; font-size: 10.5px; border: 1px solid currentColor;
+  border-radius: 4px; padding: 0 5px; margin-left: 6px; vertical-align: 1px;
+}
+.bugwhere { grid-column: 2; color: var(--c-faint); font-size: 11.5px; }
+
+/* `display` beats `hidden`, on every element this component hides. Without this the badge
+   shows a 0 it was told to hide and the panel never closes — it is open from the first
+   paint, and the × does nothing. Artifacts are spared because the runtime wraps them in its
+   own `[hidden] { display: none !important }`; no locally served page has that, so the
+   component carries it. One rule, every hidden element, rather than one per symptom. */
+.themesel[hidden],
+.bubble[hidden],
+.bubble-n[hidden],
+.bubblepanel[hidden],
+.bp-body[hidden] { display: none; }
+
+/* A box cut at a fixed height never scrolls (docs/design-system.md): web/clip.js adds the toggle. */
+.clip-open { max-height: none !important; }
+.is-cut { mask-image: linear-gradient(#000 calc(100% - 48px), transparent); }
+.clip-toggle { justify-self: start; align-self: flex-start; margin: 4px 0 0; padding: 2px 10px; font: inherit; font-size: 12px; border: 1px solid var(--outline-variant); border-radius: 8px; background: var(--surface-container-low); color: var(--on-surface); cursor: pointer; }

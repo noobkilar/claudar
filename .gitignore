@@ -1,0 +1,14 @@
+web/out/
+# The design tokens, not a credential: the repo root ignores *token*.
+!web/chrome/tokens.css
+# Plan execution scratch.
+.superpowers/
+# A developer's own profile stays theirs: only the example is tracked.
+profile.json
+profiles/*
+!profiles/example.json
+
+# Storybook of the components (its own dependencies)
+storybook/node_modules/
+storybook/storybook-static/
+storybook/debug-storybook.log

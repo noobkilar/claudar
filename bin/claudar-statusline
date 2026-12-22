@@ -1,0 +1,28 @@
+#!/usr/bin/env node
+// Claude Code's status line, as set in Claudar (Réglages › Barre d'état). Reads the session
+// JSON on stdin, hands it to Claudar's tap, and prints one line.
+import { readFileSync, realpathSync } from 'node:fs';
+import { spawn } from 'node:child_process';
+import { dirname, join } from 'node:path';
+import { homedir } from 'node:os';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const here = dirname(realpathSync(fileURLToPath(import.meta.url)));
+const { renderStatusbar } = await import(pathToFileURL(join(here, '..', 'server', 'statusbar.mjs')).href);
+const { readUsageCache } = await import(pathToFileURL(join(here, '..', 'server', 'ccusage.mjs')).href);
+const input = readFileSync(0, 'utf8');
+
+if (!process.env.CLAUDAR_STATUSLINE_REPLAY) {
+  const tap = spawn(join(here, 'claudar-statusline-tap'), { stdio: ['pipe', 'ignore', 'ignore'], detached: true });
+  tap.on('error', () => {});
+  tap.stdin.on('error', () => {});
+  tap.stdin.end(input);
+  tap.unref();
+}
+
+const stateDir = join(process.env.XDG_STATE_HOME || join(homedir(), '.local', 'state'), 'claudar');
+let config = null;
+try { config = JSON.parse(readFileSync(join(stateDir, 'statusbar.json'), 'utf8')); } catch {}
+let session = {};
+try { session = JSON.parse(input); } catch {}
+process.stdout.write(`${renderStatusbar(session, config, { usage: readUsageCache() })}\n`);

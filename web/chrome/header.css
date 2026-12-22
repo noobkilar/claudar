@@ -1,0 +1,38 @@
+/* The header every board carries, taken from the banc d'essai (artifact N3T7uu5i8s), which is
+   the reference. Shared for the same reason the chrome is: two copies of a look are two looks
+   within the month.
+
+   It is TWO elements, and that is the whole point. `.topbar` is sticky and full width — it
+   carries the background and the border — while `.topbar-in` constrains the CONTENT to the
+   same column as the body. With one element the title and the theme pill sit against the
+   window edges while the content stays centred, and the two line up with nothing.
+
+   The column width comes from `--page-w`, so a board sets it once and the header follows.
+
+   `mountChrome({ themeHost })` takes `.topbar-in`, not `.topbar`. */
+.topbar {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  /* Translucent with a blur: the bar stays readable over what scrolls under it rather than
+     erasing it. `color-mix` keeps it on the page's own background in both themes. */
+  background: color-mix(in srgb, var(--background, Canvas) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--outline-variant, color-mix(in srgb, CanvasText 24%, Canvas));
+}
+.topbar-in {
+  max-width: var(--page-w, 1120px);
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.topbar .brand { font-family: var(--font-display, inherit); font-weight: 700; font-size: 15px; letter-spacing: -0.01em; }
+/* The subtitle: what the board shows, in one breath, dimmer than its name. */
+.topbar .brand span { color: var(--muted, color-mix(in srgb, CanvasText 62%, Canvas)); font-weight: 600; }
+.topbar-spacer { flex: 1 1 auto; min-width: 0; }
+/* A board whose bar stays dark in both themes declares the scheme on it, or the shared chrome
+   derives its own colours from the page and paints a white pill on a near-black bar:
+   .topbar { color-scheme: dark; } — the planificateur does exactly this. */

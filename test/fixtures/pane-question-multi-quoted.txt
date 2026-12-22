@@ -1,0 +1,15 @@
+● La procédure TASK tient en deux requêtes idempotentes. · summary
+
+────────────────────────────────────────────────────────────────────────────────────────────
+  Ask  Support TASK   MEP release   MEP infra   Donneur   Submit
+
+  │ Qui participe à la MEP support TASK du jeudi 2026-12-10 à 13 h (ABC-9526 et ABC-9546,
+  │ page 523436131) ?
+  ❯ 1. [ ] Dev
+          Dev Lamport, Team Lead
+    2. [ ] Ada Byron
+          Ada, Team Lead
+    3. [ ] Type something else
+       Next
+
+  ↑/↓ to navigate · ←/→ to switch · Space to toggle · Esc to cancel

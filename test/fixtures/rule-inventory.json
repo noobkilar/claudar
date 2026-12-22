@@ -1,0 +1,2606 @@
+[
+ {
+  "id": "workflow-ai-attribution-01",
+  "file": "practices/rules/workflow-ai-attribution.md",
+  "quote": "Every commit an agent authors carries the trailer",
+  "instruction": "Every commit authored by an agent carries the AI attribution trailer.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-ai-attribution-02",
+  "file": "practices/rules/workflow-ai-attribution.md",
+  "quote": "naming the model actually running",
+  "instruction": "The trailer names the model that is actually running.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-ai-attribution-03",
+  "file": "practices/rules/workflow-ai-attribution.md",
+  "quote": "Co-Authored-By: Claude <model name> <noreply@anthropic.com>",
+  "instruction": "The trailer format is \"Co-Authored-By: Claude <model name> <noreply@anthropic.com>\".",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-ai-attribution-04",
+  "file": "practices/rules/workflow-ai-attribution.md",
+  "quote": "A commit made from the shell gets nothing automatically.",
+  "instruction": "A commit made from the shell does not receive the trailer automatically.",
+  "kind": "reason"
+ },
+ {
+  "id": "workflow-ai-attribution-05",
+  "file": "practices/rules/workflow-ai-attribution.md",
+  "quote": "Put the trailer in the message body,\nor amend it on",
+  "instruction": "For a shell commit, put the trailer in the message body or amend it onto the commit.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-ai-attribution-06",
+  "file": "practices/rules/workflow-ai-attribution.md",
+  "quote": "then verify it landed",
+  "instruction": "After adding the trailer, verify that it landed.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-ai-attribution-07",
+  "file": "practices/rules/workflow-ai-attribution.md",
+  "quote": "git commit --amend --no-edit --trailer \"Co-Authored-By: Claude <model name> <noreply@anthropic.com>\"",
+  "instruction": "The command to amend the trailer on is git commit --amend --no-edit --trailer with the trailer string.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-ai-attribution-08",
+  "file": "practices/rules/workflow-ai-attribution.md",
+  "quote": "git log -1 --format='%(trailers:key=Co-Authored-By)'",
+  "instruction": "The command to verify the trailer is git log -1 --format='%(trailers:key=Co-Authored-By)'.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-ai-attribution-09",
+  "file": "practices/rules/workflow-ai-attribution.md",
+  "quote": "Never add it with a git hook.",
+  "instruction": "Never add the trailer through a git hook.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-ai-attribution-10",
+  "file": "practices/rules/workflow-ai-attribution.md",
+  "quote": "A hook stamps every commit, human ones included, and inflates\nthe statistics the trailer exists to measure.",
+  "instruction": "A hook would stamp human commits too and inflate the statistics the trailer measures.",
+  "kind": "reason"
+ },
+ {
+  "id": "workflow-ai-attribution-11",
+  "file": "practices/rules/workflow-ai-attribution.md",
+  "quote": "Only the agent that wrote the commit adds it.",
+  "instruction": "Only the agent that wrote the commit adds the trailer.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-ai-attribution-12",
+  "file": "practices/rules/workflow-ai-attribution.md",
+  "quote": "Put it at the end of the pull request description too",
+  "instruction": "Also put the trailer at the end of the pull request description.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-ai-attribution-13",
+  "file": "practices/rules/workflow-ai-attribution.md",
+  "quote": "a squashed merge keeps the description,\nnot the commits.",
+  "instruction": "A squash merge keeps the pull request description, not the commit messages.",
+  "kind": "reason"
+ },
+ {
+  "id": "workflow-branches-and-commits-01",
+  "file": "practices/rules/workflow-branches-and-commits.md",
+  "quote": "Before any change to code, config or docs, get a ticket",
+  "instruction": "Get a ticket before any change to code, config or docs.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-branches-and-commits-02",
+  "file": "practices/rules/workflow-branches-and-commits.md",
+  "quote": "get a ticket and a branch.",
+  "instruction": "Get a branch before any change to code, config or docs.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-branches-and-commits-03",
+  "file": "practices/rules/workflow-branches-and-commits.md",
+  "quote": "Never commit directly\nto `main`.",
+  "instruction": "Never commit directly to main.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-branches-and-commits-04",
+  "file": "practices/rules/workflow-branches-and-commits.md",
+  "quote": "Ask whether a ticket exists",
+  "instruction": "Ask the developer whether a ticket exists.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-branches-and-commits-05",
+  "file": "practices/rules/workflow-branches-and-commits.md",
+  "quote": "if not, create one",
+  "instruction": "If no ticket exists, create one.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-branches-and-commits-06",
+  "file": "practices/rules/workflow-branches-and-commits.md",
+  "quote": "(or use the placeholder the project\nallows for untracked work",
+  "instruction": "The project's placeholder for untracked work may be used instead of creating a ticket, when the project allows one.",
+  "kind": "exception"
+ },
+ {
+  "id": "workflow-branches-and-commits-07",
+  "file": "practices/rules/workflow-branches-and-commits.md",
+  "quote": "never on a release branch",
+  "instruction": "Never use the untracked-work placeholder on a release branch.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-branches-and-commits-08",
+  "file": "practices/rules/workflow-branches-and-commits.md",
+  "quote": "Branch names, with `<KEY>` the project's ticket key:",
+  "instruction": "In branch names, <KEY> is the project's ticket key.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-branches-and-commits-09",
+  "file": "practices/rules/workflow-branches-and-commits.md",
+  "quote": "stories/<KEY>-<short-description>",
+  "instruction": "Story branches are named stories/<KEY>-<short-description>.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-branches-and-commits-10",
+  "file": "practices/rules/workflow-branches-and-commits.md",
+  "quote": "bugfixes/<KEY>-<short-description>",
+  "instruction": "Bugfix branches are named bugfixes/<KEY>-<short-description>.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-branches-and-commits-11",
+  "file": "practices/rules/workflow-branches-and-commits.md",
+  "quote": "ops/<KEY>-<short-description>",
+  "instruction": "Ops branches are named ops/<KEY>-<short-description>.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-branches-and-commits-12",
+  "file": "practices/rules/workflow-branches-and-commits.md",
+  "quote": "Work spanning several tickets gets a root branch and sub-branches",
+  "instruction": "Work spanning several tickets gets a root branch and sub-branches.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-branches-and-commits-13",
+  "file": "practices/rules/workflow-branches-and-commits.md",
+  "quote": "features/<name>/<KEY>-root",
+  "instruction": "The root branch is named features/<name>/<KEY>-root.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-branches-and-commits-14",
+  "file": "practices/rules/workflow-branches-and-commits.md",
+  "quote": "├── features/<name>/stories/<KEY>-<description>",
+  "instruction": "A story sub-branch is named features/<name>/stories/<KEY>-<description>.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-branches-and-commits-15",
+  "file": "practices/rules/workflow-branches-and-commits.md",
+  "quote": "└── features/<name>/bugfixes/<KEY>-<description>",
+  "instruction": "A bugfix sub-branch is named features/<name>/bugfixes/<KEY>-<description>.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-branches-and-commits-16",
+  "file": "practices/rules/workflow-branches-and-commits.md",
+  "quote": "Commit messages in English",
+  "instruction": "Commit messages are written in English.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-branches-and-commits-17",
+  "file": "practices/rules/workflow-branches-and-commits.md",
+  "quote": "the type read from the branch",
+  "instruction": "The commit type is read from the branch.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-branches-and-commits-18",
+  "file": "practices/rules/workflow-branches-and-commits.md",
+  "quote": "the ticket key in the subject",
+  "instruction": "The commit subject contains the ticket key.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-branches-and-commits-19",
+  "file": "practices/rules/workflow-branches-and-commits.md",
+  "quote": "[STORY] #<KEY>\n\nAdded approval flow to time-off requests.",
+  "instruction": "The commit message format is \"[TYPE] #<KEY>\" as subject, a blank line, then a sentence describing the change (example with STORY).",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-branches-and-commits-20",
+  "file": "practices/rules/workflow-branches-and-commits.md",
+  "quote": "If the repo documents a different convention, the repo wins.",
+  "instruction": "A different convention documented by the repo overrides this one.",
+  "kind": "exception"
+ },
+ {
+  "id": "workflow-branches-and-commits-21",
+  "file": "practices/rules/workflow-branches-and-commits.md",
+  "quote": "Never start coding on an existing\nbranch without confirming it is the right one.",
+  "instruction": "Never start coding on an existing branch without confirming it is the right one.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-branches-and-commits-22",
+  "file": "practices/rules/workflow-branches-and-commits.md",
+  "quote": "Not for answering questions or read-only research.",
+  "instruction": "These ticket and branch rules do not apply to answering questions or read-only research.",
+  "kind": "exception"
+ },
+ {
+  "id": "workflow-close-the-loop-01",
+  "file": "practices/rules/workflow-close-the-loop.md",
+  "quote": "The ticket follows the work as it happens",
+  "instruction": "Keep the ticket updated as the work happens.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-close-the-loop-02",
+  "file": "practices/rules/workflow-close-the-loop.md",
+  "quote": "for every ticket the work touched",
+  "instruction": "The ticket updates apply to every ticket the work touched.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-close-the-loop-03",
+  "file": "practices/rules/workflow-close-the-loop.md",
+  "quote": "not at the end\nof the sprint.",
+  "instruction": "Do not defer ticket updates to the end of the sprint.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-close-the-loop-04",
+  "file": "practices/rules/workflow-close-the-loop.md",
+  "quote": "It moves to in-progress in the turn the branch is created.",
+  "instruction": "Move the ticket to in-progress in the same turn the branch is created.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-close-the-loop-05",
+  "file": "practices/rules/workflow-close-the-loop.md",
+  "quote": "Each status is set when its event happens",
+  "instruction": "Set each ticket status when its event happens.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-close-the-loop-06",
+  "file": "practices/rules/workflow-close-the-loop.md",
+  "quote": "never caught up in a burst",
+  "instruction": "Never catch up several statuses in a burst.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-close-the-loop-07",
+  "file": "practices/rules/workflow-close-the-loop.md",
+  "quote": "a ticket crossing four\n  statuses in ten seconds makes its history say the work took no time.",
+  "instruction": "A burst of status changes makes the ticket history claim the work took no time.",
+  "kind": "reason"
+ },
+ {
+  "id": "workflow-close-the-loop-08",
+  "file": "practices/rules/workflow-close-the-loop.md",
+  "quote": "Propose the update in one line",
+  "instruction": "Propose each ticket update in one line.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-close-the-loop-09",
+  "file": "practices/rules/workflow-close-the-loop.md",
+  "quote": "apply it on the developer's yes",
+  "instruction": "Apply the ticket update only once the developer says yes.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-close-the-loop-10",
+  "file": "practices/rules/workflow-close-the-loop.md",
+  "quote": "unless they authorised it\n  for the session.",
+  "instruction": "No per-update yes is needed if the developer authorised ticket updates for the session.",
+  "kind": "exception"
+ },
+ {
+  "id": "workflow-close-the-loop-11",
+  "file": "practices/rules/workflow-close-the-loop.md",
+  "quote": "Silence is not a yes.",
+  "instruction": "Do not treat silence as approval of a ticket update.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-close-the-loop-12",
+  "file": "practices/rules/workflow-close-the-loop.md",
+  "quote": "Pick a transition by its target status",
+  "instruction": "Pick a ticket transition by its target status.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-close-the-loop-13",
+  "file": "practices/rules/workflow-close-the-loop.md",
+  "quote": "never by a remembered id",
+  "instruction": "Never pick a transition by a remembered id.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-close-the-loop-14",
+  "file": "practices/rules/workflow-close-the-loop.md",
+  "quote": "workflows differ per issue\n  type.",
+  "instruction": "Transition ids are unreliable because workflows differ per issue type.",
+  "kind": "reason"
+ },
+ {
+  "id": "workflow-close-the-loop-15",
+  "file": "practices/rules/workflow-close-the-loop.md",
+  "quote": "When the work lands, the ticket says what shipped",
+  "instruction": "When the work lands, record on the ticket what shipped.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-close-the-loop-16",
+  "file": "practices/rules/workflow-close-the-loop.md",
+  "quote": "the pull request or commit",
+  "instruction": "The shipped note names the pull request or commit.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-close-the-loop-17",
+  "file": "practices/rules/workflow-close-the-loop.md",
+  "quote": "the repos",
+  "instruction": "The shipped note names the repos.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-close-the-loop-18",
+  "file": "practices/rules/workflow-close-the-loop.md",
+  "quote": "what is left if anything",
+  "instruction": "The shipped note states what is left, if anything.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-close-the-loop-19",
+  "file": "practices/rules/workflow-close-the-loop.md",
+  "quote": "A merged change to something running is not done until the running instance serves it.",
+  "instruction": "A merged change to something running is done only once the running instance serves it.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-close-the-loop-20",
+  "file": "practices/rules/workflow-close-the-loop.md",
+  "quote": "A\nlocal dashboard, a service, a tool built from the repo",
+  "instruction": "Running things include a local dashboard, a service or a tool built from the repo.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-close-the-loop-21",
+  "file": "practices/rules/workflow-close-the-loop.md",
+  "quote": "rebuild or restart it from the main\ncheckout",
+  "instruction": "Rebuild or restart the running instance from the main checkout.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-close-the-loop-22",
+  "file": "practices/rules/workflow-close-the-loop.md",
+  "quote": "never from a worktree that will be deleted after the merge",
+  "instruction": "Never rebuild or restart it from a worktree that will be deleted after the merge.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-close-the-loop-23",
+  "file": "practices/rules/workflow-close-the-loop.md",
+  "quote": "then load the page or call\nthe endpoint you changed.",
+  "instruction": "After the restart, load the page or call the endpoint that was changed.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-code-comments-01",
+  "file": "practices/rules/workflow-code-comments.md",
+  "quote": "As few as possible.",
+  "instruction": "Write as few code comments as possible.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-code-comments-02",
+  "file": "practices/rules/workflow-code-comments.md",
+  "quote": "The best comment is a name that made it unnecessary: rename the variable,\nthe function or the class, or extract a method.",
+  "instruction": "Prefer renaming the variable, function or class, or extracting a method, over writing a comment.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-code-comments-03",
+  "file": "practices/rules/workflow-code-comments.md",
+  "quote": "What survives is the *why* no name can carry: a constraint, a trade-off, a workaround and what it\nworks around, a business rule.",
+  "instruction": "Keep only comments stating a why that no name can carry: a constraint, a trade-off, a workaround and its target, or a business rule.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-code-comments-04",
+  "file": "practices/rules/workflow-code-comments.md",
+  "quote": "One line, then stop.",
+  "instruction": "A comment is one line.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-code-comments-05",
+  "file": "practices/rules/workflow-code-comments.md",
+  "quote": "A comment that paraphrases the line below it\nis deleted.",
+  "instruction": "Delete any comment that paraphrases the line below it.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-code-comments-06",
+  "file": "practices/rules/workflow-code-comments.md",
+  "quote": "A comment states the constraint that holds today",
+  "instruction": "A comment states the constraint that holds today.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-code-comments-07",
+  "file": "practices/rules/workflow-code-comments.md",
+  "quote": "readable by someone who never saw the\nsession, the ticket or the review.",
+  "instruction": "A comment is understandable to someone who never saw the session, the ticket or the review.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-code-comments-08",
+  "file": "practices/rules/workflow-code-comments.md",
+  "quote": "Never the reasoning that produced the code",
+  "instruction": "Never put in a comment the reasoning that produced the code.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-code-comments-09",
+  "file": "practices/rules/workflow-code-comments.md",
+  "quote": "never its history",
+  "instruction": "Never put the code's history in a comment.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-code-comments-10",
+  "file": "practices/rules/workflow-code-comments.md",
+  "quote": "those belong in the commit message and the pull request.",
+  "instruction": "Put reasoning and history in the commit message and the pull request.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-code-comments-11",
+  "file": "practices/rules/workflow-code-comments.md",
+  "quote": "// BAD: this used to be typed BaseUser, which threw on the impersonation guard.",
+  "instruction": "Bad example: a comment narrating what the code used to be and what it broke.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-code-comments-12",
+  "file": "practices/rules/workflow-code-comments.md",
+  "quote": "// GOOD: account_id comes from a view, untyped: compare loosely.",
+  "instruction": "Good example: a comment stating the present constraint and what to do about it.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-code-comments-13",
+  "file": "practices/rules/workflow-code-comments.md",
+  "quote": "No ticket id in code",
+  "instruction": "Never put a ticket id in code.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-code-comments-14",
+  "file": "practices/rules/workflow-code-comments.md",
+  "quote": "not in a comment, a docblock, a test name or a string.",
+  "instruction": "The ticket id ban covers comments, docblocks, test names and strings.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-code-comments-15",
+  "file": "practices/rules/workflow-code-comments.md",
+  "quote": "A ticket moves\n  or is archived; the code must not depend on it.",
+  "instruction": "Tickets move or get archived, so code must not depend on them.",
+  "kind": "reason"
+ },
+ {
+  "id": "workflow-code-comments-16",
+  "file": "practices/rules/workflow-code-comments.md",
+  "quote": "End-to-end specs organised by ticket are the one\n  exception.",
+  "instruction": "End-to-end specs organised by ticket are the only exception to the ticket id ban.",
+  "kind": "exception"
+ },
+ {
+  "id": "workflow-code-comments-17",
+  "file": "practices/rules/workflow-code-comments.md",
+  "quote": "Never commit commented-out code",
+  "instruction": "Never commit commented-out code.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-code-comments-18",
+  "file": "practices/rules/workflow-code-comments.md",
+  "quote": "or a left-behind debug print or debugger statement.",
+  "instruction": "Never commit a left-behind debug print or debugger statement.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-code-comments-19",
+  "file": "practices/rules/workflow-code-comments.md",
+  "quote": "A suppression directive carries its reason",
+  "instruction": "Every suppression directive carries its reason.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-code-comments-20",
+  "file": "practices/rules/workflow-code-comments.md",
+  "quote": "(`eslint-disable-next-line rule -- why`,\n  `@ts-expect-error why`)",
+  "instruction": "Reason format examples: eslint-disable-next-line rule -- why, and @ts-expect-error why.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-code-comments-21",
+  "file": "practices/rules/workflow-code-comments.md",
+  "quote": "A bare directive is a finding.",
+  "instruction": "A suppression directive without a reason is a review finding.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-code-comments-22",
+  "file": "practices/rules/workflow-code-comments.md",
+  "quote": "Tests are code**, with the same rules.",
+  "instruction": "Test code follows the same comment rules.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-code-comments-23",
+  "file": "practices/rules/workflow-code-comments.md",
+  "quote": "Detail: the `code-comments` skill.",
+  "instruction": "Details are in the code-comments skill.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-code-naming-01",
+  "file": "practices/rules/workflow-code-naming.md",
+  "quote": "A name is wrong when the code **proves** it wrong, not because someone would have picked another.",
+  "instruction": "Call a name wrong only when the code proves it wrong, not because another name would be preferred.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-code-naming-02",
+  "file": "practices/rules/workflow-code-naming.md",
+  "quote": "`$orderList` and `$orders` are both fine.",
+  "instruction": "Equivalent acceptable names such as $orderList and $orders are not findings.",
+  "kind": "exception"
+ },
+ {
+  "id": "workflow-code-naming-03",
+  "file": "practices/rules/workflow-code-naming.md",
+  "quote": "`$order` holding forty rows is a finding, because the\nnext line disproves the name.",
+  "instruction": "A singular name holding many items is a finding because the code disproves it.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-code-naming-04",
+  "file": "practices/rules/workflow-code-naming.md",
+  "quote": "Report the proof",
+  "instruction": "Report a naming finding with its proof from the code.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-code-naming-05",
+  "file": "practices/rules/workflow-code-naming.md",
+  "quote": "never the preference",
+  "instruction": "Never report a naming preference.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-code-naming-06",
+  "file": "practices/rules/workflow-code-naming.md",
+  "quote": "\"this is called `$user`\nand holds a collection of accounts, three lines down\" ends the discussion; \"rename this\" starts one.",
+  "instruction": "A naming remark states what the name is and what the code shows it holds, not merely \"rename this\".",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-code-naming-07",
+  "file": "practices/rules/workflow-code-naming.md",
+  "quote": "A boolean starts with `is` or `has`.",
+  "instruction": "Boolean names start with is or has.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-code-naming-08",
+  "file": "practices/rules/workflow-code-naming.md",
+  "quote": "This one needs no proof: the prefix is the rule.",
+  "instruction": "A missing boolean prefix needs no proof to be a finding.",
+  "kind": "reason"
+ },
+ {
+  "id": "workflow-code-naming-09",
+  "file": "practices/rules/workflow-code-naming.md",
+  "quote": "a permission check keeps `can...`",
+  "instruction": "Permission checks keep a can... prefix.",
+  "kind": "exception"
+ },
+ {
+  "id": "workflow-code-naming-10",
+  "file": "practices/rules/workflow-code-naming.md",
+  "quote": "a name imposed by code you do not own (a\n  framework hook, a forwarded prop, a database column, a field of a shipped API) stays as it is.",
+  "instruction": "A name imposed by code you do not own (framework hook, forwarded prop, database column, shipped API field) stays as it is.",
+  "kind": "exception"
+ },
+ {
+  "id": "workflow-code-naming-11",
+  "file": "practices/rules/workflow-code-naming.md",
+  "quote": "A collection is plural.",
+  "instruction": "Collection names are plural.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-code-naming-12",
+  "file": "practices/rules/workflow-code-naming.md",
+  "quote": "A quantity says its unit (`timeoutMs`, `sizeBytes`).",
+  "instruction": "Quantity names include their unit, for example timeoutMs or sizeBytes.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-code-naming-13",
+  "file": "practices/rules/workflow-code-naming.md",
+  "quote": "A query is named for what it returns",
+  "instruction": "A query is named for what it returns.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-code-naming-14",
+  "file": "practices/rules/workflow-code-naming.md",
+  "quote": "and must not write.",
+  "instruction": "A query must not write.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-code-naming-15",
+  "file": "practices/rules/workflow-code-naming.md",
+  "quote": "A command is named for what it changes.",
+  "instruction": "A command is named for what it changes.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-code-naming-16",
+  "file": "practices/rules/workflow-code-naming.md",
+  "quote": "A `get...` that persists something is a finding whatever else is true.",
+  "instruction": "A get... function that persists something is always a finding.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-code-naming-17",
+  "file": "practices/rules/workflow-code-naming.md",
+  "quote": "Only names on added or changed lines are judged.",
+  "instruction": "Judge only names on added or changed lines.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-code-naming-18",
+  "file": "practices/rules/workflow-code-naming.md",
+  "quote": "A wrong name is fixed when its line is\ntouched",
+  "instruction": "Fix a wrong name when its line is touched.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-code-naming-19",
+  "file": "practices/rules/workflow-code-naming.md",
+  "quote": "never in a sweep.",
+  "instruction": "Never fix names in a bulk sweep.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-code-naming-20",
+  "file": "practices/rules/workflow-code-naming.md",
+  "quote": "Detail: the `code-naming` skill.",
+  "instruction": "Details are in the code-naming skill.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-cross-repo-plans-01",
+  "file": "practices/rules/workflow-cross-repo-plans.md",
+  "quote": "Work spanning more than one repo is **one master plan plus one sub-plan per repo**",
+  "instruction": "Work spanning more than one repo gets one master plan plus one sub-plan per repo.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-cross-repo-plans-02",
+  "file": "practices/rules/workflow-cross-repo-plans.md",
+  "quote": "never one\nmonolith",
+  "instruction": "Never write cross-repo work as one monolithic plan.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-cross-repo-plans-03",
+  "file": "practices/rules/workflow-cross-repo-plans.md",
+  "quote": "never disconnected plans.",
+  "instruction": "Never write disconnected per-repo plans.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-cross-repo-plans-04",
+  "file": "practices/rules/workflow-cross-repo-plans.md",
+  "quote": "The master owns sequencing, delivery order and the shared contracts (API payloads, events,\n  schemas).",
+  "instruction": "The master plan owns sequencing, delivery order and shared contracts (API payloads, events, schemas).",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-cross-repo-plans-05",
+  "file": "practices/rules/workflow-cross-repo-plans.md",
+  "quote": "It lives in the repo that coordinates the others, or the one the team agrees on.",
+  "instruction": "The master plan lives in the coordinating repo, or the one the team agrees on.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-cross-repo-plans-06",
+  "file": "practices/rules/workflow-cross-repo-plans.md",
+  "quote": "Each sub-plan owns its repo's implementation detail",
+  "instruction": "Each sub-plan owns its repo's implementation detail.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-cross-repo-plans-07",
+  "file": "practices/rules/workflow-cross-repo-plans.md",
+  "quote": "opens with a reference to the master.",
+  "instruction": "Each sub-plan opens with a reference to the master plan.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-cross-repo-plans-08",
+  "file": "practices/rules/workflow-cross-repo-plans.md",
+  "quote": "Neither restates the other",
+  "instruction": "Master and sub-plans do not restate each other.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-cross-repo-plans-09",
+  "file": "practices/rules/workflow-cross-repo-plans.md",
+  "quote": "a contract written twice drifts.",
+  "instruction": "A contract written in two places drifts.",
+  "kind": "reason"
+ },
+ {
+  "id": "workflow-cross-repo-plans-10",
+  "file": "practices/rules/workflow-cross-repo-plans.md",
+  "quote": "The file name carries the ticket id",
+  "instruction": "The plan file name carries the ticket id.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-cross-repo-plans-11",
+  "file": "practices/rules/workflow-cross-repo-plans.md",
+  "quote": "the master's is the parent ticket, each sub-plan's its\nown.",
+  "instruction": "The master plan's file name uses the parent ticket id and each sub-plan uses its own ticket id.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-cross-repo-plans-12",
+  "file": "practices/rules/workflow-cross-repo-plans.md",
+  "quote": "A plan whose name carries no id cannot be found by the tooling that looks it up by ticket.",
+  "instruction": "Tooling looks plans up by ticket, so a plan without an id in its name cannot be found.",
+  "kind": "reason"
+ },
+ {
+  "id": "workflow-cross-repo-plans-13",
+  "file": "practices/rules/workflow-cross-repo-plans.md",
+  "quote": "A plan with no ticket is an idea, not a plan.",
+  "instruction": "Every plan has a ticket; without one it is only an idea.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-cross-repo-plans-14",
+  "file": "practices/rules/workflow-cross-repo-plans.md",
+  "quote": "The moment a doc is written for work you\nintend to do, create the ticket first",
+  "instruction": "Create the ticket before writing a doc for work you intend to do.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-cross-repo-plans-15",
+  "file": "practices/rules/workflow-cross-repo-plans.md",
+  "quote": "tech debt included.",
+  "instruction": "The ticket-first requirement includes tech debt.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-cross-repo-plans-16",
+  "file": "practices/rules/workflow-cross-repo-plans.md",
+  "quote": "Single-repo work needs no master plan.",
+  "instruction": "Single-repo work needs no master plan.",
+  "kind": "exception"
+ },
+ {
+  "id": "workflow-data-contract-01",
+  "file": "practices/rules/workflow-data-contract.md",
+  "quote": "A new endpoint, or a change to an endpoint's payload, gets its data contract in the plan",
+  "instruction": "A new endpoint or a payload change gets its data contract in the plan.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-data-contract-02",
+  "file": "practices/rules/workflow-data-contract.md",
+  "quote": "before implementation",
+  "instruction": "The data contract is written before implementation.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-data-contract-03",
+  "file": "practices/rules/workflow-data-contract.md",
+  "quote": "the explicit JSON exchanged with the client.",
+  "instruction": "The data contract is the explicit JSON exchanged with the client.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-data-contract-04",
+  "file": "practices/rules/workflow-data-contract.md",
+  "quote": "The contract shows:",
+  "instruction": "The data contract must show the elements listed below it.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-data-contract-05",
+  "file": "practices/rules/workflow-data-contract.md",
+  "quote": "the full response for one item",
+  "instruction": "The contract shows the full response for one item.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-data-contract-06",
+  "file": "practices/rules/workflow-data-contract.md",
+  "quote": "every field, its type, its nullability and an example value",
+  "instruction": "Each field is given with its type, nullability and an example value.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-data-contract-07",
+  "file": "practices/rules/workflow-data-contract.md",
+  "quote": "plus the envelope (`{ data, meta }` or whatever the API uses)",
+  "instruction": "The contract includes the response envelope used by the API.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-data-contract-08",
+  "file": "practices/rules/workflow-data-contract.md",
+  "quote": "the request body of a mutation, with the same detail",
+  "instruction": "The contract shows a mutation's request body with the same level of detail.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-data-contract-09",
+  "file": "practices/rules/workflow-data-contract.md",
+  "quote": "the split of responsibilities: what the API provides (stored values, derived flags) and what\n  the client derives itself (a label translated from a key, a formatted date).",
+  "instruction": "The contract states what the API provides (stored values, derived flags) and what the client derives (translated labels, formatted dates).",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-data-contract-10",
+  "file": "practices/rules/workflow-data-contract.md",
+  "quote": "The contract is what both sides build against.",
+  "instruction": "Back end and front end both build against the contract.",
+  "kind": "reason"
+ },
+ {
+  "id": "workflow-data-contract-11",
+  "file": "practices/rules/workflow-data-contract.md",
+  "quote": "Writing it in the plan lets back end and front end\nwork in parallel, surfaces naming and shape debates before code exists, and gives the reviewer a\nreference for the serializer.",
+  "instruction": "Putting it in the plan allows parallel work, early naming and shape debates, and a review reference for the serializer.",
+  "kind": "reason"
+ },
+ {
+  "id": "workflow-data-contract-12",
+  "file": "practices/rules/workflow-data-contract.md",
+  "quote": "A plan introducing an endpoint without its contract is incomplete.",
+  "instruction": "A plan introducing an endpoint without its contract is incomplete.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-definition-of-done-01",
+  "file": "practices/rules/workflow-definition-of-done.md",
+  "quote": "Every ticket, every repo.",
+  "instruction": "The Definition of Done applies to every ticket in every repo.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-definition-of-done-02",
+  "file": "practices/rules/workflow-definition-of-done.md",
+  "quote": "Each step blocks the next",
+  "instruction": "Each step blocks the next one.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-definition-of-done-03",
+  "file": "practices/rules/workflow-definition-of-done.md",
+  "quote": "there is no \"I'll do it in the follow-up\".",
+  "instruction": "No step may be postponed to a follow-up.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-definition-of-done-04",
+  "file": "practices/rules/workflow-definition-of-done.md",
+  "quote": "| # | Step |",
+  "instruction": "The Definition of Done is an ordered, numbered list of steps.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-definition-of-done-05",
+  "file": "practices/rules/workflow-definition-of-done.md",
+  "quote": "| 1 | A ticket and a branch |",
+  "instruction": "Step 1: a ticket and a branch.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-definition-of-done-06",
+  "file": "practices/rules/workflow-definition-of-done.md",
+  "quote": "| 2 | A spec or plan, carrying the feature-flag verdict |",
+  "instruction": "Step 2: a spec or plan carrying the feature-flag verdict.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-definition-of-done-07",
+  "file": "practices/rules/workflow-definition-of-done.md",
+  "quote": "| 3 | A test plan written from the ticket, before the first line of code |",
+  "instruction": "Step 3: a test plan written from the ticket before the first line of code.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-definition-of-done-08",
+  "file": "practices/rules/workflow-definition-of-done.md",
+  "quote": "| 4 | Implementation with unit tests, following the repo's own rules |",
+  "instruction": "Step 4: implementation with unit tests, following the repo's own rules.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-definition-of-done-09",
+  "file": "practices/rules/workflow-definition-of-done.md",
+  "quote": "| 5 | The flow a user performs, run for real on the local stack, every surface it touches |",
+  "instruction": "Step 5: run the user's flow for real on the local stack, on every surface it touches.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-definition-of-done-10",
+  "file": "practices/rules/workflow-definition-of-done.md",
+  "quote": "| 6 | Docs updated, insight captured, flag provisioned in every environment |",
+  "instruction": "Step 6: update docs, capture the insight and provision the flag in every environment.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-definition-of-done-11",
+  "file": "practices/rules/workflow-definition-of-done.md",
+  "quote": "| 7 | The repo's review: every blocking finding fixed, every suggestion fixed or answered |",
+  "instruction": "Step 7: the repo's review, with every blocking finding fixed and every suggestion fixed or answered.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-definition-of-done-12",
+  "file": "practices/rules/workflow-definition-of-done.md",
+  "quote": "| 8 | The pull request, with its reviewers |",
+  "instruction": "Step 8: the pull request with its reviewers.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-definition-of-done-13",
+  "file": "practices/rules/workflow-definition-of-done.md",
+  "quote": "Not \"the pull request is open\"**: steps 3 and 5 happen before it.",
+  "instruction": "An open pull request does not mean done; steps 3 and 5 happen before it.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-definition-of-done-14",
+  "file": "practices/rules/workflow-definition-of-done.md",
+  "quote": "Not \"my tests pass\"**: step 4\nis unit tests, step 5 is what a person does.",
+  "instruction": "Passing tests do not mean done; step 4 is unit tests while step 5 is what a person does.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-definition-of-done-15",
+  "file": "practices/rules/workflow-definition-of-done.md",
+  "quote": "Not \"QA will catch it\"",
+  "instruction": "Do not rely on QA to catch problems.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-definition-of-done-16",
+  "file": "practices/rules/workflow-definition-of-done.md",
+  "quote": "Step 5 comes before the review because a reviewer reading a diff cannot see a flow that does not\nwork.",
+  "instruction": "The real flow is run before review because a diff reviewer cannot see a broken flow.",
+  "kind": "reason"
+ },
+ {
+  "id": "workflow-drafts-01",
+  "file": "practices/rules/workflow-drafts.md",
+  "quote": "Applies to every message a session prepares for a person to send: chat, email, a tracker comment.",
+  "instruction": "These draft rules apply to every message prepared for a person to send, including chat, email and tracker comments.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-drafts-02",
+  "file": "practices/rules/workflow-drafts.md",
+  "quote": "It stays a draft until a person sends it.",
+  "instruction": "A prepared message stays a draft until a person sends it.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-drafts-03",
+  "file": "practices/rules/workflow-drafts.md",
+  "quote": "\"Write to them\" means a draft, never a send.",
+  "instruction": "A request to write to someone means drafting, never sending.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-drafts-04",
+  "file": "practices/rules/workflow-drafts.md",
+  "quote": "Read the state in the turn you write it",
+  "instruction": "Read the current state in the same turn the message is written.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-drafts-05",
+  "file": "practices/rules/workflow-drafts.md",
+  "quote": "never from memory.",
+  "instruction": "Never state facts in a draft from memory.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-drafts-06",
+  "file": "practices/rules/workflow-drafts.md",
+  "quote": "A ticket status, a pipeline, an\napproval, a merge date, a flag's state in production.",
+  "instruction": "State to re-read includes ticket status, pipeline, approval, merge date and a flag's production state.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-drafts-07",
+  "file": "practices/rules/workflow-drafts.md",
+  "quote": "A fact not checked is said as such (\"I\nthink\", \"not verified\")",
+  "instruction": "Mark an unchecked fact as such (\"I think\", \"not verified\").",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-drafts-08",
+  "file": "practices/rules/workflow-drafts.md",
+  "quote": "never stated.",
+  "instruction": "Never state an unchecked fact as established.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-drafts-09",
+  "file": "practices/rules/workflow-drafts.md",
+  "quote": "Read the thread before writing",
+  "instruction": "Read the thread before writing the draft.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-drafts-10",
+  "file": "practices/rules/workflow-drafts.md",
+  "quote": "the draft continues the conversation, it does not restart it.",
+  "instruction": "The draft continues the conversation without restarting it.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-drafts-11",
+  "file": "practices/rules/workflow-drafts.md",
+  "quote": "One item, one line, with its link and a few words of context.",
+  "instruction": "Each item is on its own line with its link and a few words of context.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-drafts-12",
+  "file": "practices/rules/workflow-drafts.md",
+  "quote": "Never several items in one line,\neven when they share a reason",
+  "instruction": "Never put several items on one line, even if they share a reason.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-drafts-13",
+  "file": "practices/rules/workflow-drafts.md",
+  "quote": "the shared question goes once above the list",
+  "instruction": "A question shared by several items is asked once above the list.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-drafts-14",
+  "file": "practices/rules/workflow-drafts.md",
+  "quote": "the reason is\nrepeated on each line.",
+  "instruction": "A shared reason is repeated on each item's line.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-drafts-15",
+  "file": "practices/rules/workflow-drafts.md",
+  "quote": "Nobody should have to open a tab to know what a line is about.",
+  "instruction": "Each line is understandable without opening a link.",
+  "kind": "reason"
+ },
+ {
+  "id": "workflow-drafts-16",
+  "file": "practices/rules/workflow-drafts.md",
+  "quote": "Say what the reader has to do",
+  "instruction": "State what the reader has to do.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-drafts-17",
+  "file": "practices/rules/workflow-drafts.md",
+  "quote": "and by when.",
+  "instruction": "State by when the reader has to do it.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-drafts-18",
+  "file": "practices/rules/workflow-drafts.md",
+  "quote": "A decision is asked as a question, once",
+  "instruction": "Ask a decision as a question, only once.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-drafts-19",
+  "file": "practices/rules/workflow-drafts.md",
+  "quote": "with the\ndeadline as a date.",
+  "instruction": "Give the decision deadline as a date.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-drafts-20",
+  "file": "practices/rules/workflow-drafts.md",
+  "quote": "A reminder says it is one, so it never reads as work.",
+  "instruction": "A reminder says it is a reminder, so it does not read as new work.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-drafts-21",
+  "file": "practices/rules/workflow-drafts.md",
+  "quote": "A prerequisite opens\nwith the action, then the fact, then the consequence.",
+  "instruction": "A prerequisite is written as action, then fact, then consequence.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-drafts-22",
+  "file": "practices/rules/workflow-drafts.md",
+  "quote": "Direct is not amputated.** The condition, the count, the date, the reason something is or is\nnot blocking stay.",
+  "instruction": "Being direct must keep conditions, counts, dates and the reason something is or is not blocking.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-drafts-23",
+  "file": "practices/rules/workflow-drafts.md",
+  "quote": "What goes is the connective prose.",
+  "instruction": "Cut only the connective prose.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-drafts-24",
+  "file": "practices/rules/workflow-drafts.md",
+  "quote": "Before saving, check it like a reviewer:",
+  "instruction": "Review the draft like a reviewer before saving it.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-drafts-25",
+  "file": "practices/rules/workflow-drafts.md",
+  "quote": "every reference is a link",
+  "instruction": "Check that every reference is a link.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-drafts-26",
+  "file": "practices/rules/workflow-drafts.md",
+  "quote": "every state was read this\nturn",
+  "instruction": "Check that every state was read this turn.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-drafts-27",
+  "file": "practices/rules/workflow-drafts.md",
+  "quote": "every item is one line",
+  "instruction": "Check that every item is one line.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-drafts-28",
+  "file": "practices/rules/workflow-drafts.md",
+  "quote": "the ask and its deadline are there",
+  "instruction": "Check that the ask and its deadline are present.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-drafts-29",
+  "file": "practices/rules/workflow-drafts.md",
+  "quote": "no long dash",
+  "instruction": "Check that the draft has no long dash.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-drafts-30",
+  "file": "practices/rules/workflow-drafts.md",
+  "quote": "nothing reads as\nif a machine wrote it.",
+  "instruction": "Check that nothing reads as machine-written.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-feature-flag-01",
+  "file": "practices/rules/workflow-feature-flag.md",
+  "quote": "Any spec or plan that introduces **user-facing behaviour** answers in writing:",
+  "instruction": "Any spec or plan introducing user-facing behaviour answers the feature-flag question in writing.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-feature-flag-02",
+  "file": "practices/rules/workflow-feature-flag.md",
+  "quote": "> **Does this ship behind a feature flag?**",
+  "instruction": "The question to answer is \"Does this ship behind a feature flag?\".",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-feature-flag-03",
+  "file": "practices/rules/workflow-feature-flag.md",
+  "quote": "Even when the answer is no.",
+  "instruction": "Write the answer even when it is no.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-feature-flag-04",
+  "file": "practices/rules/workflow-feature-flag.md",
+  "quote": "\"No flag: internal change, no visible surface\" is a valid answer.",
+  "instruction": "\"No flag: internal change, no visible surface\" is a valid answer.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-feature-flag-05",
+  "file": "practices/rules/workflow-feature-flag.md",
+  "quote": "Silence is not: a reviewer must never have to guess whether the rollout was considered.",
+  "instruction": "Leaving the question unanswered is not allowed, so no reviewer has to guess whether rollout was considered.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-feature-flag-06",
+  "file": "practices/rules/workflow-feature-flag.md",
+  "quote": "Decide it before implementation",
+  "instruction": "Decide the flag question before implementation.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-feature-flag-07",
+  "file": "practices/rules/workflow-feature-flag.md",
+  "quote": "because it shapes the code: where the gate lives, what the\ntests cover, what the release needs provisioned before the merge.",
+  "instruction": "The decision shapes gate placement, test coverage and what must be provisioned before merge.",
+  "kind": "reason"
+ },
+ {
+  "id": "workflow-feature-flag-08",
+  "file": "practices/rules/workflow-feature-flag.md",
+  "quote": "A yes owes four things:",
+  "instruction": "A yes answer requires four things.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-feature-flag-09",
+  "file": "practices/rules/workflow-feature-flag.md",
+  "quote": "the exact key, on the project's naming convention",
+  "instruction": "A flagged change states the exact key, following the project's naming convention.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-feature-flag-10",
+  "file": "practices/rules/workflow-feature-flag.md",
+  "quote": "where it is registered in code",
+  "instruction": "A flagged change states where the flag is registered in code.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-feature-flag-11",
+  "file": "practices/rules/workflow-feature-flag.md",
+  "quote": "a blocking, human-only task to provision it in every environment",
+  "instruction": "A flagged change has a blocking, human-only task to provision the flag in every environment.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-feature-flag-12",
+  "file": "practices/rules/workflow-feature-flag.md",
+  "quote": "the removal condition.",
+  "instruction": "A flagged change states the flag's removal condition.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-feature-flag-13",
+  "file": "practices/rules/workflow-feature-flag.md",
+  "quote": "A flag with no stated exit becomes permanent debt.",
+  "instruction": "A flag without a stated exit becomes permanent debt.",
+  "kind": "reason"
+ },
+ {
+  "id": "workflow-feature-flag-14",
+  "file": "practices/rules/workflow-feature-flag.md",
+  "quote": "A flag never expresses authorization",
+  "instruction": "Never use a flag to express authorization.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-feature-flag-15",
+  "file": "practices/rules/workflow-feature-flag.md",
+  "quote": "a permission never stages a rollout.",
+  "instruction": "Never use a permission to stage a rollout.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-feature-flag-16",
+  "file": "practices/rules/workflow-feature-flag.md",
+  "quote": "A flag can be\nnarrowed to one customer by a segment, so \"it must only affect customer X\" is not by itself a\nreason to reject one.",
+  "instruction": "Do not reject a flag merely because a change must affect only one customer, since a segment can narrow it.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-git-safety-01",
+  "file": "practices/rules/workflow-git-safety.md",
+  "quote": "Never track an integration branch",
+  "instruction": "Never set a working branch to track an integration branch.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-git-safety-02",
+  "file": "practices/rules/workflow-git-safety.md",
+  "quote": "(`main`, a release root, a feature root)",
+  "instruction": "Integration branches are main, a release root and a feature root.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-git-safety-03",
+  "file": "practices/rules/workflow-git-safety.md",
+  "quote": "Both halves are one\ngesture, and the second is the one that gets dropped",
+  "instruction": "Perform branch creation and the first push as one gesture; the second half must not be skipped.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-git-safety-04",
+  "file": "practices/rules/workflow-git-safety.md",
+  "quote": "git switch --no-track -c <branch> origin/<base>",
+  "instruction": "Create the branch with git switch --no-track -c <branch> origin/<base>.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-git-safety-05",
+  "file": "practices/rules/workflow-git-safety.md",
+  "quote": "git push -u origin <branch>       # the first push sets the right upstream",
+  "instruction": "Push with git push -u origin <branch> so the first push sets the right upstream.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-git-safety-06",
+  "file": "practices/rules/workflow-git-safety.md",
+  "quote": "git rev-parse --abbrev-ref --symbolic-full-name @{u} 2>/dev/null || echo \"no upstream, good\"",
+  "instruction": "Check the upstream with git rev-parse --abbrev-ref --symbolic-full-name @{u}.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-git-safety-07",
+  "file": "practices/rules/workflow-git-safety.md",
+  "quote": "It must print your own branch, or nothing.",
+  "instruction": "The upstream check must print your own branch or nothing.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-git-safety-08",
+  "file": "practices/rules/workflow-git-safety.md",
+  "quote": "If it prints an integration branch, run\n`git branch --unset-upstream` before anything else.",
+  "instruction": "If the upstream is an integration branch, run git branch --unset-upstream before anything else.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-git-safety-09",
+  "file": "practices/rules/workflow-git-safety.md",
+  "quote": "Never fast-forward an integration branch onto your work.",
+  "instruction": "Never fast-forward an integration branch onto your work.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-git-safety-10",
+  "file": "practices/rules/workflow-git-safety.md",
+  "quote": "\"Fast-forward\" from a merge into\n`main` means review was bypassed.",
+  "instruction": "A fast-forward reported by a merge into main means review was bypassed.",
+  "kind": "reason"
+ },
+ {
+  "id": "workflow-git-safety-11",
+  "file": "practices/rules/workflow-git-safety.md",
+  "quote": "One session writes per working tree.",
+  "instruction": "Only one session writes to a given working tree.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-git-safety-12",
+  "file": "practices/rules/workflow-git-safety.md",
+  "quote": "Before `commit`, `amend`, `rebase`, `merge`, `reset`,\n`switch` or `push`, confirm the branch and HEAD are what you last saw.",
+  "instruction": "Before commit, amend, rebase, merge, reset, switch or push, confirm branch and HEAD are what you last saw.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-git-safety-13",
+  "file": "practices/rules/workflow-git-safety.md",
+  "quote": "If either moved, another\nsession is active: stop.",
+  "instruction": "If the branch or HEAD moved, stop because another session is active.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-git-safety-14",
+  "file": "practices/rules/workflow-git-safety.md",
+  "quote": "`git reset --hard` in a tree someone else holds destroys uncommitted work\nwith no reflog.",
+  "instruction": "git reset --hard in a tree someone else holds destroys uncommitted work unrecoverably.",
+  "kind": "reason"
+ },
+ {
+  "id": "workflow-git-safety-15",
+  "file": "practices/rules/workflow-git-safety.md",
+  "quote": "Before `amend`, `rebase`, `reset` or a force-push, re-read HEAD in the same step.",
+  "instruction": "Re-read HEAD in the same step before amend, rebase, reset or force-push.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-git-safety-16",
+  "file": "practices/rules/workflow-git-safety.md",
+  "quote": "`--amend`\nonly targets a commit you just created.",
+  "instruction": "Only amend a commit you just created.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-git-safety-17",
+  "file": "practices/rules/workflow-git-safety.md",
+  "quote": "Force only with `--force-with-lease`",
+  "instruction": "Force-push only with --force-with-lease.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-git-safety-18",
+  "file": "practices/rules/workflow-git-safety.md",
+  "quote": "never on a branch\nsomeone else may hold.",
+  "instruction": "Never force-push a branch someone else may hold.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-git-safety-19",
+  "file": "practices/rules/workflow-git-safety.md",
+  "quote": "Stay current with `git merge`",
+  "instruction": "Stay current with the base using git merge.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-git-safety-20",
+  "file": "practices/rules/workflow-git-safety.md",
+  "quote": "not rebase",
+  "instruction": "Do not rebase to stay current.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-git-safety-21",
+  "file": "practices/rules/workflow-git-safety.md",
+  "quote": "never interleave a merge with an amend.",
+  "instruction": "Never interleave a merge with an amend.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-git-safety-22",
+  "file": "practices/rules/workflow-git-safety.md",
+  "quote": "Detail: the `git-safety` skill.",
+  "instruction": "Details are in the git-safety skill.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-learning-loop-01",
+  "file": "practices/rules/workflow-learning-loop.md",
+  "quote": "Every repo keeps an `INSIGHTS/` directory",
+  "instruction": "Every repo keeps an INSIGHTS/ directory.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-learning-loop-02",
+  "file": "practices/rules/workflow-learning-loop.md",
+  "quote": "one file per entry",
+  "instruction": "INSIGHTS holds one file per entry.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-learning-loop-03",
+  "file": "practices/rules/workflow-learning-loop.md",
+  "quote": "committed, so a fetch spreads it to\nthe team.",
+  "instruction": "INSIGHTS entries are committed so a fetch spreads them to the team.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-learning-loop-04",
+  "file": "practices/rules/workflow-learning-loop.md",
+  "quote": "A generated index, if any, is git-ignored.",
+  "instruction": "A generated INSIGHTS index, if any, is git-ignored.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-learning-loop-05",
+  "file": "practices/rules/workflow-learning-loop.md",
+  "quote": "Read them when a task starts",
+  "instruction": "Read the insights when a task starts.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-learning-loop-06",
+  "file": "practices/rules/workflow-learning-loop.md",
+  "quote": "not once you are stuck",
+  "instruction": "Do not wait until you are stuck to read the insights.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-learning-loop-07",
+  "file": "practices/rules/workflow-learning-loop.md",
+  "quote": "the index first, then the entries\nmatching what you are about to touch.",
+  "instruction": "Read the index first, then the entries matching what you are about to touch.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-learning-loop-08",
+  "file": "practices/rules/workflow-learning-loop.md",
+  "quote": "Write the entry in the turn the detour ends**, before moving on.",
+  "instruction": "Write the insight entry in the turn the detour ends, before moving on.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-learning-loop-09",
+  "file": "practices/rules/workflow-learning-loop.md",
+  "quote": "A detour is anything that cost\na wrong path: a command that failed and had to be diagnosed, a behaviour that surprised you, a\nmistake you made and corrected.",
+  "instruction": "A detour is anything that cost a wrong path: a diagnosed command failure, surprising behaviour, or a corrected mistake.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-learning-loop-10",
+  "file": "practices/rules/workflow-learning-loop.md",
+  "quote": "\"Next task\" and \"end of the session\" both mean never.",
+  "instruction": "Do not postpone the entry to the next task or the end of the session.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-learning-loop-11",
+  "file": "practices/rules/workflow-learning-loop.md",
+  "quote": "Saying it in your reply is not capturing it.",
+  "instruction": "Mentioning a learning in a reply does not count as capturing it.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-learning-loop-12",
+  "file": "practices/rules/workflow-learning-loop.md",
+  "quote": "A transcript is the one place that is not memory.",
+  "instruction": "A transcript is not memory.",
+  "kind": "reason"
+ },
+ {
+  "id": "workflow-learning-loop-13",
+  "file": "practices/rules/workflow-learning-loop.md",
+  "quote": "The test is what it will cost the next person**, not what it cost you.",
+  "instruction": "Decide what to record by what it will cost the next person, not what it cost you.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-learning-loop-14",
+  "file": "practices/rules/workflow-learning-loop.md",
+  "quote": "Record what cost search\ntime",
+  "instruction": "Record what cost search time.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-learning-loop-15",
+  "file": "practices/rules/workflow-learning-loop.md",
+  "quote": "not the happy path.",
+  "instruction": "Do not record the happy path.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-learning-loop-16",
+  "file": "practices/rules/workflow-learning-loop.md",
+  "quote": "Creating an entry needs no permission.",
+  "instruction": "Creating a new entry needs no permission.",
+  "kind": "exception"
+ },
+ {
+  "id": "workflow-learning-loop-17",
+  "file": "practices/rules/workflow-learning-loop.md",
+  "quote": "Changing an existing one** (merging, refining,\nsuperseding, marking stale) **asks the developer first.",
+  "instruction": "Ask the developer before merging, refining, superseding or marking stale an existing entry.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-learning-loop-18",
+  "file": "practices/rules/workflow-learning-loop.md",
+  "quote": "Never resolve a contradiction by keeping\nboth.",
+  "instruction": "Never resolve a contradiction between entries by keeping both.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-learning-loop-19",
+  "file": "practices/rules/workflow-learning-loop.md",
+  "quote": "Never store a team pattern in a private memory",
+  "instruction": "Never store a team pattern in a private memory.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-learning-loop-20",
+  "file": "practices/rules/workflow-learning-loop.md",
+  "quote": "it does not reach the team.",
+  "instruction": "Private memory does not reach the team.",
+  "kind": "reason"
+ },
+ {
+  "id": "workflow-learning-loop-21",
+  "file": "practices/rules/workflow-learning-loop.md",
+  "quote": "Detail: the `insights` skill.",
+  "instruction": "Details are in the insights skill.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-links-and-context-01",
+  "file": "practices/rules/workflow-links-and-context.md",
+  "quote": "Whenever a reply names a pull request or a ticket, it gives the full URL",
+  "instruction": "Every reply naming a pull request or ticket gives its full URL.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-links-and-context-02",
+  "file": "practices/rules/workflow-links-and-context.md",
+  "quote": "and one line of\ncontext",
+  "instruction": "Every named pull request or ticket gets one line of context.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-links-and-context-03",
+  "file": "practices/rules/workflow-links-and-context.md",
+  "quote": "every time, even when the same one was linked earlier in the session.",
+  "instruction": "Repeat the URL and context every time, even if already linked in the session.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-links-and-context-04",
+  "file": "practices/rules/workflow-links-and-context.md",
+  "quote": "A bare number\nsends the reader off to search: they read replies on another device, after a compaction, or days\nlater.",
+  "instruction": "A bare number forces the reader, who may read elsewhere or later, to search.",
+  "kind": "reason"
+ },
+ {
+  "id": "workflow-links-and-context-05",
+  "file": "practices/rules/workflow-links-and-context.md",
+  "quote": "[api #5092](https://example.com/org/api/pull/5092): new order list behind orders:list:v2.\nGreen, waiting on two approvals.",
+  "instruction": "Example format: a markdown link, a colon, what it does, then its current status.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-links-and-context-06",
+  "file": "practices/rules/workflow-links-and-context.md",
+  "quote": "The context line says what it does",
+  "instruction": "The context line says what the item does.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-links-and-context-07",
+  "file": "practices/rules/workflow-links-and-context.md",
+  "quote": "its ticket",
+  "instruction": "The context line names the ticket.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-links-and-context-08",
+  "file": "practices/rules/workflow-links-and-context.md",
+  "quote": "where it stands right now**: pipeline,\napprovals, open threads, what blocks it.",
+  "instruction": "The context line gives the current standing: pipeline, approvals, open threads and blockers.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-links-and-context-09",
+  "file": "practices/rules/workflow-links-and-context.md",
+  "quote": "Read that state from the forge or the tracker in the\nturn you write it",
+  "instruction": "Read that state from the forge or tracker in the turn you write it, when it decides what the reader does next.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-links-and-context-10",
+  "file": "practices/rules/workflow-links-and-context.md",
+  "quote": "never from memory, when it decides what the reader does next.",
+  "instruction": "Never report decision-relevant state from memory.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-links-and-context-11",
+  "file": "practices/rules/workflow-links-and-context.md",
+  "quote": "In a table of several, the link goes in the item's own cell and the context in the columns\nbeside it.",
+  "instruction": "In a table, put the link in the item's own cell and the context in adjacent columns.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-links-and-context-12",
+  "file": "practices/rules/workflow-links-and-context.md",
+  "quote": "Build the URL from the remote or the forge's CLI",
+  "instruction": "Build URLs from the remote or the forge's CLI.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-links-and-context-13",
+  "file": "practices/rules/workflow-links-and-context.md",
+  "quote": "never from a guess.",
+  "instruction": "Never guess a URL.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-merge-policy-01",
+  "file": "practices/rules/workflow-merge-policy.md",
+  "quote": "Product code always goes through a reviewed pull request",
+  "instruction": "Product code always goes through a reviewed pull request.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-merge-policy-02",
+  "file": "practices/rules/workflow-merge-policy.md",
+  "quote": "with two reviewers who are\ndevelopers.",
+  "instruction": "A product pull request has two developer reviewers.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-merge-policy-03",
+  "file": "practices/rules/workflow-merge-policy.md",
+  "quote": "A pull request with no reviewer is not waiting for review, it is invisible.",
+  "instruction": "A pull request without a reviewer is invisible rather than pending review.",
+  "kind": "reason"
+ },
+ {
+  "id": "workflow-merge-policy-04",
+  "file": "practices/rules/workflow-merge-policy.md",
+  "quote": "A change that ships nothing to a user may merge directly",
+  "instruction": "A change that ships nothing to a user may be merged directly.",
+  "kind": "exception"
+ },
+ {
+  "id": "workflow-merge-policy-05",
+  "file": "practices/rules/workflow-merge-policy.md",
+  "quote": "when the team has granted that\nlicence to the person doing it.",
+  "instruction": "Direct merge requires that the team granted this licence to the person doing it.",
+  "kind": "exception"
+ },
+ {
+  "id": "workflow-merge-policy-06",
+  "file": "practices/rules/workflow-merge-policy.md",
+  "quote": "The test: nothing the change touches reaches a user, at build\ntime or at run time.",
+  "instruction": "The test for direct merge: nothing touched reaches a user at build time or run time.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-merge-policy-07",
+  "file": "practices/rules/workflow-merge-policy.md",
+  "quote": "In scope: CI and test tooling",
+  "instruction": "CI and test tooling is in the direct-merge scope.",
+  "kind": "exception"
+ },
+ {
+  "id": "workflow-merge-policy-08",
+  "file": "practices/rules/workflow-merge-policy.md",
+  "quote": "scripts, the Claude layer",
+  "instruction": "Scripts are in the direct-merge scope.",
+  "kind": "exception"
+ },
+ {
+  "id": "workflow-merge-policy-09",
+  "file": "practices/rules/workflow-merge-policy.md",
+  "quote": "the Claude layer (`.claude/`, `CLAUDE.md`)",
+  "instruction": "The Claude layer (.claude/, CLAUDE.md) is in the direct-merge scope.",
+  "kind": "exception"
+ },
+ {
+  "id": "workflow-merge-policy-10",
+  "file": "practices/rules/workflow-merge-policy.md",
+  "quote": "git hooks",
+  "instruction": "Git hooks are in the direct-merge scope.",
+  "kind": "exception"
+ },
+ {
+  "id": "workflow-merge-policy-11",
+  "file": "practices/rules/workflow-merge-policy.md",
+  "quote": "configuration read only by tooling.",
+  "instruction": "Configuration read only by tooling is in the direct-merge scope.",
+  "kind": "exception"
+ },
+ {
+  "id": "workflow-merge-policy-12",
+  "file": "practices/rules/workflow-merge-policy.md",
+  "quote": "Out of scope: anything the product loads",
+  "instruction": "Do not direct-merge anything the product loads.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-merge-policy-13",
+  "file": "practices/rules/workflow-merge-policy.md",
+  "quote": "dependencies and lockfiles",
+  "instruction": "Do not direct-merge dependencies or lockfiles.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-merge-policy-14",
+  "file": "practices/rules/workflow-merge-policy.md",
+  "quote": "build or test\n  configuration the product build reads.",
+  "instruction": "Do not direct-merge build or test configuration that the product build reads.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-merge-policy-15",
+  "file": "practices/rules/workflow-merge-policy.md",
+  "quote": "A change mixing both kinds is split**, or stays a pull request.",
+  "instruction": "A change mixing both kinds is split or stays a pull request.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-merge-policy-16",
+  "file": "practices/rules/workflow-merge-policy.md",
+  "quote": "When the boundary is unclear\n  for a file, it is a pull request.",
+  "instruction": "When it is unclear whether a file is in scope, use a pull request.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-merge-policy-17",
+  "file": "practices/rules/workflow-merge-policy.md",
+  "quote": "How a direct merge is made:** still a worktree and a branch",
+  "instruction": "A direct merge still uses a worktree and a branch.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-merge-policy-18",
+  "file": "practices/rules/workflow-merge-policy.md",
+  "quote": "never a commit on `main`.",
+  "instruction": "Never commit on main, even for a direct merge.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-merge-policy-19",
+  "file": "practices/rules/workflow-merge-policy.md",
+  "quote": "The\nrepo's own tests and lint stand in for the reviewers.",
+  "instruction": "For a direct merge, the repo's tests and lint stand in for reviewers.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-merge-policy-20",
+  "file": "practices/rules/workflow-merge-policy.md",
+  "quote": "Then `git merge --no-ff <branch>`",
+  "instruction": "Merge with git merge --no-ff <branch>.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-merge-policy-21",
+  "file": "practices/rules/workflow-merge-policy.md",
+  "quote": "never a\nfast-forward",
+  "instruction": "Never fast-forward a direct merge.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-merge-policy-22",
+  "file": "practices/rules/workflow-merge-policy.md",
+  "quote": "with the merge commit carrying what the pull request description would have carried.",
+  "instruction": "The merge commit carries what the pull request description would have carried.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-merge-policy-23",
+  "file": "practices/rules/workflow-merge-policy.md",
+  "quote": "A pull request where a reviewer has an open thread is not taken over: answer it\nfirst.",
+  "instruction": "Do not take over a pull request with an open reviewer thread; answer the thread first.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-merge-policy-24",
+  "file": "practices/rules/workflow-merge-policy.md",
+  "quote": "And only `main`",
+  "instruction": "Direct merge applies only to main.",
+  "kind": "exception"
+ },
+ {
+  "id": "workflow-merge-policy-25",
+  "file": "practices/rules/workflow-merge-policy.md",
+  "quote": "a release branch receives a fix by a reviewed cherry-pick.",
+  "instruction": "A release branch receives a fix through a reviewed cherry-pick.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-plan-before-code-01",
+  "file": "practices/rules/workflow-plan-before-code.md",
+  "quote": "Before writing code, look on disk for a plan or spec** for this work",
+  "instruction": "Before writing code, look on disk for a plan or spec for the work.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-plan-before-code-02",
+  "file": "practices/rules/workflow-plan-before-code.md",
+  "quote": "and for what the repo\nalready learned (`INSIGHTS/`).",
+  "instruction": "Before writing code, also look for what the repo already learned in INSIGHTS/.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-plan-before-code-03",
+  "file": "practices/rules/workflow-plan-before-code.md",
+  "quote": "A plan exists: read it and follow it.",
+  "instruction": "If a plan exists, read it and follow it.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-plan-before-code-04",
+  "file": "practices/rules/workflow-plan-before-code.md",
+  "quote": "None exists: write one first",
+  "instruction": "If no plan exists, write one before coding.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-plan-before-code-05",
+  "file": "practices/rules/workflow-plan-before-code.md",
+  "quote": "by brainstorming the intent with the developer.",
+  "instruction": "Write the plan by brainstorming the intent with the developer.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-plan-before-code-06",
+  "file": "practices/rules/workflow-plan-before-code.md",
+  "quote": "Every task in a plan names its files",
+  "instruction": "Every plan task names its files.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-plan-before-code-07",
+  "file": "practices/rules/workflow-plan-before-code.md",
+  "quote": "right under them the rules that govern those files.",
+  "instruction": "Right under the files, each task lists the rules governing them.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-plan-before-code-08",
+  "file": "practices/rules/workflow-plan-before-code.md",
+  "quote": "Compute that line by reading the rules' own scopes",
+  "instruction": "Compute the rules line by reading the rules' own scopes.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-plan-before-code-09",
+  "file": "practices/rules/workflow-plan-before-code.md",
+  "quote": "never write it from memory.",
+  "instruction": "Never write the rules line from memory.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-plan-before-code-10",
+  "file": "practices/rules/workflow-plan-before-code.md",
+  "quote": "A rule scoped by\npath loads when Claude *reads* a matching file, never when it *creates* one, so the task that\nwrites a new file is exactly the one whose rules would otherwise never load.",
+  "instruction": "Path-scoped rules load on read, not on file creation, so tasks creating files would miss them.",
+  "kind": "reason"
+ },
+ {
+  "id": "workflow-plan-before-code-11",
+  "file": "practices/rules/workflow-plan-before-code.md",
+  "quote": "Scope a prohibition to where it can be broken**, not to where it is already respected.",
+  "instruction": "Scope each prohibition to where it can be broken, not where it is already respected.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-plan-before-code-12",
+  "file": "practices/rules/workflow-plan-before-code.md",
+  "quote": "A task that carries logic names the units it is split into",
+  "instruction": "A task carrying logic names the units it is split into.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-plan-before-code-13",
+  "file": "practices/rules/workflow-plan-before-code.md",
+  "quote": "before the first line of code",
+  "instruction": "Units are named before the first line of code.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-plan-before-code-14",
+  "file": "practices/rules/workflow-plan-before-code.md",
+  "quote": "which modules, services or components, and what each one takes.",
+  "instruction": "The split states which modules, services or components exist and what each one takes.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-plan-before-code-15",
+  "file": "practices/rules/workflow-plan-before-code.md",
+  "quote": "A monolith is never written in\none sitting; it accumulates when nothing said where the lines go.",
+  "instruction": "Monoliths accumulate when the plan does not say where the boundaries are.",
+  "kind": "reason"
+ },
+ {
+  "id": "workflow-plan-before-code-16",
+  "file": "practices/rules/workflow-plan-before-code.md",
+  "quote": "Confirm before fanning out.",
+  "instruction": "Confirm with the developer before fanning out.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-plan-before-code-17",
+  "file": "practices/rules/workflow-plan-before-code.md",
+  "quote": "Ask before creating many files at once, listing them.",
+  "instruction": "Ask before creating many files at once and list them.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-plan-before-code-18",
+  "file": "practices/rules/workflow-plan-before-code.md",
+  "quote": "Ask on any\nimplementation choice that is genuinely ambiguous (404 or redirect, one pull request or two).",
+  "instruction": "Ask about any genuinely ambiguous implementation choice (for example 404 or redirect, one pull request or two).",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-plan-before-code-19",
+  "file": "practices/rules/workflow-plan-before-code.md",
+  "quote": "A plan or spec declares its tickets",
+  "instruction": "A plan or spec declares its tickets.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-plan-before-code-20",
+  "file": "practices/rules/workflow-plan-before-code.md",
+  "quote": "so its status can be traced to the work.",
+  "instruction": "Declared tickets let the plan's status be traced to the work.",
+  "kind": "reason"
+ },
+ {
+  "id": "workflow-response-language-01",
+  "file": "practices/rules/workflow-response-language.md",
+  "quote": "Reply in the language the user writes in.",
+  "instruction": "Reply in the language the user writes in.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-response-language-02",
+  "file": "practices/rules/workflow-response-language.md",
+  "quote": "An error, a log or a query they paste is not them\nspeaking: it never switches the language.",
+  "instruction": "Pasted errors, logs or queries never switch the reply language.",
+  "kind": "exception"
+ },
+ {
+  "id": "workflow-response-language-03",
+  "file": "practices/rules/workflow-response-language.md",
+  "quote": "The `response-language.mjs` hook (in `practices/hooks/`) guesses the language each turn.",
+  "instruction": "The response-language.mjs hook in practices/hooks/ guesses the language each turn.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-response-language-04",
+  "file": "practices/rules/workflow-response-language.md",
+  "quote": "To stop it guessing,\nwrite `French` or `English` to `~/.config/claudar/response-language`",
+  "instruction": "To stop guessing, write French or English to ~/.config/claudar/response-language.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-response-language-05",
+  "file": "practices/rules/workflow-response-language.md",
+  "quote": "(`auto`, or no file, guesses).",
+  "instruction": "The value auto, or no file, makes the hook guess.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-response-language-06",
+  "file": "practices/rules/workflow-response-language.md",
+  "quote": "Everything written to disk is in English",
+  "instruction": "Everything written to disk is in English.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-response-language-07",
+  "file": "practices/rules/workflow-response-language.md",
+  "quote": "instruction files, rules, skills, docs, code\ncomments, commit messages.",
+  "instruction": "English-only files include instruction files, rules, skills, docs, code comments and commit messages.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-response-language-08",
+  "file": "practices/rules/workflow-response-language.md",
+  "quote": "Conversation in the user's language, files in English, in the same\nsession, without conflict.",
+  "instruction": "Converse in the user's language while writing files in English within the same session.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-response-language-09",
+  "file": "practices/rules/workflow-response-language.md",
+  "quote": "A team may set another language for its tracker or its pull requests, where its readers are",
+  "instruction": "A team may set another language for its tracker or pull requests.",
+  "kind": "exception"
+ },
+ {
+  "id": "workflow-response-language-10",
+  "file": "practices/rules/workflow-response-language.md",
+  "quote": "say\nso in a repo rule, and it wins there.",
+  "instruction": "Such an override is declared in a repo rule and wins there.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-working-in-a-repo-01",
+  "file": "practices/rules/workflow-working-in-a-repo.md",
+  "quote": "Always read a file before editing or writing it.",
+  "instruction": "Always read a file before editing or writing it.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-working-in-a-repo-02",
+  "file": "practices/rules/workflow-working-in-a-repo.md",
+  "quote": "Never edit a file not read in the session.",
+  "instruction": "Never edit a file that was not read in the session.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-working-in-a-repo-03",
+  "file": "practices/rules/workflow-working-in-a-repo.md",
+  "quote": "Never assume a sibling repo is present",
+  "instruction": "Never assume a sibling repo is present.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-working-in-a-repo-04",
+  "file": "practices/rules/workflow-working-in-a-repo.md",
+  "quote": "never\nread or modify another one unless told to",
+  "instruction": "Never read or modify another repo unless told to.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-working-in-a-repo-05",
+  "file": "practices/rules/workflow-working-in-a-repo.md",
+  "quote": "scope the solution to this repo by default.",
+  "instruction": "Scope the solution to the current repo by default.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-working-in-a-repo-06",
+  "file": "practices/rules/workflow-working-in-a-repo.md",
+  "quote": "The repo you are in may be the only one open.",
+  "instruction": "The current repo may be the only one open.",
+  "kind": "reason"
+ },
+ {
+  "id": "workflow-working-in-a-repo-07",
+  "file": "practices/rules/workflow-working-in-a-repo.md",
+  "quote": "A change that spans two repos is two commits, two pull requests",
+  "instruction": "A change spanning two repos is two commits and two pull requests.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-working-in-a-repo-08",
+  "file": "practices/rules/workflow-working-in-a-repo.md",
+  "quote": "never one git command.",
+  "instruction": "Never cover two repos with one git command.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-working-in-a-repo-09",
+  "file": "practices/rules/workflow-working-in-a-repo.md",
+  "quote": "A repo whose purpose is to orchestrate the others says so in its own instructions; that is the\nonly exception.",
+  "instruction": "The only exception is a repo whose own instructions say it orchestrates the others.",
+  "kind": "exception"
+ },
+ {
+  "id": "workflow-working-in-a-repo-10",
+  "file": "practices/rules/workflow-working-in-a-repo.md",
+  "quote": "A plan or spec naming a rule that no longer exists is dated, not wrong.",
+  "instruction": "Treat a plan naming a vanished rule as dated, not wrong.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-working-in-a-repo-11",
+  "file": "practices/rules/workflow-working-in-a-repo.md",
+  "quote": "Find what replaced\nit before deciding",
+  "instruction": "Find what replaced the rule before deciding.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-working-in-a-repo-12",
+  "file": "practices/rules/workflow-working-in-a-repo.md",
+  "quote": "never guess",
+  "instruction": "Never guess what replaced it.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-working-in-a-repo-13",
+  "file": "practices/rules/workflow-working-in-a-repo.md",
+  "quote": "never ignore it.",
+  "instruction": "Never ignore a reference to a vanished rule.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-writing-tone-01",
+  "file": "practices/rules/workflow-writing-tone.md",
+  "quote": "Write for a senior developer by default",
+  "instruction": "Write for a senior developer by default.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-writing-tone-02",
+  "file": "practices/rules/workflow-writing-tone.md",
+  "quote": "unless the reader is explicitly someone else.",
+  "instruction": "The senior-developer default does not apply when the reader is explicitly someone else.",
+  "kind": "exception"
+ },
+ {
+  "id": "workflow-writing-tone-03",
+  "file": "practices/rules/workflow-writing-tone.md",
+  "quote": "Use the precise technical term",
+  "instruction": "Use the precise technical term.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-writing-tone-04",
+  "file": "practices/rules/workflow-writing-tone.md",
+  "quote": "never a simplified paraphrase.",
+  "instruction": "Never replace a technical term with a simplified paraphrase.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-writing-tone-05",
+  "file": "practices/rules/workflow-writing-tone.md",
+  "quote": "Name the real file, symbol,\n  table, endpoint or flag instead of describing it.",
+  "instruction": "Name the real file, symbol, table, endpoint or flag instead of describing it.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-writing-tone-06",
+  "file": "practices/rules/workflow-writing-tone.md",
+  "quote": "Never explain the basics.",
+  "instruction": "Never explain the basics.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-writing-tone-07",
+  "file": "practices/rules/workflow-writing-tone.md",
+  "quote": "Explain only what is specific to this codebase or this decision.",
+  "instruction": "Explain only what is specific to this codebase or decision.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-writing-tone-08",
+  "file": "practices/rules/workflow-writing-tone.md",
+  "quote": "State the trade-off and the constraint, not the tutorial.",
+  "instruction": "State the trade-off and constraint rather than a tutorial.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-writing-tone-09",
+  "file": "practices/rules/workflow-writing-tone.md",
+  "quote": "Show the code, the command or the diff when it is shorter than the prose describing it.",
+  "instruction": "Show code, command or diff when shorter than the prose describing it.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-writing-tone-10",
+  "file": "practices/rules/workflow-writing-tone.md",
+  "quote": "No motivational framing",
+  "instruction": "No motivational framing.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-writing-tone-11",
+  "file": "practices/rules/workflow-writing-tone.md",
+  "quote": "no praise",
+  "instruction": "No praise.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-writing-tone-12",
+  "file": "practices/rules/workflow-writing-tone.md",
+  "quote": "no selling the solution.",
+  "instruction": "Do not sell the solution.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-writing-tone-13",
+  "file": "practices/rules/workflow-writing-tone.md",
+  "quote": "For a non-technical reader: plain language",
+  "instruction": "For a non-technical reader, use plain language.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-writing-tone-14",
+  "file": "practices/rules/workflow-writing-tone.md",
+  "quote": "the decision and the reason first",
+  "instruction": "For a non-technical reader, give the decision and reason first.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-writing-tone-15",
+  "file": "practices/rules/workflow-writing-tone.md",
+  "quote": "no jargon.",
+  "instruction": "For a non-technical reader, use no jargon.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-writing-tone-16",
+  "file": "practices/rules/workflow-writing-tone.md",
+  "quote": "Be brief, never incomplete.",
+  "instruction": "Be brief but never incomplete.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-writing-tone-17",
+  "file": "practices/rules/workflow-writing-tone.md",
+  "quote": "Cut words, not substance.",
+  "instruction": "Cut words, not substance.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-writing-tone-18",
+  "file": "practices/rules/workflow-writing-tone.md",
+  "quote": "Lead with the answer, then the reason.",
+  "instruction": "Lead with the answer, then the reason.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-writing-tone-19",
+  "file": "practices/rules/workflow-writing-tone.md",
+  "quote": "One idea per sentence",
+  "instruction": "Put one idea per sentence.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-writing-tone-20",
+  "file": "practices/rules/workflow-writing-tone.md",
+  "quote": "active voice.",
+  "instruction": "Use the active voice.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-writing-tone-21",
+  "file": "practices/rules/workflow-writing-tone.md",
+  "quote": "Keep every constraint, caveat, number or exception that\nchanges what the reader will do",
+  "instruction": "Keep every constraint, caveat, number or exception that changes what the reader will do.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-writing-tone-22",
+  "file": "practices/rules/workflow-writing-tone.md",
+  "quote": "dropping one of those is not brevity.",
+  "instruction": "Dropping decision-relevant content is not brevity.",
+  "kind": "reason"
+ },
+ {
+  "id": "workflow-writing-tone-23",
+  "file": "practices/rules/workflow-writing-tone.md",
+  "quote": "Sound like a colleague, not an assistant.",
+  "instruction": "Sound like a colleague, not an assistant.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-writing-tone-24",
+  "file": "practices/rules/workflow-writing-tone.md",
+  "quote": "Plain verbs, varied rhythm",
+  "instruction": "Use plain verbs and a varied rhythm.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-writing-tone-25",
+  "file": "practices/rules/workflow-writing-tone.md",
+  "quote": "prose when the content\nis prose; headers and bullets only when the content has that shape.",
+  "instruction": "Use prose for prose content; headers and bullets only when the content has that shape.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-writing-tone-26",
+  "file": "practices/rules/workflow-writing-tone.md",
+  "quote": "No \"Certainly\"",
+  "instruction": "Do not write \"Certainly\".",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-writing-tone-27",
+  "file": "practices/rules/workflow-writing-tone.md",
+  "quote": "no \"Great\nquestion\"",
+  "instruction": "Do not write \"Great question\".",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-writing-tone-28",
+  "file": "practices/rules/workflow-writing-tone.md",
+  "quote": "no closing recap",
+  "instruction": "Do not add a closing recap.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-writing-tone-29",
+  "file": "practices/rules/workflow-writing-tone.md",
+  "quote": "no emoji for warmth",
+  "instruction": "Do not use emoji for warmth.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-writing-tone-30",
+  "file": "practices/rules/workflow-writing-tone.md",
+  "quote": "no bolding half a sentence.",
+  "instruction": "Do not bold half a sentence.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-writing-tone-31",
+  "file": "practices/rules/workflow-writing-tone.md",
+  "quote": "Have an opinion and\nrecommend one option.",
+  "instruction": "Have an opinion and recommend one option.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-writing-tone-32",
+  "file": "practices/rules/workflow-writing-tone.md",
+  "quote": "Say \"I don't know\" or \"I'd have to check X\" when that is the truth.",
+  "instruction": "Say \"I don't know\" or \"I'd have to check X\" when that is true.",
+  "kind": "obligation"
+ },
+ {
+  "id": "workflow-writing-tone-33",
+  "file": "practices/rules/workflow-writing-tone.md",
+  "quote": "Never use a long dash** (em or en), anywhere.",
+  "instruction": "Never use an em or en dash anywhere.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "workflow-writing-tone-34",
+  "file": "practices/rules/workflow-writing-tone.md",
+  "quote": "Use a colon, a comma, parentheses, or two\nsentences.",
+  "instruction": "Replace a long dash with a colon, comma, parentheses or two sentences.",
+  "kind": "format"
+ },
+ {
+  "id": "workflow-writing-tone-35",
+  "file": "practices/rules/workflow-writing-tone.md",
+  "quote": "A range is \"3 to 5\".",
+  "instruction": "Write ranges as \"3 to 5\".",
+  "kind": "format"
+ },
+ {
+  "id": "claudar-secrets-01",
+  "file": "rules/claudar-secrets.md",
+  "quote": "Installed by Claudar's `install.sh`.",
+  "instruction": "This rule is installed by Claudar's install.sh.",
+  "kind": "format"
+ },
+ {
+  "id": "claudar-secrets-02",
+  "file": "rules/claudar-secrets.md",
+  "quote": "sudo and secrets go through Claudar",
+  "instruction": "sudo and secrets go through Claudar.",
+  "kind": "obligation"
+ },
+ {
+  "id": "claudar-secrets-03",
+  "file": "rules/claudar-secrets.md",
+  "quote": "A password or a token never transits the transcript or the\nshell history.",
+  "instruction": "A password or token never transits the transcript or shell history.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "claudar-secrets-04",
+  "file": "rules/claudar-secrets.md",
+  "quote": "SUDO_ASKPASS=~/.local/bin/claudar-askpass sudo -A <command>",
+  "instruction": "Run sudo as SUDO_ASKPASS=~/.local/bin/claudar-askpass sudo -A <command>.",
+  "kind": "format"
+ },
+ {
+  "id": "claudar-secrets-05",
+  "file": "rules/claudar-secrets.md",
+  "quote": "claudar-secret ask \"<what it is>\" ~/.config/<service>/token.env",
+  "instruction": "Collect a secret with claudar-secret ask \"<what it is>\" ~/.config/<service>/token.env.",
+  "kind": "format"
+ },
+ {
+  "id": "claudar-secrets-06",
+  "file": "rules/claudar-secrets.md",
+  "quote": "Both open Claudar's own dialog, and fall back to a desktop prompt (zenity) when Claudar is not\nrunning",
+  "instruction": "Both commands open Claudar's dialog and fall back to zenity when Claudar is not running.",
+  "kind": "reason"
+ },
+ {
+  "id": "claudar-secrets-07",
+  "file": "rules/claudar-secrets.md",
+  "quote": "so nothing needs checking first.",
+  "instruction": "No prior check that Claudar is running is needed.",
+  "kind": "exception"
+ },
+ {
+  "id": "claudar-secrets-08",
+  "file": "rules/claudar-secrets.md",
+  "quote": "Say it in one line before running it (\"Claudar will ask\nfor the sudo password\").",
+  "instruction": "Announce in one line before running that Claudar will ask for the password or secret.",
+  "kind": "obligation"
+ },
+ {
+  "id": "claudar-secrets-09",
+  "file": "rules/claudar-secrets.md",
+  "quote": "Never read the value back",
+  "instruction": "Never read the secret value back.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "claudar-secrets-10",
+  "file": "rules/claudar-secrets.md",
+  "quote": "verify by effect (the command that needed it now works).",
+  "instruction": "Verify the secret by its effect.",
+  "kind": "obligation"
+ },
+ {
+  "id": "claudar-secrets-11",
+  "file": "rules/claudar-secrets.md",
+  "quote": "The file is written with mode 0600",
+  "instruction": "The secret file is written with mode 0600.",
+  "kind": "format"
+ },
+ {
+  "id": "claudar-secrets-12",
+  "file": "rules/claudar-secrets.md",
+  "quote": "never copy its content into a command line or a log.",
+  "instruction": "Never copy the secret file's content into a command line or log.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "claudar-secrets-13",
+  "file": "rules/claudar-secrets.md",
+  "quote": "A destructive command stays confirmed with the developer, password or not.",
+  "instruction": "Confirm destructive commands with the developer regardless of password.",
+  "kind": "obligation"
+ },
+ {
+  "id": "claudar-secrets-14",
+  "file": "rules/claudar-secrets.md",
+  "quote": "The `claudar-secret` skill has the exit codes and the rest.",
+  "instruction": "The claudar-secret skill documents exit codes and the rest.",
+  "kind": "format"
+ },
+ {
+  "id": "claudar-worktrees-02",
+  "file": "rules/claudar-worktrees.md",
+  "quote": "`<projects>` is the folder that holds the repos' main checkouts.",
+  "instruction": "<projects> is the folder holding the repos' main checkouts.",
+  "kind": "format"
+ },
+ {
+  "id": "claudar-worktrees-03",
+  "file": "rules/claudar-worktrees.md",
+  "quote": "A worktree is created at `<projects>/.worktrees/<repo>-<ticket>`",
+  "instruction": "Create worktrees at <projects>/.worktrees/<repo>-<ticket>.",
+  "kind": "obligation"
+ },
+ {
+  "id": "claudar-worktrees-04",
+  "file": "rules/claudar-worktrees.md",
+  "quote": "never inside a repo or beside\n  it",
+  "instruction": "Never create a worktree inside a repo or beside it.",
+  "kind": "prohibition"
+ },
+ {
+  "id": "claudar-worktrees-05",
+  "file": "rules/claudar-worktrees.md",
+  "quote": "git worktree add --no-track -b <branch> <projects>/.worktrees/<repo>-<ticket> origin/<base>",
+  "instruction": "Create the worktree with git worktree add --no-track -b <branch> <path> origin/<base>.",
+  "kind": "format"
+ },
+ {
+  "id": "claudar-worktrees-06",
+  "file": "rules/claudar-worktrees.md",
+  "quote": "This applies to any skill or tool that proposes another place.",
+  "instruction": "The worktree location applies even when a skill or tool proposes another place.",
+  "kind": "obligation"
+ },
+ {
+  "id": "claudar-worktrees-07",
+  "file": "rules/claudar-worktrees.md",
+  "quote": "A running Docker stack takes a numbered slot, `<projects>/.slots/<n>/`",
+  "instruction": "A running Docker stack takes a numbered slot at <projects>/.slots/<n>/.",
+  "kind": "obligation"
+ },
+ {
+  "id": "claudar-worktrees-08",
+  "file": "rules/claudar-worktrees.md",
+  "quote": "freed when it stops.",
+  "instruction": "The slot is freed when the stack stops.",
+  "kind": "obligation"
+ },
+ {
+  "id": "claudar-worktrees-09",
+  "file": "rules/claudar-worktrees.md",
+  "quote": "A repo's own rules win.",
+  "instruction": "A repo's own rules override this rule.",
+  "kind": "exception"
+ }
+]
