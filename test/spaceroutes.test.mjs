@@ -12,7 +12,7 @@ const home = mkdtempSync(join(tmpdir(), 'kept-'));
 mkdirSync(join(home, 'work', 'api'), { recursive: true });
 mkdirSync(join(home, 'work', '.hidden'));
 
-const rig = (rows = [], workspaces = [], held = []) => {
+const rig = (rows = [], workspaces = [], held = [], options = {}) => {
   const calls = [];
   const state = {};
   const herdr = {
@@ -23,7 +23,7 @@ const rig = (rows = [], workspaces = [], held = []) => {
     movePaneToWorkspace: async (...a) => { calls.push(['move', ...a]); },
   };
   const kept = createKeptSpaces({ state, persist: () => {}, herdr, home });
-  return { calls, state, kept, routes: spaceRoutes({ allRows: () => rows, held: () => held, herdr, kept, home, startFolder: home }) };
+  return { calls, state, kept, routes: spaceRoutes({ allRows: () => rows, held: () => held, herdr, kept, home, startFolder: home, ...options }) };
 };
 
 test('a space is a name and a folder inside home, kept without any workspace', async () => {
@@ -138,4 +138,13 @@ test('a space holding a session on a startup dialog is not deleted', async () =>
   const { calls, routes } = rig([], [], [{ pane: 'w4:p1', workspaceId: 'w4' }]);
   assert.equal((await routes['POST /spaces/delete']({ body: { id: 'w4' } })).status, 409);
   assert.deepEqual(calls, []);
+});
+
+test('creating a space has its folder trusted, and a refused folder is never trusted', async () => {
+  const trusted = [];
+  const { kept, routes } = rig([], [], [], { trustFolder: async (dir) => { trusted.push(dir); return true; } });
+  const res = await routes['POST /spaces/create']({ body: { label: 'Boulot', dir: join(home, 'work') } });
+  assert.deepEqual(res.json, { id: kept.all()[0].id, isTrusted: true });
+  await routes['POST /spaces/create']({ body: { label: 'x', dir: '/etc' } });
+  assert.deepEqual(trusted, [join(home, 'work')]);
 });

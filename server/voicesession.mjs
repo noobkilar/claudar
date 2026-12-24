@@ -3,6 +3,7 @@ import { accessSync, constants, existsSync, mkdirSync, readFileSync } from 'node
 import { homedir } from 'node:os';
 import { delimiter, dirname, join } from 'node:path';
 import { promisify } from 'node:util';
+import { hiddenEnv } from './hiddenclaude.mjs';
 import { isPromptEmpty } from './suggestion.mjs';
 import { isListening, promptTextOf, screenStateOf } from './voicescreen.mjs';
 
@@ -21,7 +22,6 @@ const START_MAX_MS = 30_000;
 const RETRY_AFTER_MS = 10_000;
 const UNSUPPORTED_MS = 60_000;
 const IDLE_KILL_MS = 15 * 60_000;
-const PASSED_ENV = ['HOME', 'PATH', 'XDG_RUNTIME_DIR', 'CLAUDE_CONFIG_DIR', 'PULSE_SERVER', 'PULSE_SOURCE', 'HTTP_PROXY', 'HTTPS_PROXY', 'NO_PROXY', 'http_proxy', 'https_proxy', 'no_proxy', 'NODE_EXTRA_CA_CERTS'];
 const ANSI = /\u001b\[[0-9;]*m/g;
 // Claude Code records through the system: macOS has it built in, elsewhere one of these must be on the PATH.
 const RECORDERS = ['parecord', 'pw-record', 'arecord', 'rec'];
@@ -40,8 +40,7 @@ function claudeLanguage() {
 }
 
 function sessionEnv() {
-  const env = { TERM: 'xterm-256color', LANG: 'C.UTF-8' };
-  for (const name of PASSED_ENV) if (process.env[name]) env[name] = process.env[name];
+  const env = hiddenEnv(['PULSE_SERVER', 'PULSE_SOURCE']);
   if (!env.PULSE_SERVER && existsSync(WSLG_PULSE)) env.PULSE_SERVER = `unix:${WSLG_PULSE}`;
   return env;
 }

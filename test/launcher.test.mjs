@@ -164,18 +164,63 @@ test('a session held on a startup dialog keeps its pane and gets its prompt once
   assert.deepEqual(herdr.calls.at(-1), ['prompt', 'w9:p1', 'go']);
 });
 
-test('a prompt still held after ten minutes, or whose tab was closed, is never sent', async () => {
-  for (const isClosed of [false, true]) {
-    const herdr = fakeHerdr({ statuses: ['blocked'] });
-    if (isClosed) {
-      const snapshot = herdr.snapshot;
-      let reads = 0;
-      herdr.snapshot = async () => (reads++ < 2 ? snapshot() : { agents: [] });
-    }
-    const launcher = createLauncher({ herdr, exists: () => true, sleep: async () => {} });
-    await (await launcher.start({ cwd: '/home/x/new', prompt: 'go' })).delivered;
-    assert.ok(!herdr.calls.some((c) => c[0] === 'prompt'));
-  }
+test('a prompt whose dialog is answered hours later is still sent', async () => {
+  const herdr = fakeHerdr({ statuses: [...Array(5000).fill('blocked'), 'idle'] });
+  let waitedMs = 0;
+  const launcher = createLauncher({ herdr, exists: () => true, sleep: async (ms) => { waitedMs += ms; } });
+  await (await launcher.start({ cwd: '/home/x/new', prompt: 'go' })).delivered;
+  assert.ok(waitedMs > 3 * 3_600_000);
+  assert.deepEqual(herdr.calls.at(-1), ['prompt', 'w9:p1', 'go']);
+});
+
+test('a prompt whose tab was closed is dropped, never sent', async () => {
+  const herdr = fakeHerdr({ statuses: ['blocked'] });
+  const snapshot = herdr.snapshot;
+  let reads = 0;
+  herdr.snapshot = async () => (reads++ < 3 ? snapshot() : { agents: [] });
+  const heldPrompts = {};
+  const launcher = createLauncher({ herdr, exists: () => true, sleep: async () => {}, heldPrompts });
+  await (await launcher.start({ cwd: '/home/x/new', prompt: 'go' })).delivered;
+  assert.ok(!herdr.calls.some((c) => c[0] === 'prompt'));
+  assert.deepEqual(heldPrompts, {});
+});
+
+test('a held prompt is saved until it is sent, and a restarted Claudar sends it once', async () => {
+  const saved = [];
+  const heldPrompts = {};
+  const first = createLauncher({ herdr: fakeHerdr({ statuses: ['blocked'] }), exists: () => true, sleep: () => new Promise(() => {}), heldPrompts, save: () => saved.push(structuredClone(heldPrompts)) });
+  await first.start({ cwd: '/home/x/new', prompt: 'go' });
+  assert.deepEqual(saved, [{ 'w9:p1': { text: 'go', terminalId: null } }]);
+  const herdr = fakeHerdr({ statuses: ['blocked', 'idle'] });
+  const reloaded = structuredClone(saved[0]);
+  const second = createLauncher({ herdr, exists: () => true, sleep: async () => {}, heldPrompts: reloaded });
+  await second.resumeHeldPrompts();
+  assert.deepEqual(herdr.calls, [['prompt', 'w9:p1', 'go']]);
+  assert.deepEqual(reloaded, {});
+});
+
+test('a held prompt never goes to another terminal that took its pane id', async () => {
+  const herdr = fakeHerdr({ statuses: ['idle'] });
+  const heldPrompts = { 'w9:p1': { text: 'go', terminalId: 'term_old' } };
+  await createLauncher({ herdr, exists: () => true, sleep: async () => {}, heldPrompts }).resumeHeldPrompts();
+  assert.deepEqual(herdr.calls, []);
+  assert.deepEqual(heldPrompts, {});
+});
+
+test('a herdr that does not answer for a while does not drop a held prompt', async () => {
+  const herdr = fakeHerdr({ statuses: ['idle'] });
+  const snapshot = herdr.snapshot;
+  let reads = 0;
+  herdr.snapshot = async () => { if (reads++ < 50) throw new Error('ECONNREFUSED'); return snapshot(); };
+  await createLauncher({ herdr, exists: () => true, sleep: async () => {}, heldPrompts: { 'w9:p1': { text: 'go', terminalId: null } } }).resumeHeldPrompts();
+  assert.deepEqual(herdr.calls, [['prompt', 'w9:p1', 'go']]);
+});
+
+test('a session waits for its folder to be settled before its tab opens', async () => {
+  const herdr = fakeHerdr({ statuses: ['idle'] });
+  const folderSettled = async (dir) => { herdr.calls.push(['settled', dir]); };
+  await createLauncher({ herdr, exists: () => true, sleep: async () => {}, folderSettled }).start({ cwd: '/home/x/new' });
+  assert.deepEqual(herdr.calls.map((c) => c[0]), ['settled', 'createTab', 'sendInput']);
 });
 
 test('nothing is typed while a dialog is read as idle, before and after it is seen as blocked', async () => {
