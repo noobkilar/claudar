@@ -5,16 +5,16 @@ import { sessionBuilds, mergeReasons } from '../server/outdated.mjs';
 const rows = [{ sessionId: 's1', pane: 'p1' }, { sessionId: 's2', pane: 'p2' }, { sessionId: 's3', pane: null }];
 const current = async () => ({ isOutdated: false });
 
-test('with no addon answering, the notice in the terminal decides', async () => {
-  const builds = await sessionBuilds({ rows, staleByHook: null, readNotice: async (pane) => pane === 'p2', claudeOf: current });
+test('with no addon answering, no layer is stale', async () => {
+  const builds = await sessionBuilds({ rows, staleByHook: null, claudeOf: current });
   assert.deepEqual(builds, {
     p1: { isLayerStale: false, isClaudeOutdated: false, reason: null },
-    p2: { isLayerStale: true, isClaudeOutdated: false, reason: null },
+    p2: { isLayerStale: false, isClaudeOutdated: false, reason: null },
   });
 });
 
-test('an addon that answers replaces the notice, which is not even read', async () => {
-  const builds = await sessionBuilds({ rows, staleByHook: { s1: 'web' }, readNotice: async () => assert.fail('read'), claudeOf: async (pane) => (pane === 'p2' ? { isOutdated: true } : null) });
+test('a reason given by an addon makes the session stale', async () => {
+  const builds = await sessionBuilds({ rows, staleByHook: { s1: 'web' }, claudeOf: async (pane) => (pane === 'p2' ? { isOutdated: true } : null) });
   assert.deepEqual(builds, {
     p1: { isLayerStale: true, isClaudeOutdated: false, reason: 'web' },
     p2: { isLayerStale: false, isClaudeOutdated: true, reason: null },

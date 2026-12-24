@@ -341,11 +341,6 @@ dialog.wide { width: min(860px, 94vw); max-height: 86vh; padding: 0; overflow: h
 :root[data-theme="dark"] .jt-string { color: #86efac; } :root[data-theme="dark"] .jt-number { color: #93c5fd; } :root[data-theme="dark"] .jt-boolean, :root[data-theme="dark"] .jt-null { color: #f0abfc; }
 .ts-failures { padding: 6px 10px; border-bottom: 1px solid var(--outline-variant); }
 .lu-actions { margin-left: auto; display: inline-flex; gap: 6px; align-items: center; }
-.lu-script-btn { opacity: .8; }
-.lu-script { margin: 0; padding: 16px 24px 32px 0; height: 100%; overflow: auto; box-sizing: border-box; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.55; counter-reset: line; list-style: none; }
-.lu-script li { counter-increment: line; display: grid; grid-template-columns: 5ch 1fr; gap: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
-.lu-script li::before { content: counter(line); text-align: right; color: var(--muted); opacity: .6; user-select: none; }
-.lu-script li.is-comment { color: var(--muted); font-style: italic; }
 .lu-log { margin: 0; max-height: 220px; overflow-x: auto; overflow-y: hidden; padding: 8px 10px; border-radius: 8px; background: var(--surface-container-low); font-family: var(--font-mono); font-size: 11.5px; white-space: pre-wrap; overflow-wrap: anywhere; }
 .mod-status[hidden] { display: none; }
 .mod-status { padding: 0 14px 8px; display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; }

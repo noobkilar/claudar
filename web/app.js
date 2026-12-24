@@ -38,12 +38,12 @@ import { installTooltips } from './tooltips.js';
 import { maybeStartTour } from './tour.js';
 import { maybeWelcome } from './welcome.js';
 import { startTabCounts } from './tabcounts.js';
-import { startUpdates, setSessionNotice, setClaudeVersion, refreshUpdates, setFooterAddons, renderFooter } from './updates.js';
+import { startUpdates, setFooterSession, setClaudeVersion, refreshUpdates, setFooterAddons, renderFooter } from './updates.js';
 import { isNoticeCovered } from './sessionline.js';
 import { startSelfUpdate } from './selfupdate.js';
 import { installTranslation, addDictionary, LANGUAGES, currentLanguage, uiLocale } from './i18n.js';
 import { EN } from './i18n-en.js';
-import { setProfile, webProfile, formatTokens, markdown, relativeTime, durationText, isInterruptible, typesIntoComposer, isTypingField, normalizeLayout, revealBeside, ansiNodes, rangeFillOf, lastUsedText, relaunchNoticeOf, slackMrkdwn, slackAppLink, crumbsOf } from './format.js';
+import { setProfile, webProfile, formatTokens, markdown, relativeTime, durationText, isInterruptible, typesIntoComposer, isTypingField, normalizeLayout, revealBeside, ansiNodes, rangeFillOf, lastUsedText, slackMrkdwn, slackAppLink, crumbsOf } from './format.js';
 import { jsonTree } from './jsontree.js';
 import { uiButton, uiIconButton, uiCloseButton, uiSegmented, uiTab, uiChip, uiCard, uiWindowHead, uiEmpty, uiPager, uiSwitch } from './ui.js';
 
@@ -107,16 +107,14 @@ async function refreshModStatus() {
   const box = document.getElementById('mod-status');
   const row = selectedRow();
   if (!box) return;
-  if (!row?.pane) { box.hidden = true; setSessionNotice(row ?? null, relaunchNoticeOf([])); setClaudeVersion(null); return; }
+  if (!row?.pane) { box.hidden = true; setFooterSession(row ?? null); setClaudeVersion(null); return; }
   const [res, version] = await Promise.all([api.modStatus(row.pane), api.claudeVersion(row.pane)]);
   if (row.sessionId !== S.selected) return;
   const lines = res.ok ? res.data.lines : [];
-  const notice = relaunchNoticeOf(lines);
-  setSessionNotice(row, notice);
+  setFooterSession(row);
   setClaudeVersion(version.ok ? version.data : null);
-  // The layer line above already says these two, with its buttons.
   const pieces = lines.flatMap((l) => l.text.split(' · ').map((text) => ({ mod: l.mod, text })))
-    .filter((l) => !isNoticeCovered(installedPage, isAddonOn, l.text) && !/Setup en retard/.test(l.text) && !(notice.isStale && /\/relaunch/.test(l.text)));
+    .filter((l) => !isNoticeCovered(installedPage, isAddonOn, l.text));
   box.hidden = !pieces.length;
   box.replaceChildren(...pieces.map((l) => el('div', {}, el('span', { 'aria-hidden': 'true' }, '⚠'), el('b', {}, `${l.mod} :`), el('span', {}, ...l.text.split(/(\/relaunch|bash \S+)/).map((part, i) => (i % 2 ? el('code', {}, part) : part))))));
 }
@@ -592,7 +590,7 @@ async function boot() {
     applyTheme(S.theme);
     S.outbox = state.data.outbox ?? {};
     setProfile(state.data.profile);
-    startUpdates({ hasLayerUpdate: webProfile().has.layerUpdate });
+    startUpdates({ hasOldSetting: webProfile().has.layerUpdate });
     startSelfUpdate();
     if (state.data.selected) S.selected = state.data.selected;
   }

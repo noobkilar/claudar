@@ -17,7 +17,6 @@ import { subagentsOf } from './transcripts.mjs';
 import { setRemote } from './remote.mjs';
 import { modStatusLines } from './modstatus.mjs';
 import { createClaudeVersions } from './claudeversion.mjs';
-import { relaunchNoticeOf } from '../web/format.js';
 import { draftOf, suggestionOf } from './suggestion.mjs';
 import { resolveDraft } from './draft.mjs';
 import { profile, publicProfile } from './profile.mjs';
@@ -267,7 +266,6 @@ export function createServer({ hub, herdr, state, saveState, pageHtml, extension
       const json = await sessionBuilds({
         rows: hub.rows().attended,
         staleByHook: await staleSessions(),
-        readNotice: async (pane) => relaunchNoticeOf(modStatusLines(await herdr.read(pane, { source: 'visible' }).catch(() => ''))).isStale,
         claudeOf: (pane) => claudeVersions.of(pane).catch(() => null),
       });
       return { json };

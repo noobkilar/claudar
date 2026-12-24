@@ -20,7 +20,6 @@ export const DEFAULT_PROFILE = Object.freeze({
   gitlab: null,
   github: null,
   slots: null,
-  layerUpdate: null,
   e2eLockDir: null,
   apis: null,
   browser: null,
@@ -120,6 +119,7 @@ export function publicProfile(p = profile()) {
     github: p.github ?? null,
     has: {
       tickets: ticketSourcesOf(p).length > 0,
+      // A setting of an older Claudar: the page names the addon that replaced it.
       layerUpdate: Boolean(p.layerUpdate?.composeDir),
       slots: Boolean(p.slots),
     },
