@@ -441,6 +441,8 @@ export const EN_SCANNED = {
   "Chargement des scripts": "Loading the scripts",
   "Ouverte avant la mise à jour ({} → {})": "Opened before the update ({} → {})",
   "Ouverte avant la mise à jour": "Opened before the update",
+  "Relancer tout ({})": "Relaunch all ({})",
+  "Confirmer : relancer {}": "Confirm: relaunch {}",
   "Ouverte avant un changement : {}": "Opened before a change: {}",
   "Pas actif dans cette session : {}": "Not active in this session: {}",
   "Ces addons ont été activés après l’ouverture de la session : leurs règles et leurs skills ne lui sont pas donnés avant une relance": "These addons were switched on after the session opened: their rules and skills are not given to it until it relaunches",
