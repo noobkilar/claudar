@@ -12,7 +12,7 @@ const home = mkdtempSync(join(tmpdir(), 'kept-'));
 mkdirSync(join(home, 'work', 'api'), { recursive: true });
 mkdirSync(join(home, 'work', '.hidden'));
 
-const rig = (rows = [], workspaces = []) => {
+const rig = (rows = [], workspaces = [], held = []) => {
   const calls = [];
   const state = {};
   const herdr = {
@@ -23,7 +23,7 @@ const rig = (rows = [], workspaces = []) => {
     movePaneToWorkspace: async (...a) => { calls.push(['move', ...a]); },
   };
   const kept = createKeptSpaces({ state, persist: () => {}, herdr, home });
-  return { calls, state, kept, routes: spaceRoutes({ allRows: () => rows, herdr, kept, home, startFolder: home }) };
+  return { calls, state, kept, routes: spaceRoutes({ allRows: () => rows, held: () => held, herdr, kept, home, startFolder: home }) };
 };
 
 test('a space is a name and a folder inside home, kept without any workspace', async () => {
@@ -132,4 +132,10 @@ test('the system dialog starts in the projects folder, falls back to home, and a
   assert.equal(res.json.name, 'work');
   delete answer.path; answer.isCancelled = true;
   assert.deepEqual((await routes['POST /fs/pick']({ body: {} })).json, { isCancelled: true });
+});
+
+test('a space holding a session on a startup dialog is not deleted', async () => {
+  const { calls, routes } = rig([], [], [{ pane: 'w4:p1', workspaceId: 'w4' }]);
+  assert.equal((await routes['POST /spaces/delete']({ body: { id: 'w4' } })).status, 409);
+  assert.deepEqual(calls, []);
 });

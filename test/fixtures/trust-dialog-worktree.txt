@@ -1,0 +1,13 @@
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Trust this repository?
+
+ │ /tmp/claude-1000/s/596238283049/scratchpad/g462/repo
+ │ Opened from /tmp/claude-1000/s/596238283049/scratchpad/g462/wt-with-a-quite-long-name-to-force-wrapping-in-the-dial
+ │ og/nested-path-segment-aaaaaaaaaaaaaaaaaaaaaaaa
+
+ Files here can run code without asking. Learn more: https://code.claude.com/docs/en/permissions
+
+ ❯ No, exit
+   Yes, I trust this repository
+
+ enter to confirm · esc to cancel

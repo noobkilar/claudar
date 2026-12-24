@@ -5,6 +5,7 @@ import { showAddon, iconNode } from './dock.js';
 import { isPhone } from './phone.js';
 import { isMaster, hasWorkingChild, orchestrators, orchestratorCheck, orchestratorExtras, loadOrchestrator } from './orchestrator.js';
 import { replaceKeepingFocus } from './keeptyped.js';
+import { heldAlone, heldLine, forgetUnheld, trustReadOf } from './held.js';
 import { popoverAt, closePop } from './controls.js';
 import { formatTokens, relativeTime, orderRecent, recentView, repoCounts, sessionIdIn, groupBySpace, lastUsedText, webProfile, familyTreeOf, sessionKindOf, rowMarkOf, sessionHeading, childrenAwaitingDeveloper, keepWarmTitle } from './format.js';
 import { filterTickets, ticketGroupOf, sourceNoteOf, sourceNamesOf } from './tickets.js';
@@ -347,7 +348,9 @@ export function renderMenu(onSelect) {
   const parts = [];
   if (!S.rows.herdrUp) parts.push(el('div', { class: 'herdr-down' }, 'Terminal indisponible'));
   const all = [...S.rows.attended, ...S.rows.unattended];
-  if (!all.length) parts.push(el('p', { class: 'muted', style: 'padding:0 8px' }, 'Aucune session ouverte.'));
+  forgetUnheld(orchestrators());
+  const held = heldAlone(orchestrators());
+  if (!all.length && !held.length) parts.push(el('p', { class: 'muted', style: 'padding:0 8px' }, 'Aucune session ouverte.'));
   const rerender = () => renderMenu(onSelect);
   const tree = familyTreeOf(all, orchestrators());
   const familyOf = (r) => [r, ...(tree.childrenOf.get(r) ?? []).flatMap(familyOf)];
@@ -356,21 +359,24 @@ export function renderMenu(onSelect) {
   for (const g of groupBySpace(tree.top, S.rows.spaces ?? [], all)) {
     const members = g.rows.flatMap(familyOf);
     const waiting = (status) => members.filter((r) => r.status === status && (status === 'blocked' || !r.waitingOn?.length)).length;
+    const heldHere = held.filter((h) => h.workspaceId === g.id);
+    const blockedCount = waiting('blocked') + heldHere.length;
     const hasSelected = members.some((r) => r.sessionId === S.selected);
-    const isOpen = !isFoldable || !closed.has(g.id) || hasSelected;
+    const isOpen = !isFoldable || !closed.has(g.id) || hasSelected || heldHere.length > 0;
     const details = el('details', { class: `space${isFoldable ? '' : ' is-fixed'}`, open: isOpen || null },
       el('summary', { class: 'section-title space-head', title: g.dir ?? null },
         el('span', { class: 'space-name' }, g.label),
-        el('span', { class: 'space-count' }, String(members.length)),
-        spaceTools(g, members.length === 0),
-        waiting('blocked') ? el('span', { class: 'space-flag blocked', title: `${waiting('blocked')} session(s) t'attendent` }, statusIcon('blocked'), String(waiting('blocked'))) : '',
+        el('span', { class: 'space-count' }, String(members.length + heldHere.length)),
+        spaceTools(g, members.length + heldHere.length === 0),
+        blockedCount ? el('span', { class: 'space-flag blocked', title: `${blockedCount} session(s) t'attendent` }, statusIcon('blocked'), String(blockedCount)) : '',
         waiting('done') ? el('span', { class: 'space-flag done', title: `${waiting('done')} session(s) terminée(s)` }, statusIcon('done'), String(waiting('done'))) : ''),
+      ...heldHere.map((h) => heldLine({ pane: h.pane, name: h.cwd?.split('/').pop() || g.label }, { rerender })),
       ...g.rows.flatMap((r) => familyNodes(r, tree, onSelect, rerender)));
     if (!g.isUnassigned) dropTarget(details.querySelector('summary'), g.id);
     if (isFoldable) details.addEventListener('toggle', () => saveClosedSpace(g.id, !details.open));
     else details.querySelector('summary').addEventListener('click', (e) => e.preventDefault());
     // Its buttons hold the data they were built from: kept only while that data is the same.
-    details.setAttribute('data-sig', signatureOf([members, S.orchestrator]));
+    details.setAttribute('data-sig', signatureOf([members, S.orchestrator, heldHere.map((h) => [h, trustReadOf(h.pane)])]));
     parts.push(details);
   }
   parts.push(uiButton('+ Nouvel espace', { tone: 'ghost', size: 'sm', class: 'space-new', onclick: () => openSpaceCreate() }));

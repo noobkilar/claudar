@@ -384,6 +384,10 @@ dialog.wide { width: min(860px, 94vw); max-height: 86vh; padding: 0; overflow: h
 .ui-btn.sub-line:hover { background: var(--surface-container-low); }
 /* Outside the fold: indented and ruled as a nested row is. */
 .ui-btn.sub-line.is-unseen { width: calc(100% - 14px); margin: 0 0 2px 14px; padding-left: 16px; border-left: 1.5px solid var(--outline-variant); border-radius: 0 var(--r-sm) var(--r-sm) 0; }
+.trust-block { display: flex; gap: 8px; margin: 0 0 2px 14px; padding: 4px 8px 4px 16px; border-left: 1.5px solid var(--outline-variant); font-size: var(--fs-sm); }
+.trust-block .sub-dot { margin-top: 5px; }
+.trust-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.trust-body .sub-text { white-space: normal; overflow-wrap: anywhere; }
 .sub-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sub-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--outline); }
 .sub-dot.is-blocked { background: var(--error); animation: sub-blink 1s steps(1, end) infinite; }

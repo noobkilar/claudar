@@ -75,6 +75,7 @@ import { readStatus } from './limits.mjs';
 import { sessionViewRoutes } from './sessionviewroutes.mjs';
 import { startRoutes } from './startroutes.mjs';
 import { orchestratorRoutes } from './orchestratorroutes.mjs';
+import { heldRoutes } from './heldroutes.mjs';
 import { createFlowWork } from './flowwork.mjs';
 import { flowRoutes } from './flowroutes.mjs';
 import { loadFlow } from './flowload.mjs';
@@ -509,7 +510,8 @@ export function assemble({ stateDir = defaultStateDir() } = {}) {
     ...backlogRoutes({ backlog, broadcast }),
     ...boardRoutes({ boards, broadcast, uiCarry }),
     ...runnerRoutes({ runner: runnerFromEnv() }),
-    ...spaceRoutes({ allRows, herdr, kept: keptSpaces, home: homedir(), startFolder: projectsHome, changed: () => broadcast('rows', hub.present(hub.rows())) }),
+    ...heldRoutes({ allRows, herdr, hub, orchestrator }),
+    ...spaceRoutes({ allRows, held: () => hub.held(), herdr, kept: keptSpaces, home: homedir(), startFolder: projectsHome, changed: () => broadcast('rows', hub.present(hub.rows())) }),
     ...voiceRoutes({ dictation, openTrustTab: () => launcher.openClaude(voiceDir, 'Dictée') }),
     ...updateRoutes({ composeDir, secrets, updateStatus, updater, selfUpdate }),
   };

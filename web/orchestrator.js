@@ -1,6 +1,7 @@
 import { api, S, el, allRows, toast } from './api.js';
 import { keptField, dropTyped } from './keeptyped.js';
 import { relativeTime } from './format.js';
+import { heldLine } from './held.js';
 import { untilAnswered } from './untilanswered.js';
 import { uiButton, uiCard, uiSegmented } from './ui.js';
 
@@ -109,9 +110,9 @@ const CARD_OF_KIND = { trust: trustCard, gate: gateCard };
 
 // A sub-session with no transcript yet has no card: the line leads to its tab.
 function unseenLine(child, rerender) {
-  const dot = el('span', { class: child.isHeld ? 'sub-dot is-blocked' : 'sub-dot is-idle', 'aria-hidden': 'true' });
-  const text = child.isHeld ? `${child.repo} · t’attend dans son onglet` : `${child.repo} · démarre…`;
-  return uiButton([dot, el('span', { class: 'sub-text' }, text)], { class: 'sub-line is-unseen', onclick: async () => {
+  if (child.isHeld) return heldLine({ pane: child.pane, name: child.repo }, { rerender, onChanged: async () => { await loadOrchestrator(); rerender(); } });
+  const dot = el('span', { class: 'sub-dot is-idle', 'aria-hidden': 'true' });
+  return uiButton([dot, el('span', { class: 'sub-text' }, `${child.repo} · démarre…`)], { class: 'sub-line is-unseen', onclick: async () => {
     const res = await api.focusOrchestratorPane(child.pane);
     if (res.ok) return;
     if (res.status === 404) toast('Son onglet n’existe plus.');

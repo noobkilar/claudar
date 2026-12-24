@@ -288,3 +288,14 @@ test('a closed session is read back by its id, and nothing else by another name'
   assert.deepEqual(hub.transcriptOf(id).entries.map((e) => e.text), ['ce que tu as fait']);
   for (const bad of ['../x', 'unknown', '', '44444444-4444-4444-4444-444444444444']) assert.equal(hub.transcriptOf(bad), null, bad);
 });
+
+test('a claude blocked before it has a session id is held, not a row', async () => {
+  const waiting = { pane_id: 'w3:p2', agent: 'claude', agent_status: 'blocked', cwd: '/srv/repo', workspace_id: 'w3' };
+  const { hub, herdr } = setup([waiting, { ...waiting, pane_id: 'w3:p3', agent_status: 'idle' }, agentOf('w1:p1', 's1', 'blocked')]);
+  await hub.poll();
+  assert.deepEqual(hub.rows().held, [{ pane: 'w3:p2', cwd: '/srv/repo', workspaceId: 'w3' }]);
+  assert.deepEqual([...hub.rows().attended, ...hub.rows().unattended].map((r) => r.pane), ['w1:p1']);
+  herdr.agents = [{ ...agentOf('w3:p2', 's2'), workspace_id: 'w3' }];
+  await hub.poll();
+  assert.deepEqual(hub.held(), []);
+});
