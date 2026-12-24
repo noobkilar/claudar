@@ -40,6 +40,7 @@ import { forgeRepos } from './tickets/repos.mjs';
 import { runCli } from './tickets/cli.mjs';
 import { recentSessions, transcriptFacts, groupBySubject } from './recent.mjs';
 import { createLauncher } from './launcher.mjs';
+import { createFolderTrust } from './foldertrust.mjs';
 import { defaultPlaywrightDir, writeClaudarLayer } from './claudar-layer.mjs';
 import { transcriptPath, projectsRoot } from './transcripts.mjs';
 import { commandsOf } from './commands.mjs';
@@ -194,7 +195,9 @@ export function assemble({ stateDir = defaultStateDir() } = {}) {
   const keptSpaces = createKeptSpaces({ state, persist: () => persist(state), herdr, rootLabel: () => profile().rootSpace || 'root', rootDir: () => projectsHome });
   const hub = createHub({ herdr, onNewSession: (id) => addonSync.see(id), inactiveAddonsOf: (id) => addonSync.inactiveOf(id), onHerdrDown: () => herdrKeeper.ensure(), readingDir: join(chatmodeState, 'reading'), keepAlive: state.keepAlive, familyOf: (id) => familyOf(id) });
   const keepAlive = createKeepAlive({ herdr });
-  const launcher = createLauncher({ herdr, exists: existsSync, layer: writeLayer() });
+  const folderTrust = createFolderTrust({ socket: join(stateDir, 'trust', 'tmux.sock') });
+  const launcher = createLauncher({ herdr, exists: existsSync, layer: writeLayer(), folderSettled: folderTrust.settled, heldPrompts: (state.heldPrompts ??= {}), save: () => persist(state) });
+  launcher.resumeHeldPrompts();
   let server;
   const broadcast = (event, data) => server?.broadcast(event, data);
   const explainer = createExplainer({ runner: runnerFromEnv(), file: join(homedir(), '.local', 'state', 'claudar', 'explanations.json') });
@@ -513,7 +516,7 @@ export function assemble({ stateDir = defaultStateDir() } = {}) {
     ...boardRoutes({ boards, broadcast, uiCarry }),
     ...runnerRoutes({ runner: runnerFromEnv() }),
     ...heldRoutes({ allRows, herdr, hub, orchestrator }),
-    ...spaceRoutes({ allRows, held: () => hub.held(), herdr, kept: keptSpaces, home: homedir(), startFolder: projectsHome, changed: () => broadcast('rows', hub.present(hub.rows())) }),
+    ...spaceRoutes({ allRows, held: () => hub.held(), herdr, kept: keptSpaces, home: homedir(), startFolder: projectsHome, trustFolder: folderTrust.trust, changed: () => broadcast('rows', hub.present(hub.rows())) }),
     ...voiceRoutes({ dictation, openTrustTab: () => launcher.openClaude(voiceDir, 'Dictée') }),
     ...updateRoutes({ composeDir, secrets, updateStatus, updater, selfUpdate }),
   };
