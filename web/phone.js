@@ -52,7 +52,7 @@ function applyView() {
 export function paintPhoneNav() {
   const nav = document.getElementById('phone-nav');
   if (!nav || !isPhone()) return;
-  const blocked = allRows().filter((r) => r.status === 'blocked').length;
+  const blocked = allRows().filter((r) => r.status === 'blocked').length + (S.rows.held ?? []).length;
   const shown = `${phoneView()}|${blocked}|${addonsBadge}`;
   if (shown === paintedNav && nav.firstElementChild) return;
   paintedNav = shown;

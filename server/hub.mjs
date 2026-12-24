@@ -80,6 +80,11 @@ export function pendingQuestionAfter(pending, line) {
   return pending;
 }
 
+// A Claude Code waiting on a startup dialog (trusting a new folder): it has no session id until it is answered.
+export const heldOf = (snapshot) => (snapshot?.agents ?? [])
+  .filter((a) => a.agent === 'claude' && a.agent_status === 'blocked' && !a.agent_session?.value)
+  .map((a) => ({ pane: a.pane_id, cwd: a.cwd ?? null, workspaceId: a.workspace_id ?? (String(a.pane_id).split(':')[0] || null) }));
+
 export function createHub({ herdr, root = projectsRoot(), readingDir, now = Date.now, pollMs = 1000, keepAlive = {}, familyOf = () => [], onHerdrDown = () => {}, onNewSession = () => {}, inactiveAddonsOf = () => [] }) {
   const hub = new EventEmitter();
   const sessions = new Map();
@@ -200,7 +205,7 @@ export function createHub({ herdr, root = projectsRoot(), readingDir, now = Date
     });
     const counts = withSubject.reduce((m, r) => m.set(r.subject.key, (m.get(r.subject.key) ?? 0) + 1), new Map());
     const decorated = decorate(withSubject.map((r) => ({ ...r, sameSubjectCount: counts.get(r.subject.key) })), ttlOf, contextOf);
-    return { ...orderRows(decorated), total: dayTotal(decorated), herdrUp, spaces: spacesOf(hub.snapshot) };
+    return { ...orderRows(decorated), total: dayTotal(decorated), herdrUp, spaces: spacesOf(hub.snapshot), held: heldOf(hub.snapshot) };
   }
 
   // Which tasks' processes are alive, looked up at most every 3 s and only while a session has one.
@@ -286,6 +291,7 @@ export function createHub({ herdr, root = projectsRoot(), readingDir, now = Date
 
   hub.poll = poll;
   hub.rows = rows;
+  hub.held = () => heldOf(hub.snapshot);
   hub.launchesOf = (sessionId) => sessions.get(sessionId)?.launchTracker.launches ?? [];
   hub.bornAt = (sessionId) => sessions.get(sessionId)?.bornAt ?? null;
   hub.start = () => {

@@ -18,10 +18,10 @@ export const spaceIdOf = (value) => {
 
 // The menu's spaces: herdr workspaces, and the ones Claudar keeps over them (a name and a folder)
 // when herdr closes the workspace because its last session left.
-export function spaceRoutes({ allRows, herdr, kept, home, startFolder, changed = () => {}, pick = pickFolder, picked = createPickedFolders() }) {
+export function spaceRoutes({ allRows, held = () => [], herdr, kept, home, startFolder, changed = () => {}, pick = pickFolder, picked = createPickedFolders() }) {
   const sessionsIn = (id) => {
     const workspaceId = isKeptId(id) ? kept.find(id)?.workspaceId : id;
-    return workspaceId ? allRows().some((r) => r.workspace?.id === workspaceId) : false;
+    return workspaceId ? allRows().some((r) => r.workspace?.id === workspaceId) || held().some((h) => h.workspaceId === workspaceId) : false;
   };
   return {
     // The system's own folder dialog, opened on this machine: the answer is the chosen folder, or why there is none.
