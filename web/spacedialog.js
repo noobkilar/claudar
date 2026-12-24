@@ -33,6 +33,7 @@ export function openSpaceCreate() {
     el('form', { method: 'dialog' },
       el('h3', {}, 'Nouvel espace'),
       el('p', { class: 'muted ui-modal-text' }, 'Un espace garde un nom et un dossier : les sessions qu’on y lance s’ouvrent dans ce dossier, et l’espace reste même vide.'),
+      el('p', { class: 'muted ui-modal-text' }, 'Claude fera confiance à ce dossier : ses réglages et ses hooks pourront s’exécuter. Choisis un dossier dont tu connais la source.'),
       el('label', { class: 'field-label' }, 'Nom', name),
       el('div', { class: 'field-label' }, 'Dossier', picker.node),
       el('div', { class: 'actions' }, uiButton('Annuler', { onclick: () => dialog.close('') }), create)));
@@ -40,7 +41,8 @@ export function openSpaceCreate() {
     dialog.remove();
     if (dialog.returnValue !== 'ok') return;
     const res = await api.spaceCreate(name.value.trim() || picker.chosen().name, picker.chosen().path);
-    toast(res.ok ? 'Espace créé.' : 'Impossible de créer l’espace.');
+    if (!res.ok) return toast('Impossible de créer l’espace.');
+    toast(res.data?.isTrusted ? 'Espace créé, Claude fait confiance à son dossier.' : 'Espace créé. Claude demandera s’il peut faire confiance au dossier à la première session.');
   });
   document.body.append(dialog);
   dialog.showModal();

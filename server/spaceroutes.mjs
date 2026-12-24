@@ -18,7 +18,7 @@ export const spaceIdOf = (value) => {
 
 // The menu's spaces: herdr workspaces, and the ones Claudar keeps over them (a name and a folder)
 // when herdr closes the workspace because its last session left.
-export function spaceRoutes({ allRows, held = () => [], herdr, kept, home, startFolder, changed = () => {}, pick = pickFolder, picked = createPickedFolders() }) {
+export function spaceRoutes({ allRows, held = () => [], herdr, kept, home, startFolder, trustFolder = async () => false, changed = () => {}, pick = pickFolder, picked = createPickedFolders() }) {
   const sessionsIn = (id) => {
     const workspaceId = isKeptId(id) ? kept.find(id)?.workspaceId : id;
     return workspaceId ? allRows().some((r) => r.workspace?.id === workspaceId) || held().some((h) => h.workspaceId === workspaceId) : false;
@@ -35,8 +35,9 @@ export function spaceRoutes({ allRows, held = () => [], herdr, kept, home, start
     'POST /spaces/create': async ({ body }) => {
       const space = kept.create({ label: labelOf(body.label), dir: body.dir, isPicked: picked.take(body.dir) });
       if (!space) return { status: 400, json: { error: 'bad-folder', why: 'The folder must exist inside the home folder.' } };
+      const trusting = trustFolder(space.dir);
       changed();
-      return { json: { id: space.id } };
+      return { json: { id: space.id, isTrusted: await trusting } };
     },
     'POST /spaces/rename': async ({ body }) => {
       const id = spaceIdOf(body.id);

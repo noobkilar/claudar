@@ -6,7 +6,9 @@ import { DEFAULT_PROFILE, profile } from './profile.mjs';
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 const START_TIMEOUT_MS = 30_000;
 const START_POLL_MS = 500;
-const DIALOG_TIMEOUT_MS = 10 * 60_000;
+// A dialog can wait for hours: it is then read less often.
+const QUICK_POLLS_MS = 10 * 60_000;
+const SLOW_POLL_MS = 3000;
 // herdr can lose sight of the agent for a moment as its screen changes: the tab is gone after this many.
 const MISSES_GONE = 10;
 const READY = new Set(['idle', 'done']);
@@ -23,7 +25,7 @@ export const claudeCommand = (window, isRemote = true) => `CLAUDAR_SESSION=1 CLA
 // --remote-control takes an optional name: what follows it on the line must be a flag, never a value.
 const layerArgs = (layer) => (layer?.pluginDir ? ['--plugin-dir', shellQuote(layer.pluginDir)] : []);
 
-export function createLauncher({ herdr, exists, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), layer = null, autoCompactWindow = profile().autoCompactWindow, warn = console.warn }) {
+export function createLauncher({ herdr, exists, sleep = (ms) => new Promise((r) => setTimeout(r, ms)), layer = null, autoCompactWindow = profile().autoCompactWindow, warn = console.warn, folderSettled = async () => {}, heldPrompts = {}, save = () => {} }) {
   const commandLine = (args, isRemote) => [claudeCommand(autoCompactWindow, isRemote), ...layerArgs(layer), ...args].join(' ');
   // herdr refuses a tab when it has no workspace at all.
   async function firstWorkspace(cwd) {
@@ -78,25 +80,56 @@ export function createLauncher({ herdr, exists, sleep = (ms) => new Promise((r) 
     return false;
   }
 
-  async function promptUntilTaken(pane, text) {
+  async function promptUntilTaken(pane, text, onSent = () => {}) {
     for (let attempt = 0; attempt < PROMPT_TRIES; attempt += 1) {
       await herdr.prompt(pane, text);
+      onSent();
       if (await isPromptTaken(pane)) return;
     }
     warn(`claudar: the first prompt of ${pane} was not taken after ${PROMPT_TRIES} tries`);
   }
 
-  async function promptOnceAnswered(pane, text) {
+  function forgetHeld(pane) {
+    delete heldPrompts[pane];
+    save();
+  }
+
+  // The prompt stays on disk until it is sent: the developer may answer hours later, or after a restart of Claudar.
+  async function promptOnceAnswered(pane) {
+    const held = heldPrompts[pane];
     let misses = 0;
-    for (let waited = 0; waited <= DIALOG_TIMEOUT_MS && misses < MISSES_GONE; waited += START_POLL_MS) {
-      await sleep(START_POLL_MS);
-      const agent = await agentIn(pane);
-      misses = agent ? 0 : misses + 1;
-      if (isReady(agent)) return promptUntilTaken(pane, text);
+    for (let waited = 0; misses < MISSES_GONE;) {
+      const pause = waited < QUICK_POLLS_MS ? START_POLL_MS : SLOW_POLL_MS;
+      await sleep(pause);
+      waited += pause;
+      let isSent = false;
+      try {
+        const agent = await agentIn(pane);
+        // herdr can give a closed pane's id to another one: its terminal tells them apart.
+        const isSame = Boolean(agent) && (!held.terminalId || agent.terminal_id === held.terminalId);
+        misses = isSame ? 0 : misses + 1;
+        if (isSame && isReady(agent)) {
+          return await promptUntilTaken(pane, held.text, () => {
+            if (!isSent) forgetHeld(pane);
+            isSent = true;
+          });
+        }
+      } catch (err) {
+        if (isSent) throw err;
+      }
     }
+    forgetHeld(pane);
+  }
+
+  const deliverHeld = (pane) => promptOnceAnswered(pane).catch((err) => warn(`claudar: the first prompt of ${pane} may not have been taken: ${err.message}`));
+
+  async function holdPrompt(pane, text) {
+    heldPrompts[pane] = { text, terminalId: (await agentIn(pane).catch(() => null))?.terminal_id ?? null };
+    save();
   }
 
   return {
+    resumeHeldPrompts: () => Promise.all(Object.keys(heldPrompts).map(deliverHeld)),
     // A bare CLI the developer looks at, to answer what Claudar never answers for them.
     async openClaude(cwd, label) {
       mkdirSync(cwd, { recursive: true });
@@ -119,13 +152,15 @@ export function createLauncher({ herdr, exists, sleep = (ms) => new Promise((r) 
     async start({ cwd, prompt, label, args = [], workspaceId = null, isRemote = true }) {
       const text = String(prompt ?? '');
       const line = checkedLine(args, isRemote);
+      await folderSettled(cwd);
       const pane = await openTab(cwd, label, workspaceId);
       // No --name: the label names the herdr tab only, so Claude Code keeps titling the session from its context.
       await herdr.sendInput(pane, { text: line, keys: ['Enter'] });
       if (!text.trim()) return { pane };
       if (await waitForAgent(pane) === 'held') {
+        await holdPrompt(pane, text);
         // Not enumerable: the routes send this answer to the page.
-        return Object.defineProperty({ pane, isWaiting: true }, 'delivered', { value: promptOnceAnswered(pane, text).catch((err) => warn(`claudar: the first prompt of ${pane} was not sent: ${err.message}`)) });
+        return Object.defineProperty({ pane, isWaiting: true }, 'delivered', { value: deliverHeld(pane) });
       }
       await promptUntilTaken(pane, text);
       return { pane };
