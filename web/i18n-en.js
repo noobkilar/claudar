@@ -923,6 +923,8 @@ export const EN_COMPOSED = {
   "Sauter": "Skip",
   "Merger": "Merge",
   "Ignorer": "Dismiss",
+  "Relancer tout ({})": "Relaunch all ({})",
+  "Confirmer : relancer {}": "Confirm: relaunch {}",
   "Copier": "Copy",
   "Autres": "Other",
   "Aucun transcript trouvé pour cette session.": "No transcript found for this session.",
