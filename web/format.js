@@ -1043,7 +1043,7 @@ export function layerLineOf({ status, notice, claude, row, isLogOpen, inactive =
     return { chips: [], text: { text, tone: 'failed', title: run.lastError ?? '' }, button: { action: 'retry', isDisabled: false, title: update.title }, hasLogToggle: hasLog };
   }
   if (behind > 0) return { chips, text: null, button: update, hasLogToggle: hasLog };
-  const staleText = hasPane && notice?.isStale ? (notice.sessionBuild && status?.installed?.build ? `Ouverte avant la mise à jour (${notice.sessionBuild} → ${status.installed.build})` : 'Ouverte avant la mise à jour') : null;
+  const staleText = hasPane && notice?.isStale ? (notice.reason ? `Ouverte avant un changement : ${notice.reason}` : notice.sessionBuild && status?.installed?.build ? `Ouverte avant la mise à jour (${notice.sessionBuild} → ${status.installed.build})` : 'Ouverte avant la mise à jour') : null;
   if (staleText || chips.length) {
     return { chips, text: staleText ? { text: staleText, tone: 'warning', title: 'Une session charge la couche Claude à son ouverture : seule une relance lui donne celle du poste' } : null, button: { action: 'relaunch', isDisabled: false, title: '' }, hasLogToggle: hasLog };
   }

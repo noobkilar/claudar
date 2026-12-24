@@ -53,7 +53,8 @@ import { createOrchestrator } from './orchestrator.mjs';
 import { missionArgs } from './missions.mjs';
 import { runtimeDir } from './master.mjs';
 import { createStatusFiles } from './childstatus.mjs';
-import { sessionNames } from './sessionnames.mjs';
+import { sessionNames, sessionStarts } from './sessionnames.mjs';
+import { mergeReasons } from './outdated.mjs';
 import { createSelfCloser, hasUncommittedChanges, isAloneInTab } from './selfclose.mjs';
 import { createQuestionAnswerer } from './orchestratoranswer.mjs';
 import { createStatusbarSettings } from './statusbar-settings.mjs';
@@ -69,7 +70,7 @@ import { createCloseWatch } from './closewatch.mjs';
 import { createTests } from './tests.mjs';
 import { createSecrets } from './secrets.mjs';
 import { spawn } from 'node:child_process';
-import { readUpdateStatus, readInstallRecord, runClaudeBuild, createUpdater } from './updates.mjs';
+import { readUpdateStatus, readInstallRecord, runClaudeBuild, createUpdater, createRun } from './updates.mjs';
 
 import { readStatus } from './limits.mjs';
 import { sessionViewRoutes } from './sessionviewroutes.mjs';
@@ -207,10 +208,11 @@ export function assemble({ stateDir = defaultStateDir() } = {}) {
   // The Claude layer's update: one setup run per workstation, its sudo through Claudar's askpass.
   const updateStatus = readUpdateStatus({ readInstalled: readInstallRecord(homedir()), runEngine: runClaudeBuild });
   const composeDir = process.env.CLAUDAR_COMPOSE_DIR || profile().layerUpdate?.composeDir || null;
+  const askpass = join(homedir(), '.local', 'bin', 'claudar-askpass');
   const updater = createUpdater({
     spawn,
     composeDir,
-    askpass: join(homedir(), '.local', 'bin', 'claudar-askpass'),
+    askpass,
     // Every open page re-reads the layer, Claude Code and the mods the moment a run starts or ends.
     onChange: async () => {
       if (updater.state().state !== 'running') await updateStatus.read({ force: true }).catch(() => {});
@@ -516,11 +518,13 @@ export function assemble({ stateDir = defaultStateDir() } = {}) {
     ...updateRoutes({ composeDir, secrets, updateStatus, updater, selfUpdate }),
   };
 
+  const sessionsDir = join(homedir(), '.claude', 'sessions');
+  const startedRows = () => { const starts = sessionStarts(sessionsDir); return allRows().map((r) => ({ ...r, startedAt: starts.get(r.sessionId) ?? null })); };
   const contextFor = (id) => {
     const dataDir = join(stateDir, 'addons', id);
     mkdirSync(dataDir, { recursive: true, mode: 0o700 });
     return {
-      rows: () => allRows(),
+      rows: startedRows,
       session: (sessionId) => hub.session(sessionId) ?? null,
       transcriptLines: (sessionId) => { const path = hub.session(sessionId)?.path; return path ? new Tail(path).read() : []; },
       prompt: (pane, text) => herdr.prompt(pane, text),
@@ -540,6 +544,7 @@ export function assemble({ stateDir = defaultStateDir() } = {}) {
       journalDir: join(homedir(), '.local', 'state', 'claudar'),
       config: profile().addons?.[id] ?? {},
       dataDir,
+      createRun: ({ command, cwd, onChange = () => {} }) => createRun({ spawn, command, cwd, askpass, onChange: () => { onChange(); broadcast('updates', {}); } }),
       broadcast: (event, data) => broadcast('addon', { id, event, data }),
     };
   };
@@ -549,7 +554,7 @@ export function assemble({ stateDir = defaultStateDir() } = {}) {
   Object.assign(routes, appearanceRoute({ state, save: persist, share: shareAppearance }));
   const loopWatch = createLoopWatch();
   loopWatch.start();
-  server = createServer({ loopWatch, hub, herdr, state, saveState: persist, shareAppearance, journal: createJournal(), pageHtml, extensionId: EXTENSION_ID, routes, images, files, outbox, skillsOf, catalog, installed: () => installedAddons, access: process.env.CLAUDAR_OPEN_PAGE === '1' ? null : createAccess({ stateDir, secret: state.secret }) });
+  server = createServer({ loopWatch, hub, herdr, state, saveState: persist, shareAppearance, journal: createJournal(), pageHtml, extensionId: EXTENSION_ID, routes, images, files, outbox, skillsOf, catalog, installed: () => installedAddons, staleSessions: async () => mergeReasons(await hooks('outdatedSessions', startedRows())), access: process.env.CLAUDAR_OPEN_PAGE === '1' ? null : createAccess({ stateDir, secret: state.secret }) });
 
   function start() {
     hub.start();

@@ -128,3 +128,18 @@ test('linkFor is passed on, and one that throws answers null', async () => {
   assert.equal((await load(() => { throw new Error('x'); })).linkFor('https://a.example'), null);
   assert.equal((await load(undefined)).linkFor, undefined);
 });
+
+test('the footer functions are passed on, and one that throws says nothing', async () => {
+  const load = async (made) => (await loadInstalledAddons(catalog(), { context: context(), importer: async () => ({ default: () => ({ render: () => null, ...made }) }) }))[0];
+  const good = await load({ sessionLine: () => ({ chips: [] }), coversNotice: (text) => text === 'mine' });
+  assert.deepEqual([good.sessionLine(), good.coversNotice('mine'), good.coversNotice('x')], [{ chips: [] }, true, false]);
+  const none = await load({});
+  assert.deepEqual([none.sessionLine, none.coversNotice], [undefined, undefined]);
+  const boom = () => { throw new Error('boom'); };
+  const { error } = console;
+  console.error = () => {};
+  try {
+    const bad = await load({ sessionLine: boom, coversNotice: boom });
+    assert.deepEqual([bad.sessionLine(), bad.coversNotice('x')], [null, false]);
+  } finally { console.error = error; }
+});

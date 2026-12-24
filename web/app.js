@@ -38,7 +38,8 @@ import { installTooltips } from './tooltips.js';
 import { maybeStartTour } from './tour.js';
 import { maybeWelcome } from './welcome.js';
 import { startTabCounts } from './tabcounts.js';
-import { startUpdates, setSessionNotice, setClaudeVersion, refreshUpdates } from './updates.js';
+import { startUpdates, setSessionNotice, setClaudeVersion, refreshUpdates, setFooterAddons, renderFooter } from './updates.js';
+import { isNoticeCovered } from './sessionline.js';
 import { startSelfUpdate } from './selfupdate.js';
 import { installTranslation, addDictionary, LANGUAGES, currentLanguage, uiLocale } from './i18n.js';
 import { EN } from './i18n-en.js';
@@ -115,7 +116,7 @@ async function refreshModStatus() {
   setClaudeVersion(version.ok ? version.data : null);
   // The layer line above already says these two, with its buttons.
   const pieces = lines.flatMap((l) => l.text.split(' · ').map((text) => ({ mod: l.mod, text })))
-    .filter((l) => !/Setup en retard/.test(l.text) && !(notice.isStale && /\/relaunch/.test(l.text)));
+    .filter((l) => !isNoticeCovered(installedPage, isAddonOn, l.text) && !/Setup en retard/.test(l.text) && !(notice.isStale && /\/relaunch/.test(l.text)));
   box.hidden = !pieces.length;
   box.replaceChildren(...pieces.map((l) => el('div', {}, el('span', { 'aria-hidden': 'true' }, '⚠'), el('b', {}, `${l.mod} :`), el('span', {}, ...l.text.split(/(\/relaunch|bash \S+)/).map((part, i) => (i % 2 ? el('code', {}, part) : part))))));
 }
@@ -481,7 +482,7 @@ const addonServices = {
   openSettings: (section) => openSettings(null, section),
   viewId: () => (S.session?.sessionId?.includes(':') ? S.session.sessionId : S.selected),
   uiLocale,
-  rerender: () => renderAddons(),
+  rerender: () => { renderAddons(); renderFooter(); },
   toast,
   markdown,
   formatTokens,
@@ -521,6 +522,7 @@ async function loadAddons(layout) {
   const installed = await loadInstalledAddons(res.data, { context: { el, call: (method, path, body) => call(method, path, body), bus: addonBus, services: addonServices } });
   addInstalledAddons(installed);
   installedPage = installed;
+  setFooterAddons(() => installedPage);
   document.getElementById('addon-top')?.replaceChildren(...installed.map((a) => a.topControl?.()).filter(Boolean));
   S.catalog = res.data;
   return installed.filter((a) => !layout?.places?.[a.key]).map((a) => a.key);
@@ -590,7 +592,7 @@ async function boot() {
     applyTheme(S.theme);
     S.outbox = state.data.outbox ?? {};
     setProfile(state.data.profile);
-    if (webProfile().has.layerUpdate) startUpdates();
+    startUpdates({ hasLayerUpdate: webProfile().has.layerUpdate });
     startSelfUpdate();
     if (state.data.selected) S.selected = state.data.selected;
   }

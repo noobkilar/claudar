@@ -39,7 +39,11 @@ export function readUpdateStatus({ readInstalled, runEngine, now = Date.now }) {
   };
 }
 
-export function createUpdater({ spawn, composeDir, askpass, env = process.env, onChange = () => {} }) {
+export const createUpdater = ({ composeDir, ...rest }) => createRun({ ...rest, command: ['bash', 'scripts/setup.sh', '--yes'], cwd: composeDir });
+
+// One command at a time, its log kept, its sudo asked in the page through `askpass`. No shell.
+export function createRun({ spawn, command, cwd, askpass, env = process.env, onChange = () => {} }) {
+  const [file, ...args] = command;
   let lines = [];
   let total = 0;
   let run = { state: 'idle', startedAt: null, endedAt: null, exitCode: null, lastError: null };
@@ -70,7 +74,7 @@ export function createUpdater({ spawn, composeDir, askpass, env = process.env, o
       run = { state: 'running', startedAt: new Date().toISOString(), endedAt: null, exitCode: null, lastError: null };
       let child;
       try {
-        child = spawn('bash', ['scripts/setup.sh', '--yes'], { cwd: composeDir, env: { ...env, SUDO_ASKPASS: askpass }, stdio: ['ignore', 'pipe', 'pipe'] });
+        child = spawn(file, args, { cwd, env: { ...env, SUDO_ASKPASS: askpass }, stdio: ['ignore', 'pipe', 'pipe'] });
       } catch (err) {
         run = { ...run, state: 'failed', endedAt: new Date().toISOString(), lastError: String(err?.message ?? err) };
         onChange();
