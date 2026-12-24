@@ -332,7 +332,7 @@ export const EN_SCANNED = {
   "Le label Docker qui porte le numéro. Vide : slot.": "The Docker label that carries the number. Empty: slot.",
   "Variable des dépôts": "Repos variable",
   "La variable qui donne le dossier des projets à la commande slots.": "The variable that gives the projects folder to the slots command.",
-  "Mise à jour de la couche : installe l’addon « Couche Claude »": "Layer update: install the “Couche Claude” addon",
+  "Mise à jour de la couche : installe l’addon « Couche Claude »": "Layer update: install the “Claude layer” addon",
   "Le réglage « Mise à jour de la couche locale » ne sert plus : l’addon le remplace. Réglages › Addons": "The “Local layer update” setting is no longer used: the addon replaces it. Settings › Addons",
   "Dossier des verrous de tests": "Test locks folder",
   "Le nom d’un dossier temporaire où les tests e2e posent un verrou.": "The name of a temporary folder where e2e tests put a lock.",

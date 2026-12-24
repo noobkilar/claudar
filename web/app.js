@@ -590,7 +590,7 @@ async function boot() {
     applyTheme(S.theme);
     S.outbox = state.data.outbox ?? {};
     setProfile(state.data.profile);
-    startUpdates({ hasOldSetting: webProfile().has.layerUpdate });
+    startUpdates({ hasOldSetting: webProfile().has.oldLayerUpdate });
     startSelfUpdate();
     if (state.data.selected) S.selected = state.data.selected;
   }

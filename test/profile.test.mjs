@@ -8,7 +8,7 @@ test('no profile file means every integration off and the repos under ~/projects
   const p = parseProfile('');
   assert.equal(p.workspace, `${homedir()}/projects`);
   assert.deepEqual(p.worktreeRoots, [`${homedir()}/projects`]);
-  assert.deepEqual(publicProfile(p).has, { tickets: false, layerUpdate: false, slots: false });
+  assert.deepEqual(publicProfile(p).has, { tickets: false, oldLayerUpdate: false, slots: false });
   assert.equal(publicProfile(p).startRepo, null);
 });
 
@@ -19,6 +19,12 @@ test('a profile keeps its known keys, expands ~ everywhere and drops what it doe
   assert.equal('surprise' in p, false);
   assert.equal(publicProfile(p).has.tickets, true);
   assert.equal('tokenFile' in publicProfile(p), false);
+});
+
+test('the layer setting of an older Claudar is reported to the page, and not kept', () => {
+  const p = parseProfile(JSON.stringify({ layerUpdate: { composeDir: '~/compose' } }));
+  assert.equal('layerUpdate' in p, false);
+  assert.equal(publicProfile(p).has.oldLayerUpdate, true);
 });
 
 test('the missions of a profile are kept, none by default', () => {
