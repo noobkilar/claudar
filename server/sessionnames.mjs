@@ -16,6 +16,11 @@ export function sessionFiles(dir) {
   });
 }
 
+// When each live session's Claude process started, by session id.
+export function sessionStarts(dir) {
+  return new Map(sessionFiles(dir).filter((s) => Number.isFinite(s.startedAt)).map((s) => [s.sessionId, new Date(s.startedAt).toISOString()]));
+}
+
 export function sessionNames(dir) {
   return new Map(sessionFiles(dir).filter((s) => typeof s.name === 'string' && s.name).map((s) => [s.sessionId, s.name]));
 }

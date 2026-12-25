@@ -72,6 +72,8 @@ export async function loadInstalledAddons(catalog, { importer = importInstalled,
       menuItems: safely(made?.menuItems, []),
       topControl: safely(made?.topControl, null),
       linkFor: safely(made?.linkFor, null),
+      sessionLine: safely(made?.sessionLine, null),
+      coversNotice: safely(made?.coversNotice, false),
       isLive: Boolean(made?.live),
       render: () => {
         if (!made) return failed(failure ?? 'relance Claudar pour charger son module serveur');

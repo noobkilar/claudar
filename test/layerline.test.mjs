@@ -136,3 +136,9 @@ test('addons switched on since the session opened are named, with the relaunch b
   assert.equal(v.button.action, 'relaunch');
   assert.equal(view({ inactive: [] }), null);
 });
+
+test('a session stale for a reason an addon gave says what changed', () => {
+  const v = view({ notice: { isStale: true, sessionBuild: null, reason: 'web, global' } });
+  assert.equal(v.text.text, 'Ouverte avant un changement : web, global');
+  assert.equal(v.button.action, 'relaunch');
+});

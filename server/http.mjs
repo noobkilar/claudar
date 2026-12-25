@@ -22,6 +22,7 @@ import { draftOf, suggestionOf } from './suggestion.mjs';
 import { resolveDraft } from './draft.mjs';
 import { profile, publicProfile } from './profile.mjs';
 import { webFile } from './installed.mjs';
+import { sessionBuilds } from './outdated.mjs';
 import { cleanTheme } from './theme.mjs';
 
 export class BadRequest extends Error {
@@ -122,7 +123,7 @@ function cleanLayout(raw) {
 
 const SCREEN_KEYS = new Set(['Up', 'Down', 'Left', 'Right', 'Enter', 'Escape', 'Tab', 'Shift+Tab', 'Space', 'Backspace', 'PageUp', 'PageDown', 'Home', 'End']);
 
-export function createServer({ hub, herdr, state, saveState, pageHtml, extensionId, routes = {}, onSelect = () => {}, images = null, files = null, outbox = null, skillsOf = () => [], catalog = null, installed = () => [], access = null, shareAppearance = () => {}, journal = null, loopWatch = null }) {
+export function createServer({ hub, herdr, state, saveState, pageHtml, extensionId, routes = {}, onSelect = () => {}, images = null, files = null, outbox = null, skillsOf = () => [], catalog = null, installed = () => [], access = null, shareAppearance = () => {}, journal = null, loopWatch = null, staleSessions = async () => null }) {
   const clients = new Set();
   let server;
   const claudeVersions = createClaudeVersions({ herdr });
@@ -263,12 +264,13 @@ export function createServer({ hub, herdr, state, saveState, pageHtml, extension
     'GET /claude-version': async ({ url }) => ({ json: await claudeVersions.of(requirePane(url.searchParams.get('pane'))) }),
     // Each followed session's layer build and Claude Code, for « Relancer tout ».
     'GET /sessions/builds': async () => {
-      const panes = hub.rows().attended.map((r) => r.pane).filter(Boolean);
-      const entries = await Promise.all(panes.map(async (pane) => {
-        const [screen, claude] = await Promise.all([herdr.read(pane, { source: 'visible' }).catch(() => ''), claudeVersions.of(pane).catch(() => null)]);
-        return [pane, { isLayerStale: relaunchNoticeOf(modStatusLines(screen)).isStale, isClaudeOutdated: Boolean(claude?.isOutdated) }];
-      }));
-      return { json: Object.fromEntries(entries) };
+      const json = await sessionBuilds({
+        rows: hub.rows().attended,
+        staleByHook: await staleSessions(),
+        readNotice: async (pane) => relaunchNoticeOf(modStatusLines(await herdr.read(pane, { source: 'visible' }).catch(() => ''))).isStale,
+        claudeOf: (pane) => claudeVersions.of(pane).catch(() => null),
+      });
+      return { json };
     },
     'GET /modstatus': async ({ url }) => ({ json: { lines: modStatusLines(await herdr.read(requirePane(url.searchParams.get('pane')), { source: 'visible' })) } }),
     'POST /remote': async ({ body }) => {

@@ -80,6 +80,8 @@ export default function register(claudar) {
     menuItems() {},         // optional: [{ label, glyph, onclick }]
     topControl() {},        // optional: a node for the page header, beside the settings button; called once
     linkFor(url) { return null; }, // optional: another address for a link of the conversation, see below
+    sessionLine() { return null; },         // optional: what to say in the session footer, see below
+    coversNotice(text) { return false; },   // optional: a terminal notice you already say, see below
     live: true,             // optional: redrawn in place, scroll kept, when entries or the limits arrive
   };
 }
@@ -120,6 +122,23 @@ addon is on. Return the http(s) address to open in a new tab instead, or `null` 
 yours: name exactly what you take. The first addon that answers wins, and Shift+click always opens the
 original. The link itself is not rewritten, so copying it gives the original address. It must answer at
 once (a promise is ignored). An older Claudar never calls it.
+
+`sessionLine()` puts a line in the footer of the selected session, about how current it is. Return `null`
+for nothing, or:
+
+```js
+{
+  chips: [{ text, tone, title }],  // tone as in ui.chip
+  actions: [node],                 // your buttons, on the right
+  below: node,                     // under the line, for a log
+  holdsRelaunch: false,            // true hides « Relancer », while relaunching would be too early
+}
+```
+
+While an addon that has it is on, Claudar no longer shows its own line about the layer; the version of
+Claude Code, « Relancer » and the sessions left behind stay its own. It is drawn again on `rerender()`
+and must answer at once. `coversNotice(text)` is asked for each notice a mod prints at the bottom of
+the terminal: `true` hides it from the page, because your line already says it. An older Claudar calls neither.
 
 `view()` is the object `GET /session` returned for the selected session, or the subagent's own while
 one is the main view: `sessionId`, `entries`, `usage` (`contextTokens`, `byDay`, `biggest`, `ttl`,
@@ -175,7 +194,7 @@ A route answers `{ status, json }`, `{ text, type }` or nothing (204).
 
 | `claudar.` | |
 |---|---|
-| `rows()`, `session(id)` | the sessions Claudar follows |
+| `rows()`, `session(id)` | the sessions Claudar follows; a row has its `cwd` and `startedAt` (ISO, `null` when not known) |
 | `transcriptLines(id)` | the session's transcript, parsed |
 | `prompt(pane, text)` | types into a session |
 | `config` | your section of the profile: `addons.<id>` |
@@ -183,6 +202,7 @@ A route answers `{ status, json }`, `{ text, type }` or nothing (204).
 | `broadcast(event, data)` | reaches your page module's `on(event, fn)` |
 | `send(id, text)` | types into the session: `{ held: null }` once typed, `{ held }` while it works, `{ held, reason: 'terminal_draft' }` while text waits in its terminal, or `{ error: 'not_live' }` |
 | `worktrees({ force })` | the worktrees and slots Claudar follows |
+| `createRun({ command, cwd, onChange })` | one command, an array and no shell, run once at a time from a click: `{ start(), state(), log(after) }`. A `sudo` in it asks for its password in the page. Test `claudar.createRun` to run on an older Claudar |
 | `ccusage` | `{ state(), refresh({ force }) }`: the figures Claudar reads of ccusage, and a recomputation of them |
 | `draftsDir`, `journalDir` | the drafts folder, Claudar's journal folder |
 | `savedState(key)` | data an addon saved while its code was still Claudar's own; `undefined` for any other |
@@ -205,6 +225,7 @@ addon is on (a hook that throws is logged and skipped).
 | `closeCheck(row)` | before the close check is sent: returns the messages to list in it (strings) |
 | `closed(row)` | the tab closed after a close check |
 | `closeCancelled(sessionId)` | the close check was cancelled or the tab closed without one |
+| `outdatedSessions(rows)` | asked which sessions opened before something they load has changed: `{ [sessionId]: 'what changed' }`, or nothing when you cannot tell. An answer, even empty, replaces what Claudar reads in the terminal |
 | `cleared({ from, to })` | `/clear` moved a session from the ids in `from` to `to` |
 
 `activate` runs when the addon is switched on and `stop` when it is switched off, any number of

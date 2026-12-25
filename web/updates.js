@@ -1,4 +1,5 @@
-import { el, api, toast, S } from './api.js';
+import { el, api, toast, S, isAddonOn } from './api.js';
+import { footerOf } from './sessionline.js';
 import { hasWorkingChild } from './orchestrator.js';
 import { layerLineOf, ansiNodes, relaunchTargetsOf, lineCount } from './format.js';
 import { readerShell } from './conversation.js';
@@ -17,6 +18,8 @@ let luSession = { row: null, notice: { isStale: false, sessionBuild: null } };
 let luClaude = null;
 let luBuilds = {};
 let isBulkArmed = false;
+let hasLayerUpdate = false;
+let footerAddons = () => [];
 let bulkTimer = null;
 
 // The selected session's Claude Code against the newest installed, from GET /claude-version.
@@ -30,7 +33,13 @@ export function setSessionNotice(row, notice) {
   luRender();
 }
 
-export function startUpdates() {
+export const setFooterAddons = (read) => { footerAddons = read; };
+export const renderFooter = () => luRender();
+const hasFooterAddon = () => footerAddons().some((a) => a.sessionLine && isAddonOn(a.key));
+
+// Without the profile's layer nor an addon for the footer, nothing is asked until one is switched on.
+export function startUpdates(options) {
+  hasLayerUpdate = Boolean(options.hasLayerUpdate);
   luPoll();
 }
 
@@ -39,9 +48,10 @@ export const refreshUpdates = () => luPoll();
 
 async function luPoll() {
   clearTimeout(luTimer);
-  const res = await api.updates().catch(() => null);
+  const isAddon = hasFooterAddon();
+  const res = hasLayerUpdate && !isAddon ? await api.updates().catch(() => null) : null;
   if (res?.ok) luStatus = res.data;
-  if (luStatus?.run?.state !== 'running') {
+  if ((hasLayerUpdate || isAddon) && luStatus?.run?.state !== 'running') {
     const builds = await api.sessionBuilds().catch(() => null);
     if (builds?.ok) luBuilds = builds.data;
   }
@@ -83,22 +93,30 @@ function luRender() {
   const box = document.getElementById('layer-update');
   if (!box) return;
   const row = luSession.row;
-  const targets = (luStatus?.behindCount ?? 0) > 0 || luStatus?.run?.state === 'running' ? [] : relaunchTargetsOf(S.rows?.attended, luBuilds, hasWorkingChild);
+  // An addon that draws the footer speaks for the layer: Claudar's own line keeps the rest.
+  const footer = footerOf(footerAddons(), isAddonOn);
+  const status = footer.hasLine ? null : luStatus;
+  const reason = luBuilds[row?.pane]?.reason ?? null;
+  const notice = footer.hasLine ? { isStale: Boolean(reason), sessionBuild: null, reason } : luSession.notice;
+  const targets = footer.holdsRelaunch || (status?.behindCount ?? 0) > 0 || status?.run?.state === 'running' ? [] : relaunchTargetsOf(S.rows?.attended, luBuilds, hasWorkingChild);
   const others = targets.filter((r) => r.sessionId !== row?.sessionId);
-  let view = layerLineOf({ status: luStatus, notice: luSession.notice, claude: luClaude, row, isLogOpen: isLuLogOpen, inactive: (row?.inactiveAddons ?? []).map(addonLabelOf) });
+  let view = layerLineOf({ status, notice, claude: luClaude, row, isLogOpen: isLuLogOpen, inactive: (row?.inactiveAddons ?? []).map(addonLabelOf) });
   // This session is current but others are not: the line still offers to relaunch them.
   if (!view && others.length) view = { chips: [{ key: 'others', text: others.length > 1 ? `${others.length} sessions ouvertes avant la mise à jour` : '1 session ouverte avant la mise à jour', title: others.map((r) => r.title).filter(Boolean).join('\n') }], text: null, button: null, hasLogToggle: false };
-  box.hidden = !view;
-  if (!view) return box.replaceChildren();
-  const button = !view.button ? ''
+  const isAddonSilent = !footer.chips.length && !footer.actions.length && !footer.below.length;
+  box.hidden = !view && isAddonSilent;
+  if (box.hidden) return box.replaceChildren();
+  view ??= { chips: [], text: null, button: null, hasLogToggle: false };
+  const button = !view.button || footer.holdsRelaunch ? ''
     : view.button.action === 'relaunch' ? (row?.pane ? luRelaunchButton(row) : '')
     : uiButton(view.button.action === 'retry' ? 'Réessayer' : 'Mettre à jour', { tone: 'primary', size: 'sm', title: view.button.title, disabled: view.button.isDisabled || null, onclick: luRun });
   const log = isLuLogOpen ? el('pre', { class: 'lu-log' }, ...(luLogLines.length ? luLogNodes(luLogLines) : ['…'])) : '';
   box.replaceChildren(el('div', { class: 'lu-line' },
+    ...footer.chips.map((c) => uiChip(c.text, { tone: c.tone, class: 'lu-chip-text', title: c.title })),
     ...view.chips.map((c) => uiChip(c.text, { tone: 'warn', class: 'lu-chip-text', title: c.title })),
     view.text ? uiChip(view.text.text, { tone: { running: 'info', failed: 'danger', success: 'ok' }[view.text.tone] ?? 'warn', class: 'lu-chip-text', title: view.text.title }) : '',
     view.hasLogToggle ? luLogToggle() : '',
-    el('span', { class: 'lu-actions' }, view.button && view.button.action !== 'relaunch' ? luScriptButton() : '', targets.length > 1 || others.length ? luBulkButton(targets) : '', button)), log);
+    el('span', { class: 'lu-actions' }, ...footer.actions, view.button && view.button.action !== 'relaunch' ? luScriptButton() : '', targets.length > 1 || others.length ? luBulkButton(targets) : '', button)), log, ...footer.below);
   if (log) log.scrollTop = log.scrollHeight;
 }
 

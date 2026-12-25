@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
 import { PassThrough } from 'node:stream';
-import { behindCountOf, readUpdateStatus, createUpdater } from '../server/updates.mjs';
+import { behindCountOf, readUpdateStatus, createUpdater, createRun } from '../server/updates.mjs';
 
 test('due only when the latest build is ahead of the installed one', () => {
   assert.equal(behindCountOf({ seq: 133 }, { seq: 139 }), 6);
@@ -88,4 +88,15 @@ test('a relaunch notice says the session is stale, and on which build it runs', 
   assert.deepEqual(relaunchNoticeOf([{ mod: 'layer-build', text: "api : la couche Claude a changé depuis l'ouverture (1.3.0 → 1.6.0) : tape /relaunch." }]), { isStale: true, sessionBuild: '1.3.0' });
   assert.deepEqual(relaunchNoticeOf([{ mod: 'layer-build', text: 'Couche Claude en retard : bash acme/scripts/setup.sh' }]), { isStale: false, sessionBuild: null });
   assert.deepEqual(relaunchNoticeOf([]), { isStale: false, sessionBuild: null });
+});
+
+test('a run takes any command, without a shell, and tells when it starts and ends', () => {
+  const { spawn, calls } = fakeSpawn();
+  let changes = 0;
+  const run = createRun({ spawn, command: ['git', 'pull', '--ff-only', 'a b; rm x'], cwd: '/repo', askpass: '/a', env: { X: '1' }, onChange: () => changes++ });
+  run.start();
+  assert.deepEqual([calls[0].cmd, calls[0].args, calls[0].opts.cwd, calls[0].opts.shell], ['git', ['pull', '--ff-only', 'a b; rm x'], '/repo', undefined]);
+  assert.deepEqual(calls[0].opts.env, { X: '1', SUDO_ASKPASS: '/a' });
+  calls[0].child.emit('close', 1);
+  assert.deepEqual([run.state().state, run.state().exitCode, changes >= 2], ['failed', 1, true]);
 });
