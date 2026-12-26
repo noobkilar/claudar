@@ -3,7 +3,7 @@
 # units carry one written from that shell. Uses the installer's is_wsl.
 
 # What the services, and the sessions started under them, run by name.
-SERVICE_TOOLS="node claude herdr git gh glab jq tmux python3 ccusage spec-tracker claude-build rtk parecord pw-record zenity"
+SERVICE_TOOLS="node claude herdr git gh glab jq tmux python3 ccusage spec-tracker rtk parecord pw-record zenity"
 
 has_service_tool() {
   local tool

@@ -51,9 +51,6 @@ export const PROFILE_FIELDS = [
     { key: 'command', type: 'text', label: 'Commande de l’écran entier', help: 'Sans shell. {dir} vaut le dossier où écrire le PNG. Vide : cosmic-screenshot.' },
     { key: 'regionCommand', type: 'text', label: 'Commande d’une zone', help: 'Elle fait dessiner la zone puis écrit le PNG dans {dir}. Vide : cosmic-screenshot.' },
   ] },
-  { key: 'layerUpdate', group: 'tools', type: 'object', label: 'Mise à jour de la couche locale', help: 'Le bouton de mise à jour de la barre du haut.', fields: [
-    { key: 'composeDir', type: 'path', label: 'Dossier Docker Compose', help: 'Le dossier du fichier compose.' },
-  ] },
   { key: 'addons', group: 'other', type: 'sections', label: 'Réglages des addons installés', help: 'En JSON : l’identifiant de l’addon, puis ses réglages.' },
   { key: 'e2eLockDir', group: 'other', type: 'text', label: 'Dossier des verrous de tests', help: 'Le nom d’un dossier temporaire où les tests e2e posent un verrou.' },
   { key: 'flows', group: 'other', type: 'map', label: 'Flux de livraison', help: 'En JSON : le nom du dossier d’un dépôt, puis un fichier de ~/.config/claudar/flows/.' },

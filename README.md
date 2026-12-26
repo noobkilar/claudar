@@ -161,7 +161,6 @@ editable in « Réglages › Profil »; a change applies when Claudar restarts.
 | `browser` | `{ base, storybook }`: what `claudar-open` (the Browser addon) resolves a path or a story against |
 | `apis` | `{ default, list }`: the APIs and identities of the API addon (`claudar-api`); without any, only a full localhost URL is sent |
 | `e2eLockDir` | the temporary folder where end-to-end tests put their locks |
-| `layerUpdate` | `{ composeDir }`: the Claude layer update button |
 | `handoffDir` | where the smart autocompact writes its handoff notes |
 | `autoCompactWindow` | Claude Code's autocompact window for the sessions Claudar starts or resumes, in tokens (default 1000000) |
 | `orchestratorModel` | the orchestrator's model (default `sonnet`) |

@@ -1011,44 +1011,17 @@ export function taskStartPrefill(task, { isOrchestrator = false, language = 'fr'
   return { title: task.title.slice(0, 60), repo: task.repo, todo: task.id, prompt, ...(isOrchestrator && { isOrchestrator }) };
 }
 
-// A layer-build mod's « tape /relaunch » notices: this session runs an older build than the workstation.
-export function relaunchNoticeOf(lines) {
-  const text = (lines ?? []).map((l) => l.text).find((t) => /\/relaunch/.test(t) && !/git merge/.test(t)) ?? null;
-  if (!text) return { isStale: false, sessionBuild: null };
-  const build = /tourne sur le build (\S+?),/.exec(text)?.[1] ?? /\((\S+) →/.exec(text)?.[1] ?? null;
-  return { isStale: true, sessionBuild: build };
-}
-
-// The session footer's build line, as data: the layer and this session's Claude Code, what is
-// happening to the update, and the one button that fixes it. null when there is nothing to say.
-const LU_ERROR_MAX = 100;
-export function layerLineOf({ status, notice, claude, row, isLogOpen, inactive = [] }) {
-  const run = status?.run ?? { state: 'idle', lineCount: 0 };
-  const behind = status?.behindCount ?? 0;
-  const hasLog = (run.lineCount ?? 0) > 0;
-  const hasPane = Boolean(row?.pane);
+// The session footer's own line, as data: what this session opened with and no longer matches, and « Relancer ».
+// null when there is nothing to say.
+export function layerLineOf({ reason = null, claude, row, inactive = [], needsAddon = false }) {
   const chips = [];
-  if (behind > 0) chips.push({ key: 'layer', text: `Couche Claude : ${behind} build${behind > 1 ? 's' : ''} en retard`, title: status.installed?.build && status.latest?.build ? `Installée ${status.installed.build}, main au ${status.latest.build}` : '' });
-  if (hasPane && claude?.isOutdated && claude.running && claude.newest) chips.push({ key: 'claude', text: `Claude Code : ${claude.running} → ${claude.newest}`, title: `Cette session tourne sur Claude Code ${claude.running}, le poste a ${claude.newest}` });
-  if (hasPane && inactive.length) chips.push({ key: 'addons', text: `Pas actif dans cette session : ${inactive.join(', ')}`, title: 'Ces addons ont été activés après l’ouverture de la session : leurs règles et leurs skills ne lui sont pas donnés avant une relance' });
-  const update = { action: 'update', isDisabled: false, title: 'Lance bash scripts/setup.sh --yes dans le dossier Compose du profil, sur ce poste ; le mot de passe sudo est demandé ici' };
-  if (run.state === 'running') {
-    return { chips: [], text: { text: 'Mise à jour en cours…', tone: 'running', title: '' }, button: { ...update, isDisabled: true }, hasLogToggle: true };
-  }
-  if (run.state === 'failed' && behind > 0) {
-    const error = String(run.lastError ?? '').trim().split('\n').at(-1);
-    const text = error
-      ? `Mise à jour échouée : ${error.length > LU_ERROR_MAX ? `${error.slice(0, LU_ERROR_MAX - 1)}…` : error}`
-      : Number.isFinite(run.exitCode) ? `Mise à jour échouée (code ${run.exitCode})` : 'Mise à jour échouée';
-    return { chips: [], text: { text, tone: 'failed', title: run.lastError ?? '' }, button: { action: 'retry', isDisabled: false, title: update.title }, hasLogToggle: hasLog };
-  }
-  if (behind > 0) return { chips, text: null, button: update, hasLogToggle: hasLog };
-  const staleText = hasPane && notice?.isStale ? (notice.reason ? `Ouverte avant un changement : ${notice.reason}` : notice.sessionBuild && status?.installed?.build ? `Ouverte avant la mise à jour (${notice.sessionBuild} → ${status.installed.build})` : 'Ouverte avant la mise à jour') : null;
-  if (staleText || chips.length) {
-    return { chips, text: staleText ? { text: staleText, tone: 'warning', title: 'Une session charge la couche Claude à son ouverture : seule une relance lui donne celle du poste' } : null, button: { action: 'relaunch', isDisabled: false, title: '' }, hasLogToggle: hasLog };
-  }
-  if (isLogOpen && hasLog) return { chips: [], text: { text: 'Mise à jour terminée', tone: 'success', title: '' }, button: null, hasLogToggle: true };
-  return null;
+  if (needsAddon) chips.push({ key: 'moved', text: 'Mise à jour de la couche : installe l’addon « Couche Claude »', title: 'Le réglage « Mise à jour de la couche locale » ne sert plus : l’addon le remplace. Réglages › Addons' });
+  if (!row?.pane) return chips.length ? { chips, text: null, canRelaunch: false } : null;
+  if (claude?.isOutdated && claude.running && claude.newest) chips.push({ key: 'claude', text: `Claude Code : ${claude.running} → ${claude.newest}`, title: `Cette session tourne sur Claude Code ${claude.running}, le poste a ${claude.newest}` });
+  if (inactive.length) chips.push({ key: 'addons', text: `Pas actif dans cette session : ${inactive.join(', ')}`, title: 'Ces addons ont été activés après l’ouverture de la session : leurs règles et leurs skills ne lui sont pas donnés avant une relance' });
+  const text = reason ? { text: `Ouverte avant un changement : ${reason}`, title: 'Une session charge la couche Claude à son ouverture : seule une relance lui donne celle du poste' } : null;
+  const canRelaunch = Boolean(text) || chips.some((chip) => chip.key !== 'moved');
+  return canRelaunch || chips.length ? { chips, text, canRelaunch } : null;
 }
 
 // The followed sessions « Relancer tout » reopens: at rest, behind on the layer or on Claude Code,

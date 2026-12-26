@@ -21,10 +21,6 @@ export async function call(method, path, body, { signal = method === 'GET' ? Abo
 export const api = {
   state: () => call('GET', '/state'),
   secrets: () => call('GET', '/secrets'),
-  updates: () => call('GET', '/updates'),
-  updatesRun: () => call('POST', '/updates/run'),
-  updatesLog: (after) => call('GET', `/updates/log?after=${after}`),
-  updatesScript: () => call('GET', '/updates/script'),
   selfUpdate: (isCheck = false) => call('GET', `/claudar/update${isCheck ? '?check=1' : ''}`),
   selfUpdateRun: () => call('POST', '/claudar/update/run'),
   selfUpdateLog: (after) => call('GET', `/claudar/update/log?after=${after}`),

@@ -20,7 +20,6 @@ export const DEFAULT_PROFILE = Object.freeze({
   gitlab: null,
   github: null,
   slots: null,
-  layerUpdate: null,
   e2eLockDir: null,
   apis: null,
   browser: null,
@@ -48,7 +47,9 @@ export function parseProfile(text) {
   const raw = text ? JSON.parse(text) : {};
   const known = Object.fromEntries(Object.keys(DEFAULT_PROFILE).filter((k) => k in raw).map((k) => [k, raw[k]]));
   const merged = expandAll({ ...DEFAULT_PROFILE, ...known });
-  return { ...merged, worktreeRoots: merged.worktreeRoots ?? [merged.workspace], apis: withQa(merged.apis, merged.workspace) };
+  // A setting of an older Claudar: the page names the addon that replaced it.
+  const hasOldLayerUpdate = Boolean(raw.layerUpdate?.composeDir);
+  return { ...merged, hasOldLayerUpdate, worktreeRoots: merged.worktreeRoots ?? [merged.workspace], apis: withQa(merged.apis, merged.workspace) };
 }
 
 // `<qa>` names the qa checkout inside the workspace, or beside it, for commands an API's identities run.
@@ -120,7 +121,7 @@ export function publicProfile(p = profile()) {
     github: p.github ?? null,
     has: {
       tickets: ticketSourcesOf(p).length > 0,
-      layerUpdate: Boolean(p.layerUpdate?.composeDir),
+      oldLayerUpdate: p.hasOldLayerUpdate,
       slots: Boolean(p.slots),
     },
   };

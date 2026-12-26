@@ -71,7 +71,7 @@ import { createCloseWatch } from './closewatch.mjs';
 import { createTests } from './tests.mjs';
 import { createSecrets } from './secrets.mjs';
 import { spawn } from 'node:child_process';
-import { readUpdateStatus, readInstallRecord, runClaudeBuild, createUpdater, createRun } from './updates.mjs';
+import { createRun } from './run.mjs';
 
 import { readStatus } from './limits.mjs';
 import { sessionViewRoutes } from './sessionviewroutes.mjs';
@@ -208,20 +208,7 @@ export function assemble({ stateDir = defaultStateDir() } = {}) {
   const secrets = createSecrets({ home: homedir(), broadcast });
   const uiCarry = createUiCarry({ stateDir });
   const boards = createBoards({ stateDir });
-  // The Claude layer's update: one setup run per workstation, its sudo through Claudar's askpass.
-  const updateStatus = readUpdateStatus({ readInstalled: readInstallRecord(homedir()), runEngine: runClaudeBuild });
-  const composeDir = process.env.CLAUDAR_COMPOSE_DIR || profile().layerUpdate?.composeDir || null;
   const askpass = join(homedir(), '.local', 'bin', 'claudar-askpass');
-  const updater = createUpdater({
-    spawn,
-    composeDir,
-    askpass,
-    // Every open page re-reads the layer, Claude Code and the mods the moment a run starts or ends.
-    onChange: async () => {
-      if (updater.state().state !== 'running') await updateStatus.read({ force: true }).catch(() => {});
-      broadcast('updates', { run: updater.state() });
-    },
-  });
   const selfUpdate = createSelfUpdate({ dir: join(here, '..'), stateDir });
   const watcher = createBlockedWatcher({ hub, herdr, broadcast });
 
@@ -518,7 +505,7 @@ export function assemble({ stateDir = defaultStateDir() } = {}) {
     ...heldRoutes({ allRows, herdr, hub, orchestrator }),
     ...spaceRoutes({ allRows, held: () => hub.held(), herdr, kept: keptSpaces, home: homedir(), startFolder: projectsHome, trustFolder: folderTrust.trust, changed: () => broadcast('rows', hub.present(hub.rows())) }),
     ...voiceRoutes({ dictation, openTrustTab: () => launcher.openClaude(voiceDir, 'Dictée') }),
-    ...updateRoutes({ composeDir, secrets, updateStatus, updater, selfUpdate }),
+    ...updateRoutes({ secrets, selfUpdate }),
   };
 
   const sessionsDir = join(homedir(), '.claude', 'sessions');

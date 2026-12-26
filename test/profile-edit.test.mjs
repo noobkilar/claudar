@@ -47,9 +47,9 @@ test('an empty value removes the key', () => {
 
 test('switching on with no field keeps the integration, null removes it', () => {
   const path = fileWith({});
-  writeProfile({ layerUpdate: {} }, { path });
-  assert.deepEqual(read(path), { layerUpdate: {} });
-  writeProfile({ layerUpdate: null }, { path });
+  writeProfile({ browser: {} }, { path });
+  assert.deepEqual(read(path), { browser: {} });
+  writeProfile({ browser: null }, { path });
   assert.deepEqual(read(path), {});
 });
 
