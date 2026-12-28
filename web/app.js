@@ -26,6 +26,7 @@ import { renderBlocked } from './blocked.js';
 import { renderComposer, focusComposer, pasteIntoComposer, pasteImages, setSuggestion } from './composer.js';
 import { imageFilesOf } from './images.js';
 import { openSettings } from './settings.js';
+import { askForDesktop, desktopState, openSessionNotice, settleNotices, setupNotices, showNotice } from './notices.js';
 import { renderAddons, renderLiveAddons, renderStatsOnly, ADDONS, addInstalledAddons } from './addons.js';
 import { loadInstalledAddons, addonEventBus, needsReload } from './installed.js';
 import { setupAddonLinks } from './addonlinks.js';
@@ -251,6 +252,7 @@ function reportLoadFailure({ reason, durationMs, attempt }) {
 
 async function select(sessionId, { focus = true } = {}) {
   leaveSubagent({ isQuiet: true });
+  settleNotices(sessionId);
   // Picking a session leaves the closed one being read.
   if (S.previous?.closedTitle !== undefined) { S.previous = null; renderConversation(); }
   if (S.selected !== sessionId) {
@@ -300,13 +302,13 @@ async function select(sessionId, { focus = true } = {}) {
   renderAddons();
 }
 
-function notifyBlocked(row) {
-  if (!document.hidden || !('Notification' in window) || Notification.permission !== 'granted') return;
-  const n = new Notification('Session bloquée', { body: row.title, tag: `blocked-${row.sessionId}` });
-  n.onclick = () => {
-    window.focus();
-    select(row.sessionId);
-  };
+// What a click on a notification opens: its session, and the addon that sent it.
+async function openAnnounced(notice) {
+  if (notice.addon) {
+    await addonServices.show(notice.addon, notice.sessionId);
+    return addonBus.emit(notice.addon, 'notice', { sessionId: notice.sessionId, data: notice.data });
+  }
+  if (notice.sessionId) openSessionNotice(notice, { select });
 }
 
 // What this window keeps under a cleared session's id; the server moves the rest.
@@ -318,12 +320,11 @@ function carryCleared(fromId, toId) {
 }
 
 function onRows(rows) {
-  const before = new Map(allRows().map((r) => [r.sessionId, r.status]));
   const wasEmpty = hasNoSession();
   S.rows = rows;
   S.isRowsRead = true;
   if (!S.session && !S.subagent && !S.previous && wasEmpty !== hasNoSession()) renderConversation();
-  for (const r of allRows()) if (r.status === 'blocked' && before.get(r.sessionId) && before.get(r.sessionId) !== 'blocked') notifyBlocked(r);
+  settleNotices();
   const isGone = S.selected && !allRows().some((r) => r.sessionId === S.selected);
   // Closed from the menu: move to its neighbour. Gone on its own: keep its conversation on screen.
   const started = S.startedPane && Date.now() < S.startedPane.until ? allRows().find((r) => r.pane === S.startedPane.pane && r.sessionId) : null;
@@ -602,9 +603,8 @@ async function boot() {
   renderAddons();
   restoreScreen();
   api.limits().then((r) => { if (r.ok) { S.limits = r.data; renderLimits(); renderStatsOnly(); } });
-  if ('Notification' in window && Notification.permission === 'default') {
-    document.addEventListener('click', () => Notification.requestPermission(), { once: true });
-  }
+  setupNotices({ open: openAnnounced, selected: () => S.selected });
+  if (state.data?.notices?.isOnDesktop !== false && desktopState() === 'default') document.addEventListener('click', askForDesktop, { once: true });
   // Where the conversation was scrolled; the composer keeps its own draft.
   window.addEventListener('beforeunload', () => {
     const box = document.getElementById('conversation');
@@ -700,10 +700,7 @@ async function boot() {
     secrets: (asks) => secretsChanged(asks),
     boards: (list) => boardsChanged(list),
     updates: () => { refreshUpdates(); refreshModStatus(); },
-    notify: ({ title, text }) => {
-      toast(`${title} : ${text}`);
-      if (document.hidden && 'Notification' in window && Notification.permission === 'granted') new Notification(title, { body: text });
-    },
+    notify: (notice) => showNotice(notice, { selected: S.selected }),
   });
   const hasStartLink = new URLSearchParams(location.search).has('start');
   startFromUrl();

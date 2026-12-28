@@ -9,6 +9,7 @@ import { themePanel } from './theme-settings.js';
 import { sessionsPanel } from './menu.js';
 import { boardsPanel } from './boardsmenu.js';
 import { profilePanel } from './profile-settings.js';
+import { noticesPanel } from './notices-settings.js';
 import { pluginsPanel } from './plugins-panel.js';
 import { runnerPanel } from './runnerusage.js';
 import { uiWindowHead, uiButton } from './ui.js';
@@ -26,6 +27,7 @@ export function openSettings(onDisplayChange, section = 'addons') {
     { key: 'autocompact', icon: '⇲', label: 'Autocompact', hint: 'Note de reprise, puis /compact', panel: autocompactPanel },
     { key: 'boards', icon: '▦', label: 'Boards', hint: 'Le bouton ▦ de la barre du haut', panel: boardsPanel },
     { key: 'sessions', icon: '☷', label: 'Sessions', hint: 'Le menu des sessions à gauche', panel: sessionsPanel },
+    { key: 'notices', icon: '⚑', label: 'Notifications', hint: 'Dans la page et sur le bureau', panel: noticesPanel },
     { key: 'runner', icon: '⏱', label: 'Runner', hint: 'Ce que le runner consomme', panel: runnerPanel },
     { key: 'help', icon: '?', label: 'Aide', hint: 'Revoir la visite guidée', panel: () => helpPanel() },
     { key: 'profile', icon: '⚙', label: 'Profil', hint: 'Dépôts, tickets et intégrations', panel: profilePanel },

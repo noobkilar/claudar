@@ -339,7 +339,7 @@ export function createServer({ hub, herdr, state, saveState, pageHtml, extension
       if (file.refused) return { status: file.refused === 'missing' ? 404 : 403, json: { code: file.refused } };
       return file.buffer ? { raw: file.buffer, type: file.type } : { json: file };
     },
-    'GET /state': async () => ({ json: { selected: state.selected, addons: state.addons, display: state.display ?? {}, theme: cleanTheme(state.theme), layout: state.layout ?? null, outbox: outbox?.list() ?? {}, unseen: outbox?.unseen() ?? {}, rows: present(hub.rows()), profile: publicProfile() } }),
+    'GET /state': async () => ({ json: { selected: state.selected, addons: state.addons, display: state.display ?? {}, notices: state.notices ?? {}, theme: cleanTheme(state.theme), layout: state.layout ?? null, outbox: outbox?.list() ?? {}, unseen: outbox?.unseen() ?? {}, rows: present(hub.rows()), profile: publicProfile() } }),
   };
   const addonRoutes = !catalog ? {} : {
     'GET /addons/catalog': async () => ({ json: catalog.list() }),

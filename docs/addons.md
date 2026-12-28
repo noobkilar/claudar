@@ -98,7 +98,7 @@ export default function register(claudar) {
 | `rule(path)` | reads a rule or `CLAUDE.md` the session loaded: `{ ok, data: { content } }` |
 | `prompt(text)` | sends `text` to the selected session like the composer does; call it from a click only |
 | `openSettings(section)` | opens Settings on that section |
-| `on(event, fn)` | `view` (`{ viewId }`), `rows`, `session`, `entries` (`{ sessionId, entries }`), `controls` (`{ sessionId }`), and what your server broadcasts |
+| `on(event, fn)` | `view` (`{ viewId }`), `rows`, `session`, `entries` (`{ sessionId, entries }`), `controls` (`{ sessionId }`), `notice` (one of your notifications was clicked, see below), and what your server broadcasts |
 | `toast(text)`, `openReader(title, node)` | a short message, a full-size window |
 | `markdown(source)`, `formatTokens(n)`, `relativeTime(iso)`, `locale()` | formatting; `markdown` returns an escaped HTML string, for `innerHTML`; translate your own strings |
 | `skeleton(...)`, `reader(options)`, `slackMrkdwn(text)`, `slackAppLink(target)` | Claudar's own loading placeholder, preview window and Slack rendering |
@@ -208,10 +208,29 @@ A route answers `{ status, json }`, `{ text, type }` or nothing (204).
 | `savedState(key)` | data an addon saved while its code was still Claudar's own; `undefined` for any other |
 | `core` | Claudar's own helpers; unstable, meant for the addons of Claudar Official |
 | `start({ repo, cwd, prompt, label })` | starts a Claude session: in `cwd`, else in the repo's folder, else in the root space; resolves to `{ pane, ... }` |
-| `notify({ title, text })` | a notification in the page |
+| `notify({ title, text, sessionId, data, tag })` | a notification, see below |
 | `lastReply(id)`, `isClosing(id)` | the text of the session's last reply; whether its close check is running |
 | `repos()` | the names of the repositories in the projects folder |
 | `claudarDir` | the folder Claudar runs from, to load its modules by path in a worker |
+
+### Notifications
+
+`notify` shows a card in the page and, when the developer looks elsewhere, a desktop notification (the
+browser's own, so the same on Linux, Windows and macOS). It needs a Claudar page open somewhere.
+
+```js
+claudar.notify({ title: 'Build failed', text: 'main, 2 jobs', data: { buildId: 42 }, tag: 'main' });
+```
+
+- A click on either brings your tab forward, on the session `sessionId` when you give one. Your page module
+  then receives the `notice` event with `{ sessionId, data }`, to open what the notification is about:
+  `claudar.on('notice', ({ data }) => openBuild(data.buildId))`.
+- `tag` (optional): a new notification replaces the one on screen with the same tag.
+- `title` and `text` are plain text, cut at 120 and 300 characters, and translated by your `i18n` file.
+- Call it for news, not for a state: once per event, and nothing for what was already there when
+  `activate` ran.
+- The developer switches off the desktop, the page or your addon alone in « Réglages › Notifications »
+  (Settings › Notifications). An older Claudar shows `title` and `text` for four seconds, with no click.
 
 ### Hooks
 

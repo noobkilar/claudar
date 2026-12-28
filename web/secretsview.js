@@ -1,5 +1,6 @@
 import { S, el, api, toast } from './api.js';
 import { uiButton } from './ui.js';
+import { notifyDesktop } from './notices.js';
 
 // A secret a session asked for (bin/claudar-secret, bin/claudar-askpass), typed here so it never
 // crosses the session: the server writes it to its file or hands it to sudo. One dialog at a time,
@@ -49,7 +50,7 @@ function paintSecrets() {
   secretShown = { id: ask.id, dialog };
   document.body.append(dialog);
   input.focus();
-  if (document.hidden && 'Notification' in window && Notification.permission === 'granted') new Notification('Secret demandé', { body: ask.label });
+  notifyDesktop({ id: `secret-${ask.id}`, title: 'Secret demandé', text: ask.label });
 }
 
 export function secretsChanged(asks) {

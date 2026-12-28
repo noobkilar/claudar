@@ -12,7 +12,7 @@ export const currentLanguage = () => {
 };
 export const uiLocale = () => (currentLanguage() === 'en' ? 'en-CA' : 'fr-CA');
 
-const CONTENT = '.jn-cal-name, .act-explained, .ws-what, .reply, .msg-bubble, .thinking-text, .tool-body, pre, code, .ask-text, .opt, .ask-options, .md, .reader-doc, .cs-chips, textarea, .row .title, .context-title, .tip-names dd, .term, .xterm, .task-title, .task-note';
+const CONTENT = '.jn-cal-name, .act-explained, .ws-what, .reply, .msg-bubble, .thinking-text, .tool-body, pre, code, .ask-text, .opt, .ask-options, .md, .reader-doc, .cs-chips, textarea, .row .title, .notice-name, .context-title, .tip-names dd, .term, .xterm, .task-title, .task-note';
 // Controls Claudar draws inside content.
 const INTERFACE = '.code-copy, .tb-copy, .msg-bubble-tag, .held-actions .ui-btn';
 export const isContentText = (element) => Boolean(element?.closest(CONTENT)) && !element.closest(INTERFACE);
@@ -98,6 +98,9 @@ export function addDictionary(entries) {
   translateNow = compileDictionary({ ...baseDictionary, ...addonDictionary });
   translateTree(document.body, translateNow);
 }
+
+// For a text that never enters the page, a system notification for one.
+export const translateText = (text) => (translateNow ? translateNow(text) : text);
 
 export function installTranslation(dict) {
   document.documentElement.lang = currentLanguage();

@@ -58,6 +58,7 @@ import { sessionNames, sessionStarts } from './sessionnames.mjs';
 import { mergeReasons } from './outdated.mjs';
 import { createSelfCloser, hasUncommittedChanges, isAloneInTab } from './selfclose.mjs';
 import { createQuestionAnswerer } from './orchestratoranswer.mjs';
+import { createNotices, createSessionNotices, noticeRoutes, sessionNoticeText } from './notices.mjs';
 import { createStatusbarSettings } from './statusbar-settings.mjs';
 import { createControls } from './controls.mjs';
 import { createCcusage } from './ccusage.mjs';
@@ -315,6 +316,12 @@ export function assemble({ stateDir = defaultStateDir() } = {}) {
     selfCloser.tick().catch(() => {});
     orchestrator.tick().catch(() => {});
   }, 5_000).unref();
+  const noticeTextOf = (sessionId, status) => {
+    const row = allRows().find((r) => r.sessionId === sessionId);
+    return sessionNoticeText({ status, entries: hub.session(sessionId)?.entries, menu: row?.pane ? watcher.menuOf(row.pane) : null, hasPendingQuestion: row?.hasPendingQuestion });
+  };
+  const notices = createNotices({ state, save: () => persist(state), broadcast, textOf: noticeTextOf });
+  const sessionNotices = createSessionNotices({ announce: notices.ofSession, isChild: orchestrator.isChild });
   const controls = createControls({
     herdr,
     transcriptPath,
@@ -334,7 +341,7 @@ export function assemble({ stateDir = defaultStateDir() } = {}) {
     readingPaneOf: (id) => recentStatus().paneBySession[id] ?? null,
     reopen: (row) => routes['POST /resume']({ body: { sessionId: row.sessionId, replaceLive: true } }),
     settings: state.autocompact, store: (state.autocompactPhases ??= {}), save: () => persist(state), exists: existsSync, writtenAt: (path) => { try { return statSync(path).mtimeMs; } catch { return 0; } }, dirOf: (row) => projectNoteDir(row.cwd),
-    onOwnTurn: (id) => { hooks('ownTurn', id); },
+    onOwnTurn: (id) => { sessionNotices.ownTurn(id); hooks('ownTurn', id); },
     hasQueued: (id) => Boolean(outbox.list()[id]?.length),
     baseOf: (id) => hub.baseOf(id),
     languageOf: () => (state.appearance?.language === 'en' ? 'en' : 'fr'),
@@ -360,7 +367,7 @@ export function assemble({ stateDir = defaultStateDir() } = {}) {
     onRelaunched: (relaunched) => broadcast('relaunched', relaunched),
     onFailed: ({ sessionId, row, err }) => {
       console.warn(`claudar: relaunch of ${sessionId} failed: ${err.message}`);
-      broadcast('notify', { title: 'Relance échouée', text: row.title ?? sessionId });
+      notices.ofClaudar({ title: 'Relance échouée', text: row.title ?? sessionId, sessionId });
     },
     store: (state.relaunchArmed ??= {}), save: () => persist(state),
   });
@@ -371,6 +378,10 @@ export function assemble({ stateDir = defaultStateDir() } = {}) {
     const all = [...value.attended, ...value.unattended].map((r) => autocompact.present(r));
     return { ...value, ...orderRows(all), spaces: keptSpaces.merge(value.spaces) };
   };
+  // As the page shows them: a session Claudar is compacting keeps the status it had.
+  const observeSessions = () => sessionNotices.observe(allRows().map((r) => autocompact.present(r)));
+  hub.on('rows', observeSessions);
+  setInterval(observeSessions, 1_000).unref();
   setInterval(() => autocompact.tick(allRows()).catch(() => {}), 15_000).unref();
   // Said once per cause: the poll runs every second.
   const pollErrors = new Set();
@@ -504,6 +515,7 @@ export function assemble({ stateDir = defaultStateDir() } = {}) {
     ...orchestratorRoutes({ ORCHESTRATOR_REPO, PORT, allRows, directoryForRepo, herdr, hub, launcher, orchestrator, persist, projectsHome, selfCloser, state }),
     ...flowRoutes({ engine: flows }),
     ...backlogRoutes({ backlog, broadcast }),
+    ...noticeRoutes({ notices }),
     ...boardRoutes({ boards, broadcast, uiCarry }),
     ...runnerRoutes({ runner: runnerFromEnv() }),
     ...heldRoutes({ allRows, herdr, hub, orchestrator }),
@@ -526,7 +538,7 @@ export function assemble({ stateDir = defaultStateDir() } = {}) {
       send: addonSend,
       worktrees: (options) => worktrees.state(options),
       start: ({ cwd, repo, prompt, label }) => launcher.start({ cwd: cwd ?? directoryForRepo(repo ?? null), prompt, label }),
-      notify: ({ title, text }) => broadcast('notify', { title, text }),
+      notify: (notice) => notices.ofAddon(id, notice ?? {}),
       lastReply: (sessionId) => lastReplyOf(sessionId),
       isClosing: (sessionId) => closeWatch.isClosing(sessionId),
       repos: () => repoDirectories(),
@@ -553,7 +565,7 @@ export function assemble({ stateDir = defaultStateDir() } = {}) {
 
   function start() {
     hub.start();
-    setInterval(() => keepAlive.tick(allRows(), hub.ttlOf).then((pinged) => pinged.forEach((id) => hooks('ownTurn', id))).catch(() => {}), KEEPALIVE_TICK_MS);
+    setInterval(() => keepAlive.tick(allRows(), hub.ttlOf).then((pinged) => pinged.forEach((id) => { sessionNotices.ownTurn(id); hooks('ownTurn', id); })).catch(() => {}), KEEPALIVE_TICK_MS);
     setInterval(() => broadcast('limits', readStatus()), 15_000);
   }
 

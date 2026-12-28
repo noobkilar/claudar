@@ -10,6 +10,7 @@ import { S, el, api, selectedRow, toast, skeleton } from './api.js';
 import { markdown, durationText, wordsOf, locate, escapeHtml, messageTypeOf, displayModeOf, workingActivity, turnSteps, sideOf, settlePending, messageTypeInfo, withoutImagePaths, linkedText, promptIsMarkdown, fileNamesIn, answerOf, formatTokens, ansiNodes, compactSummaryOf, toolHeadline, toolVerb } from './format.js';
 import { uiButton, uiChip, uiWindowHead, uiEmpty, uiPager } from './ui.js';
 import { patchChildren } from './keeptyped.js';
+import { notifyDesktop } from './notices.js';
 
 const toolNodes = new Map();
 const toolResults = new Map();
@@ -216,7 +217,7 @@ function typedNode(e, mode, type) {
 function compactNotice(e) {
   const title = selectedRow()?.title ?? 'Session';
   toast(`${title} : contexte compacté${e.preTokens ? ` (${formatTokens(e.preTokens)} tokens)` : ''}. Claude repart d’un résumé.`);
-  if (document.hidden && 'Notification' in window && Notification.permission === 'granted') new Notification('Contexte compacté', { body: title });
+  notifyDesktop({ id: `compacted-${S.selected}-${e.at}`, title: 'Contexte compacté', text: title, key: `compacted-${S.selected}` });
 }
 
 // « Appelle Atlassian › getJiraIssue », « Lit », « Cherche dans le code »: the action in the family
